@@ -113,6 +113,16 @@ _Cash, close, capital, and the numbers a principal cannot invent._
 - `reforecast` — the remaining fiscal year must be rewritten vs the original plan (actuals occupy closed months; open months are re-assumed).
 - `working-capital` — this month’s operating cycle is the object: DSO, DIO, DPO, CCC, and one cash ASK.
 
+## five-horizons
+
+_One planning process from the year down to a bad day. Company and personal are separate runs. Each skill does one horizon and stops._
+
+- `goal-cards` — annual cut for a company or a person: four-line cards, only hard goals funded, three to five, everything else not this year.
+- `named-fears` — day one of the quarter: write the funded goals as a miss, name every fear, if-then for each, one fear marked biggest.
+- `one-habit` — one behavior against that fear for at least 30 days, with cue, enjoyment during the rep, and a reward after it. Then keep, adjust, or replace.
+- `never-miss-twice` — the day after a miss, come back and reward the return. Weekly 15 minutes: committed, missed twice, what changes.
+- `worst-day-floor` — the small version of that same habit that still counts on a bad day, switched to as soon as the day breaks, with one distraction out of reach.
+
 ## learning
 
 _How to acquire a method and turn it into something transferable._
