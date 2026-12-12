@@ -91,7 +91,7 @@ Same questions for every candidate for this job. Independent written scores befo
 DEBRIEF (fill if a candidate has been seen)
 Candidate: [name]    Scores in before talk? yes / no (if no, stop)
 | Must | Independent scores | Evidence (quotes) | Gate |
-| [ ] | [ ] | [ ] | pass / hole / extra probe |
+| [ ] | [ ] | [ ] | gate: pass / hole / extra probe |
 Nice distinguishes two people who passed musts. Nice cannot rescue a must-fail.
 D decision: advance / offer / reject / extra probe by [date]
 Must waived? no | yes — which, why, who owns the risk

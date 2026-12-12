@@ -73,7 +73,7 @@ ASK: [buyer D] to [Accept / Accept with conditions / Reject] and [release / with
 
 SOW TESTS FOR THIS MILESTONE
 | Test ID | Criterion (from SOW) | Evidence | Result | Notes |
-| T1 | [ ] | [link / none→HOLE] | pass / fail / HOLE | |
+| T1 | [ ] | [link / none→HOLE] | result: pass / fail / HOLE | |
 
 DEFECTS
 | ID | Severity | Description | Owner | Cure-by | Workaround |

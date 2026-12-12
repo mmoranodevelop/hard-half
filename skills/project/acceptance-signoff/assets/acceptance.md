@@ -7,7 +7,7 @@ Owner of ASK: [acceptor]     Decide-by: [date]
 
 TESTS
 | ID | Test (pass/fail) | Result | Evidence (where) | Tester |
-| [ ] | [ ] | pass / fail / blocked / not run | [ ] | [ ]
+| [ ] | [ ] | result: pass / fail / blocked / not run | [ ] | [ ]
 Run: [n]  Pass: [n]  Fail: [n]  Blocked: [n]  Not run: [n]
 
 DEFECTS STILL OPEN

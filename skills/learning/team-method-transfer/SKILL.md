@@ -88,7 +88,7 @@ SESSION
 | Day | Rep (live artifact) | Stretch | Coach | Scaffold on? |
 | 1 | [ ] | [ ] | [ ] | yes |
 | 7 | [ ] | [ ] | [ ] | fade |
-| 14 | pass bar | new artifact | watch only | no |
+| 14 | the pass bar | new artifact | watch only | no |
 
 PASS BAR (day 14)
 Artifact: [ ]   Date: [ ]
