@@ -12,6 +12,8 @@ Splitting the catalog into several plugins gets each one under the text cap. Tha
 
 One plugin, in `hard-half/`. The marketplace entry at the repository root points at `./hard-half`. Skills live at `hard-half/skills/<process>/<name>/SKILL.md`. Process folders are the work moments `find-skill` already uses: `understand`, `bet`, `customer`, `deliver`, `govern`, `integrate`, `voice`, `week`. The skill directory name stays the slug.
 
+The public directory also reads `.claude-plugin/plugin.json` at the repository root to resolve a version. That file stays, with the same `name` (`hard-half`) and the same `version` as the manifest inside `hard-half/`. Its skill paths are `./hard-half/skills/...`, which start with `./` and do not point above the repository. The skills are not moved back to the root. `source` stays `./hard-half`. There is still one plugin.
+
 `AGENTS.md`, `scripts/`, the ADRs, and `design-source/fonts/` stay outside `hard-half/`. Font files are not part of the installed plugin. The carousel names the families and does not ship the binaries.
 
 Templates that used to sit in `assets/` are in the skill body, or in a reference the body already loads, so the file count can clear 512 without deleting a public slug. Nothing was merged. Neighbouring skills are different artifacts, and gluing them would invent a job none of them owns.
