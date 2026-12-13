@@ -23,6 +23,8 @@ The directory must see one plugin at the repository root, not a marketplace whos
   icon.png
 .codex-plugin/
   plugin.json           # channel C identity; skills: ./hard-half/skills/
+.cursor-plugin/
+  plugin.json           # Cursor marketplace manifest. No root plugin.json. See ADR 0006.
 hard-half/
   skills/
     <process>/          # understand, bet, customer, deliver, govern, integrate, voice, week
@@ -48,11 +50,13 @@ Read the relevant ADR in [`.agents/adr/`](./.agents/adr/) before changing the pl
 
 **Skills live at exactly `hard-half/skills/<process>/<name>/SKILL.md`.** The process folder is the work moment. The slug is the directory name, and it does not change when the folder does.
 
-The process folder has a consequence that is easy to get wrong: **the plugin's default `skills/` scan does not reach into it.** That scan looks for `<name>/SKILL.md` one level down and finds process folders instead. What makes nested skills load is the explicit `skills` array in `hard-half/.claude-plugin/plugin.json`:
+The process folder has a consequence that is easy to get wrong: **the plugin's default `skills/` scan does not reach into it.** That scan looks for `<name>/SKILL.md` one level down and finds process folders instead. What makes nested skills load on channel B is the explicit `skills` array in `.claude-plugin/plugin.json`:
 
 ```json
-"skills": ["./skills/understand/first-principles"]
+"skills": ["./hard-half/skills/understand/first-principles"]
 ```
+
+Cursor does not read that file. Its manifest is `.cursor-plugin/plugin.json`, and `skills` there lists each process folder, not each skill. See ADR 0006. Do not add a root `plugin.json`: OpenAI would then ignore `.codex-plugin/plugin.json` and look for a `skills/` directory at the repository root, which this repo does not have.
 
 Every skill needs its own full path in that array. Forget one and the skill is perfectly valid, installs without complaint, and is **simply absent for every channel-B user** — no error, anywhere. `validate_skills.py` fails the build on exactly this, and prints the line to add.
 
