@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 import tempfile
 from pathlib import Path
 
 TABLE_REL = Path("skills/productivity/find-skill/references/work-moments.md")
+SKILLS_SH_REL = Path("skills.sh.json")
 HEADER = ("Moment", "Step", "Slug", "Folder")
 UNSHIPPED = {"deprecated", "wip", "draft"}
 
@@ -86,12 +88,80 @@ def compare(
     return errors
 
 
+def steps_in_order(rows: list[tuple[int, str, str, str, str]]) -> list[tuple[str, str, list[str]]]:
+    order: list[tuple[str, str]] = []
+    slugs: dict[tuple[str, str], list[str]] = {}
+    for _lineno, moment, step, slug, _folder in rows:
+        key = (moment, step)
+        if key not in slugs:
+            order.append(key)
+            slugs[key] = []
+        slugs[key].append(slug)
+    return [(moment, step, slugs[(moment, step)]) for moment, step in order]
+
+
+def check_group_alignment(
+    expected: list[tuple[str, str, list[str]]],
+    groupings: list,
+) -> list[str]:
+    errors: list[str] = []
+    if len(groupings) != len(expected):
+        errors.append(
+            f"skills.sh.json has {len(groupings)} groups, the table has {len(expected)} steps"
+        )
+    for index, item in enumerate(expected):
+        moment, step, slugs = item
+        if index >= len(groupings):
+            errors.append(f"skills.sh.json is missing the step {step!r} ({moment})")
+            continue
+        group = groupings[index]
+        if not isinstance(group, dict):
+            errors.append(f"skills.sh.json[{index}] is not an object")
+            continue
+        title = group.get("title")
+        if title != step:
+            errors.append(
+                f"skills.sh.json[{index}] title {title!r} is not the step {step!r}"
+            )
+        got = group.get("skills")
+        if got != slugs:
+            errors.append(
+                f"skills.sh.json[{index}] {step!r} skills do not match the table"
+            )
+    return errors
+
+
+def check_skills_sh(repo_root: Path, rows: list[tuple[int, str, str, str, str]]) -> list[str]:
+    path = repo_root / SKILLS_SH_REL
+    if not path.is_file():
+        return [f"missing {SKILLS_SH_REL.as_posix()}"]
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return [f"{SKILLS_SH_REL.as_posix()} is not valid JSON: {exc}"]
+    groupings = data.get("groupings")
+    if not isinstance(groupings, list):
+        return [f"{SKILLS_SH_REL.as_posix()} has no groupings array"]
+    return check_group_alignment(steps_in_order(rows), groupings)
+
+
+def write_skills_sh(repo_root: Path, rows: list[tuple[int, str, str, str, str]]) -> None:
+    path = repo_root / SKILLS_SH_REL
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["groupings"] = [
+        {"title": step, "description": moment, "skills": slugs}
+        for moment, step, slugs in steps_in_order(rows)
+    ]
+    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
 def collect_errors(repo_root: Path) -> list[str]:
     table = repo_root / TABLE_REL
     if not table.is_file():
         return [f"missing {TABLE_REL.as_posix()}"]
     rows, errors = parse_table(table.read_text(encoding="utf-8"))
     errors.extend(compare(rows, shipped_on_disk(repo_root)))
+    errors.extend(check_skills_sh(repo_root, rows))
     return errors
 
 
@@ -153,6 +223,29 @@ def self_test() -> int:
         _write_table(root, header + "| Understand | Stuck | alpha | problem-solving |\n")
         expect("file", collect_errors(root), "beta")
 
+        aligned = check_group_alignment(
+            [("Understand", "Stuck", ["alpha", "beta"])],
+            [{"title": "Stuck", "skills": ["alpha", "beta"]}],
+        )
+        if aligned:
+            failures.append(f"group pass: {aligned!r}")
+        expect(
+            "group title",
+            check_group_alignment(
+                [("Understand", "Stuck", ["alpha", "beta"])],
+                [{"title": "Other", "skills": ["alpha", "beta"]}],
+            ),
+            "Stuck",
+        )
+        expect(
+            "group slugs",
+            check_group_alignment(
+                [("Understand", "Stuck", ["alpha", "beta"])],
+                [{"title": "Stuck", "skills": ["beta", "alpha"]}],
+            ),
+            "do not match",
+        )
+
     if failures:
         print("self-test failed:")
         for failure in failures:
@@ -168,11 +261,23 @@ def main() -> int:
     )
     parser.add_argument("--repo-root", default=".", help="repository root (default: cwd)")
     parser.add_argument("--self-test", action="store_true", help="run the failure fixtures and exit")
+    parser.add_argument(
+        "--write-skills-sh",
+        action="store_true",
+        help="rewrite skills.sh.json groupings from the moment table",
+    )
     args = parser.parse_args()
     if args.self_test:
         return self_test()
 
     repo_root = Path(args.repo_root).resolve()
+    if args.write_skills_sh:
+        rows, parse_errors = parse_table((repo_root / TABLE_REL).read_text(encoding="utf-8"))
+        if parse_errors:
+            for error in parse_errors:
+                print(f"  x {error}")
+            return 1
+        write_skills_sh(repo_root, rows)
     errors = collect_errors(repo_root)
     if errors:
         print(f"{len(errors)} error(s) in {TABLE_REL.as_posix()}:")
@@ -185,7 +290,7 @@ def main() -> int:
     steps = {(moment, step) for _, moment, step, _, _ in rows}
     print(
         f"OK — {len(disk)} shipped skill(s), {len(moments)} moments, "
-        f"{len(steps)} steps, every folder matches disk."
+        f"{len(steps)} steps, every folder matches disk, skills.sh.json matches the steps."
     )
     return 0
 
