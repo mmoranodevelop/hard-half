@@ -1,5 +1,7 @@
 # One plugin directory, under the directory listing caps
 
+> The nested `hard-half/` plugin was rejected. Skills are `skills/<process>/<name>/SKILL.md` at the repository root. There is one `.claude-plugin/`, also at the repository root, and marketplace `source` is `./`. A nested-only plugin made the directory call the folder a marketplace and the submit search hung. Do not flatten `skills/<name>/` and do not add a second `.claude-plugin`.
+
 ## Context
 
 ADR 0001 kept the repository root as the plugin so the skills tree was reachable as `./skills/...`. A plugin path cannot point above the plugin root, and a path that does installs an empty plugin.
@@ -10,11 +12,11 @@ Splitting the catalog into several plugins gets each one under the text cap. Tha
 
 ## Decision
 
-One plugin, in `hard-half/`. The marketplace entry at the repository root points at `./hard-half`. Skills live at `hard-half/skills/<process>/<name>/SKILL.md`. Process folders are the work moments `find-skill` already uses: `understand`, `bet`, `customer`, `deliver`, `govern`, `integrate`, `voice`, `week`. The skill directory name stays the slug.
+One plugin, name `hard-half`, at the repository root. Marketplace `source` is `./`. There is one `.claude-plugin/plugin.json`, next to `marketplace.json`. Skills live at `skills/<process>/<name>/SKILL.md`. The processes are `understand`, `bet`, `customer`, `deliver`, `govern`, `integrate`, `voice`, and `week`. Each skill's path is in the `skills` array, for example `./skills/understand/first-principles`.
 
-The directory refused a submission that had `marketplace.json` at the root and `source` `./hard-half`, because that is a marketplace pointing at a nested plugin, and the plugin `name` has to stay the name published at v1.0.0. That name is `hard-half`. There is one `.claude-plugin/plugin.json`, at the repository root, and the marketplace `source` is `./`. Skill paths are `./hard-half/skills/...`. They start with `./` and do not point above the repository. The skill directories stay where they are. There is no second plugin manifest inside `hard-half/`.
+A nested plugin folder with `source` `./hard-half` made the directory say the submitted folder was a marketplace, and the submit search hung. Do not put the plugin manifest back inside `hard-half/`.
 
-`AGENTS.md`, `scripts/`, the ADRs, and `design-source/fonts/` stay outside `hard-half/`. Font files are not part of the installed plugin. The carousel names the families and does not ship the binaries.
+`design-source/fonts/` stays out of the skill tree. The carousel names the families and does not ship the binaries.
 
 Templates that used to sit in `assets/` are in the skill body, or in a reference the body already loads, so the file count can clear 512 without deleting a public slug. Nothing was merged. Neighbouring skills are different artifacts, and gluing them would invent a job none of them owns.
 
@@ -22,10 +24,11 @@ The 500 KiB text cap is not met. The `SKILL.md` bodies alone are past it. Reachi
 
 ## Consequences
 
-- `claude plugin validate . --strict` reads the marketplace. `claude plugin validate hard-half --strict --profile directory` is the listing scan.
-- Channel A follows the marketplace `source` and then `hard-half/skills/`. There is no `skills/` directory at the repository root.
-- A plugin path still cannot start with `../`. Do not move the skills back above `hard-half/` to "tidy" the root.
+- `claude plugin validate . --strict` reads the marketplace at the repository root.
+- Channel A reads `skills/` at the repository root. The process folders are the immediate children.
+- A plugin path still cannot start with `../`.
 - Do not add a second marketplace plugin to get under 500 KiB.
+- Do not flatten to `skills/<name>/`. The explicit array is what loads the nested skills.
 
 ## Do not
 

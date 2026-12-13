@@ -1,6 +1,6 @@
 # The repository root is the plugin
 
-> Superseded in part by [ADR 0005](0005-one-plugin-directory.md). The rule that a plugin cannot point above itself still holds. The plugin root is now `hard-half/`, and the skills tree lives inside it, because a directory listing of the repository root scans `scripts/` and this repo's `AGENTS.md`.
+> The plugin root is the repository root. Skills are `skills/<process>/<name>/SKILL.md`. A plugin path still cannot point above the plugin root.
 
 The repo ships through two channels off one `skills/` tree. Channel B (the Claude Code plugin) needs a plugin directory, and there are two ways to arrange that.
 

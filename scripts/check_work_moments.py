@@ -8,7 +8,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-TABLE_REL = Path("hard-half/skills/find-skill/references/work-moments.md")
+TABLE_REL = Path("skills/week/find-skill/references/work-moments.md")
 SKILLS_SH_REL = Path("skills.sh.json")
 HEADER = ("Moment", "Step", "Slug", "Folder")
 UNSHIPPED = {"deprecated", "wip", "draft"}

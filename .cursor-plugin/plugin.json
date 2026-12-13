@@ -1,7 +1,7 @@
 {
   "name": "hard-half",
   "displayName": "The Hard Half",
-  "version": "1.3.4",
+  "version": "1.3.5",
   "description": "Skills for the hard half of professional work: the decisions, delivery, communication, and judgment that writing code never was. First-principles attack on stuck problems, plus the operating disciplines for strategy, deals, accounts, projects, and rooms that decide.",
   "author": {
     "name": "Manuel Morano",
@@ -22,6 +22,13 @@
   ],
   "logo": ".claude-plugin/icon.png",
   "skills": [
-    "./hard-half/skills"
+    "./skills/understand",
+    "./skills/bet",
+    "./skills/customer",
+    "./skills/deliver",
+    "./skills/govern",
+    "./skills/integrate",
+    "./skills/voice",
+    "./skills/week"
   ]
 }

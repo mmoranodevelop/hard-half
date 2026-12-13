@@ -18,9 +18,9 @@ Thanks for considering it. This repo has a narrow bar, and stating it up front s
    npx skills init your-skill-name
    ```
 
-   Then move it to `hard-half/skills/<process>/your-skill-name/`. The process is the work moment: `understand`, `bet`, `customer`, `deliver`, `govern`, `integrate`, `voice`, `week`. `deprecated/`, `wip/`, and `draft/` stay the folders for skills that do not ship.
+   Then move it to `skills/<process>/your-skill-name/`. The process is the work moment: `understand`, `bet`, `customer`, `deliver`, `govern`, `integrate`, `voice`, `week`. `deprecated/`, `wip/`, and `draft/` stay the folders for skills that do not ship.
 
-   For the craft itself — description as a routing rule, the information hierarchy, leading words, testing that it actually fires — use the [`create-skill`](hard-half/skills/create-skill/SKILL.md) skill. It is the discipline this repo holds itself to.
+   For the craft itself — description as a routing rule, the information hierarchy, leading words, testing that it actually fires — use the [`create-skill`](skills/week/create-skill/SKILL.md) skill. It is the discipline this repo holds itself to.
 
    **Then add its full path to the `skills` array in `hard-half/.claude-plugin/plugin.json`:**
 
@@ -44,7 +44,7 @@ Thanks for considering it. This repo has a narrow bar, and stating it up front s
 
    If the skill is user-invoked, it also needs `policy.allow_implicit_invocation: false` here *and* `disable-model-invocation: true` in the frontmatter — both, or the skill behaves differently per harness. See [`.agents/invocation.md`](.agents/invocation.md).
 
-5. **Add it to the process `README.md`** at `hard-half/skills/<process>/README.md`, and add a row to `hard-half/skills/find-skill/references/work-moments.md`. The folder cell is the process directory. `scripts/check_work_moments.py` fails the build when the row and the disk disagree.
+5. **Add it to the process `README.md`** at `skills/<process>/README.md`, and add a row to `skills/week/find-skill/references/work-moments.md`. The folder cell is the process directory. `scripts/check_work_moments.py` fails the build when the row and the disk disagree.
 
    Add the skill slug to the matching group in [`skills.sh.json`](skills.sh.json) at the repo root. That file only changes how the catalog appears on [skills.sh](https://www.skills.sh/docs/customize) — not how the CLI installs. Skip it and the skill lands in "Other skills".
 
