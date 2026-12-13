@@ -17,7 +17,7 @@ license: MIT
 
 ## The catalog is the product; this is the door
 
-Two hundred skills are useless if the user cannot find the one that owns *this* artifact. The default agent either grabs a neighbour by keyword or offers a tour. The leading word is **index**. Read `references/work-moments.md` first. Take one moment, then one step. Read the one-line artifact in `references/catalog-map.md`. Open a category `README.md` when the person names that folder. Stop when one skill is named, or when you can honestly say the catalog has a hole.
+Two hundred skills are useless if the user cannot find the one that owns *this* artifact. The default agent either grabs a neighbour by keyword or offers a tour. The leading word is **index**. Read `references/work-moments.md` first. Take one moment, then one step. Read the one-line artifact in `references/catalog-map.md`. Open a category `README.md` when the person names that folder. Stop when one skill is named, or when the catalog has a hole.
 
 You name the skill. You do not do the job. A spurious activation that produces a recommendation is cheap. One that writes a weekly status in this skill's name is a miss.
 
@@ -37,7 +37,7 @@ If they already named a skill, invoke that one — do not re-route.
 | Mode | When | Output |
 |---|---|---|
 | **Find** | Default. A situation, a goal, an artifact | One skill, two refused neighbours, how to invoke |
-| **Browse** | "What do you have for the board / a named account / tickets?" They named a moment, a step, or a current folder, without one artifact. | One step of at most 12 skills, or one question that returns to Find |
+| **Browse** | "What do you have for the board / a named account / tickets?" They named a moment, a step, or a current folder, and no single artifact. | One step of at most 12 skills. Above that, ask for the artifact and switch to Find |
 | **Gap** | Nothing in the index owns this job | A skill brief + offer to run `create-skill` — do not write the file unless they say yes |
 
 Infer. If they named a moment, a step, or a current folder without one artifact, Browse. If they described a situation, Find. If Find comes up empty after the index, Gap.
@@ -53,7 +53,7 @@ One round. For **Find** and **Gap**, two of these are load-bearing:
 3. The **decision or moment** (this week, Day-1, a sitting, a save, a close)
 4. What they already tried
 
-For **Browse**, the load-bearing fact is the moment, the step, or the current folder ("the board", "a named account", "client tickets"). Do not interview a browser for a full situation.
+For **Browse**, the load-bearing fact is the moment, the step, or the current folder. Examples are the board, a named account, and client tickets. Do not interview a browser for a full situation.
 
 > **Done when:** mode is named and its load-bearing facts exist, or you have asked once and stopped.
 
@@ -62,7 +62,7 @@ For **Browse**, the load-bearing fact is the moment, the step, or the current fo
 Read only what the mode needs, in this order.
 
 1. Pick one moment from the eight below.
-2. Read `references/work-moments.md` and keep that moment's rows, then one step.
+2. Read `references/work-moments.md` now. Keep that moment's rows, then one step.
 3. Read the one line for each shortlisted slug in `references/catalog-map.md`.
 4. If they named a current folder, skip the step and open `skills/<folder>/README.md` instead.
 
@@ -79,9 +79,7 @@ Read only what the mode needs, in this order.
 
 Match on **audience + artifact + moment**, not on shared keywords. `weekly-status` and `sponsor-status` share "status". They are different artifacts.
 
-Count the rows in the step. More than 12 is not a list. Ask which artifact, then Find.
-
-Read the rows for that moment in `references/work-moments.md` **now**.
+Count the rows in the step. More than 12 is not a list. Ask which artifact, then switch to Find.
 
 > **Done when:** Find has a shortlist of at most five skills, or an empty shortlist. Browse of a step with at most 12 rows uses that step as the list.
 
@@ -132,13 +130,13 @@ Not these:
 Invoke: type the name, or say "run it"
 ```
 
-**Browse:** Name the moment and the step, or the folder they named. If the step has at most 12 skills, list each on one line from `references/catalog-map.md`, and ask which job. If it has more than 12, ask which artifact and switch to Find. Do not print that step. When they name a current folder, open that category README and use the same limit.
+**Browse:** Name the moment and the step, or the folder they named. When the step has at most 12 skills, list one line each from `references/catalog-map.md` and ask which job. When it has more, ask which artifact and switch to Find. Do not print that step. When they name a current folder, open that category README and stop at 12 skills.
 
 **Gap:** the brief + the ASK.
 
 Stop. Do not produce the memo, the ticket, or the deck. If they say "run it", invoke the named **model-invoked** skill. Never invoke `repo-setup` (user-invoked) from here.
 
-> **Done when:** Find names one skill and two neighbours, and the template shows the moment with the current folder in parentheses. Browse lists one step of at most 12 skills, or asks for the artifact and returns to Find. When they name a current folder, Browse opens that category README. Gap has a brief. No job artifact was produced.
+> **Done when:** Find names one skill and two neighbours. The template shows the moment, then the current folder in parentheses. Browse lists one step of at most 12 skills, or asks for the artifact and switches to Find. A named current folder opens that category README. Gap has a brief. No job artifact was produced.
 
 ## Anti-patterns
 
@@ -152,6 +150,6 @@ Stop. Do not produce the memo, the ticket, or the deck. If they say "run it", in
 
 | File | Read it when |
 |---|---|
-| `references/work-moments.md` | Every run. The moment and the step |
-| `references/catalog-map.md` | The one-line artifact for a slug already on the shortlist |
+| `references/work-moments.md` | Read it every run for the moment and the step |
+| `references/catalog-map.md` | Read the one-line artifact for a slug on the shortlist |
 | `references/gap-brief.md` | Mode Gap, or Find came up empty |

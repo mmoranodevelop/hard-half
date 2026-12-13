@@ -1,8 +1,8 @@
 # Work moments
 
-`find-skill` reads this table first. One row is one shipped skill. Folder is the directory on disk. The slug is the invocation name. The one-line artifact stays in `catalog-map.md`.
+`find-skill` reads this table first. One row is one shipped skill. Folder is the directory on disk. The slug is the name a person invokes. The one-line artifact stays in `catalog-map.md`.
 
-A step with more than 12 rows is not a browse list. Ask which artifact, then Find. Integrate has one step, and the step uses the same name, because that moment stays whole.
+Do not list a step with more than 12 rows. Ask which artifact, then switch to Find. Integrate has one step. That step is also named Integrate, because the moment has no smaller step.
 
 | Moment | Step | Slug | Folder |
 | --- | --- | --- | --- |
