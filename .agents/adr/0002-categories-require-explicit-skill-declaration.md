@@ -28,7 +28,7 @@ Each skill needs its own full path. There is no glob, no category-level include,
 
 Keep the categories. Declare every skill's full path in `plugin.json`'s `skills` array. **Enforce it in CI**, because the failure mode is silence and silence is not something review catches reliably.
 
-`maintainer/validate_skills.txt` fails the build on an undeclared skill and prints the exact line to add.
+Declare every skill. An undeclared skill ships to nobody on channel B, with no error at install.
 
 ## Consequences
 
