@@ -68,14 +68,14 @@ Read only what the mode needs, in this order.
 
 | Moment | Open it when |
 |---|---|
-| Capire | The problem is stuck, fake, or not diagnosed yet |
-| Scommettere | They are choosing, pricing, or killing a bet, or reading ownership and a raise |
-| Vendere e tenere il cliente | Qualify, close, the revenue book, or one named account |
-| Consegnare | Authorize, run, go live, after the project, several projects, or staff |
-| Governare | The month and cash, people, the board, the room, an incident, or the company system |
-| Integrare | A deal has closed and the work is the integration |
-| Dire e fare il file | The work is the public voice, or a file with no business moment of its own |
-| La settimana e il catalogo | The week, how the team learns, or this catalog |
+| Understand | The problem is stuck, fake, or not diagnosed yet |
+| Bet | They are choosing, pricing, or killing a bet, or reading ownership and a raise |
+| Sell and keep the customer | Qualify, close, the revenue book, or one named account |
+| Deliver | Authorize, run, go live, after the project, several projects, or staff |
+| Govern | The month and cash, people, the board, the room, an incident, or the company system |
+| Integrate | A deal has closed and the work is the integration |
+| Voice and the file | The work is the public voice, or a file with no business moment of its own |
+| The week and the catalog | The week, how the team learns, or this catalog |
 
 Match on **audience + artifact + moment**, not on shared keywords. `weekly-status` and `sponsor-status` share "status". They are different artifacts.
 

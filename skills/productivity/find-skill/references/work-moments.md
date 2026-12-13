@@ -2,228 +2,228 @@
 
 `find-skill` reads this table first. One row is one shipped skill. Folder is the directory on disk. The slug is the invocation name. The one-line artifact stays in `catalog-map.md`.
 
-A step with more than 12 rows is not a browse list. Ask which artifact, then Find. Integrare has one step, and the step uses the same name, because that moment stays whole.
+A step with more than 12 rows is not a browse list. Ask which artifact, then Find. Integrate has one step, and the step uses the same name, because that moment stays whole.
 
 | Moment | Step | Slug | Folder |
 | --- | --- | --- | --- |
-| Capire | Bloccato | first-principles | problem-solving |
-| Capire | Bloccato | verified-hard-problem | problem-solving |
-| Capire | Bloccato | missing-axis | problem-solving |
-| Capire | Bloccato | empty-and | problem-solving |
-| Capire | Bloccato | red-queen | problem-solving |
-| Capire | Finto o senza valore | ghost-problem | problem-solving |
-| Capire | Finto o senza valore | value-problem-solver | problem-solving |
-| Capire | Finto o senza valore | cobra-equilibrium | problem-solving |
-| Capire | Diagnosi | issue-tree | strategy |
-| Capire | Diagnosi | pre-mortem | management |
-| Scommettere | Scommessa | business-case | strategy |
-| Scommettere | Scommessa | capital-allocation | strategy |
-| Scommettere | Scommessa | competitive-teardown | strategy |
-| Scommettere | Scommessa | customer-concentration | strategy |
-| Scommettere | Scommessa | experiment-brief | strategy |
-| Scommettere | Scommessa | jobs-to-be-done | strategy |
-| Scommettere | Scommessa | kill-criteria | strategy |
-| Scommettere | Scommessa | make-vs-buy | strategy |
-| Scommettere | Scommessa | margin-bridge | strategy |
-| Scommettere | Scommessa | market-entry | strategy |
-| Scommettere | Scommessa | okr-cascade | strategy |
-| Scommettere | Scommessa | partner-memo | strategy |
-| Scommettere | Scommessa | pr-faq | strategy |
-| Scommettere | Scommessa | pricing-one-pager | strategy |
-| Scommettere | Scommessa | product-sunset | strategy |
-| Scommettere | Scommessa | scenario-planning | strategy |
-| Scommettere | Scommessa | unit-economics | strategy |
-| Scommettere | Scommessa | win-loss | strategy |
-| Scommettere | Scommessa | portfolio-stage-gate | management |
-| Scommettere | Scommessa | deprecation-notice | delivery |
-| Scommettere | Proprietà e raccolta | fundraising-one-pager | strategy |
-| Scommettere | Proprietà e raccolta | term-sheet-read | strategy |
-| Scommettere | Proprietà e raccolta | loi-screen | strategy |
-| Scommettere | Proprietà e raccolta | cap-table | finance |
-| Scommettere | Proprietà e raccolta | follow-on | finance |
-| Vendere e tenere il cliente | Qualificare | bid-no-bid | commercial |
-| Vendere e tenere il cliente | Qualificare | deal-desk | commercial |
-| Vendere e tenere il cliente | Qualificare | exec-sponsor-live | commercial |
-| Vendere e tenere il cliente | Qualificare | discovery-call | comms |
-| Vendere e tenere il cliente | Qualificare | economic-buyer | comms |
-| Vendere e tenere il cliente | Qualificare | champion-coach | comms |
-| Vendere e tenere il cliente | Qualificare | objection-map | comms |
-| Vendere e tenere il cliente | Qualificare | mutual-action-plan | accounts |
-| Vendere e tenere il cliente | Chiudere | close-ask | comms |
-| Vendere e tenere il cliente | Chiudere | negotiation-trades | comms |
-| Vendere e tenere il cliente | Chiudere | proposal-narrative | comms |
-| Vendere e tenere il cliente | Chiudere | demo-narrative | comms |
-| Vendere e tenere il cliente | Chiudere | proof-story | comms |
-| Vendere e tenere il cliente | Chiudere | intro-ask | comms |
-| Vendere e tenere il cliente | Chiudere | customer-ceo-letter | comms |
-| Vendere e tenere il cliente | Chiudere | reference-ask | commercial |
-| Vendere e tenere il cliente | Chiudere | discount-exception | strategy |
-| Vendere e tenere il cliente | Chiudere | sales-proposal | documents |
-| Vendere e tenere il cliente | Chiudere | sales-datasheet | documents |
-| Vendere e tenere il cliente | Chiudere | solution-brief | documents |
-| Vendere e tenere il cliente | Chiudere | battle-card | documents |
-| Vendere e tenere il cliente | Chiudere | value-eng | documents |
-| Vendere e tenere il cliente | Chiudere | trust-pack | documents |
-| Vendere e tenere il cliente | Libro ricavi | forecast-call | commercial |
-| Vendere e tenere il cliente | Libro ricavi | nrr-bridge | commercial |
-| Vendere e tenere il cliente | Libro ricavi | cohort-retention | commercial |
-| Vendere e tenere il cliente | Libro ricavi | channel-conflict | commercial |
-| Vendere e tenere il cliente | Libro ricavi | partner-exit | commercial |
-| Vendere e tenere il cliente | Libro ricavi | rate-card | delivery |
-| Vendere e tenere il cliente | Account nominato | account-handoff | accounts |
-| Vendere e tenere il cliente | Account nominato | account-health | accounts |
-| Vendere e tenere il cliente | Account nominato | account-plan | accounts |
-| Vendere e tenere il cliente | Account nominato | book-of-business | accounts |
-| Vendere e tenere il cliente | Account nominato | churn-save | accounts |
-| Vendere e tenere il cliente | Account nominato | client-escalation | accounts |
-| Vendere e tenere il cliente | Account nominato | expansion-whitespace | accounts |
-| Vendere e tenere il cliente | Account nominato | renewal-risk | accounts |
-| Vendere e tenere il cliente | Account nominato | value-realization | accounts |
-| Vendere e tenere il cliente | Account nominato | qbr | management |
-| Consegnare | Autorizzare | project-charter | project |
-| Consegnare | Autorizzare | kickoff-pack | project |
-| Consegnare | Autorizzare | scope-baseline | project |
-| Consegnare | Autorizzare | budget-baseline | project |
-| Consegnare | Autorizzare | raci-delivery | project |
-| Consegnare | Autorizzare | assumption-log | project |
-| Consegnare | Autorizzare | program-charter | management |
-| Consegnare | Correre | weekly-status | project |
-| Consegnare | Correre | sponsor-status | project |
-| Consegnare | Correre | sponsor-brief | project |
-| Consegnare | Correre | project-health | project |
-| Consegnare | Correre | milestone-burn | project |
-| Consegnare | Correre | critical-path | project |
-| Consegnare | Correre | eac-pulse | project |
-| Consegnare | Correre | estimate-confidence | project |
-| Consegnare | Correre | dependency-unblock | project |
-| Consegnare | Correre | issue-escalate | project |
-| Consegnare | Correre | change-control | project |
-| Consegnare | Correre | client-ticket | project |
-| Consegnare | Correre | decision-log | project |
-| Consegnare | Correre | pmo-cadence | project |
-| Consegnare | Correre | steering-pack | project |
-| Consegnare | Correre | contingency-reserve | project |
-| Consegnare | Correre | unbilled-leakage | delivery |
-| Consegnare | Go-live | phase-gate | project |
-| Consegnare | Go-live | quality-dod | project |
-| Consegnare | Go-live | go-live-readiness | project |
-| Consegnare | Go-live | cutover-plan | project |
-| Consegnare | Go-live | acceptance-signoff | project |
-| Consegnare | Go-live | schedule-crash | project |
-| Consegnare | Go-live | recovery-plan | project |
-| Consegnare | Go-live | launch-brief | delivery |
-| Consegnare | Go-live | e2e-manual-test-list | delivery |
-| Consegnare | Dopo | ops-handover | project |
-| Consegnare | Dopo | benefits-realization | project |
-| Consegnare | Dopo | project-close | project |
-| Consegnare | Dopo | lessons-register | project |
-| Consegnare | Dopo | after-action-review | management |
-| Consegnare | Più progetti e fornitori | ims-rollup | project |
-| Consegnare | Più progetti e fornitori | interdependency-map | project |
-| Consegnare | Più progetti e fornitori | program-roadmap | project |
-| Consegnare | Più progetti e fornitori | vendor-orchestration | project |
-| Consegnare | Più progetti e fornitori | vendor-milestone | project |
-| Consegnare | Più progetti e fornitori | vendor-scorecard | management |
-| Consegnare | Più progetti e fornitori | vendor-sow | management |
-| Consegnare | Staffare | capacity-demand | delivery |
-| Consegnare | Staffare | resource-collision | delivery |
-| Consegnare | Staffare | staffing-mix | delivery |
-| Consegnare | Staffare | utilization-bench | delivery |
-| Governare | Mese e cassa | close-calendar | finance |
-| Governare | Mese e cassa | covenant-compliance | finance |
-| Governare | Mese e cassa | data-reconciliation | finance |
-| Governare | Mese e cassa | pe-monthly-flash | finance |
-| Governare | Mese e cassa | reforecast | finance |
-| Governare | Mese e cassa | working-capital | finance |
-| Governare | Mese e cassa | budget-variance | management |
-| Governare | Mese e cassa | cash-runway | management |
-| Governare | Persone | one-on-one | management |
-| Governare | Persone | skip-level | management |
-| Governare | Persone | hiring-scorecard | management |
-| Governare | Persone | comp-band-decision | management |
-| Governare | Persone | incentive-plan | management |
-| Governare | Persone | succession-slate | management |
-| Governare | Persone | span-of-control | management |
-| Governare | Persone | org-one-pager | management |
-| Governare | Persone | director-onboarding | management |
-| Governare | Persone | headcount-plan | management |
-| Governare | Persone | ninety-day-onboarding | learning |
-| Governare | Persone | offer-conversation | writing |
-| Governare | Persone | difficult-conversation | writing |
-| Governare | Board e investitori | board-calendar | management |
-| Governare | Board e investitori | executive-board-memo | management |
-| Governare | Board e investitori | board-spoken | comms |
-| Governare | Board e investitori | investor-spoken | comms |
-| Governare | Board e investitori | board-qa-prep | writing |
-| Governare | Board e investitori | investor-update | writing |
-| Governare | La stanza | decision-meeting | management |
-| Governare | La stanza | decision-rights | management |
-| Governare | La stanza | stakeholder-alignment | management |
-| Governare | La stanza | stakeholder-message-map | comms |
-| Governare | La stanza | room-narrative | comms |
-| Governare | La stanza | pre-read | comms |
-| Governare | La stanza | hostile-room | comms |
-| Governare | La stanza | cascade-script | comms |
-| Governare | La stanza | follow-up-48h | comms |
-| Governare | La stanza | all-hands | writing |
-| Governare | La stanza | meeting-notes-to-decisions | writing |
-| Governare | La stanza | principal-brief | writing |
-| Governare | Incidente | severity-customer | delivery |
-| Governare | Incidente | sla-credit | delivery |
-| Governare | Incidente | crisis-holding | writing |
-| Governare | Incidente | cyber-incident-brief | management |
-| Governare | Incidente | litigation-reserve | management |
-| Governare | Il sistema della società | operating-review | management |
-| Governare | Il sistema della società | raid-register | management |
-| Governare | Il sistema della società | ai-ops-policy | management |
-| Governare | Il sistema della società | change-adoption | management |
-| Governare | Il sistema della società | data-residency | management |
-| Governare | Il sistema della società | decision-debt | finance |
-| Governare | Il sistema della società | insurance-renewal | finance |
-| Integrare | Integrare | acquired-org-onboard | mergers-acquisitions |
-| Integrare | Integrare | brand-architecture-deal | mergers-acquisitions |
-| Integrare | Integrare | contract-novation | mergers-acquisitions |
-| Integrare | Integrare | control-handover | mergers-acquisitions |
-| Integrare | Integrare | culture-fault-lines | mergers-acquisitions |
-| Integrare | Integrare | day1-continuity | mergers-acquisitions |
-| Integrare | Integrare | day1-employee-pack | mergers-acquisitions |
-| Integrare | Integrare | flight-risk-90 | mergers-acquisitions |
-| Integrare | Integrare | imo-charter | mergers-acquisitions |
-| Integrare | Integrare | joint-roadmap-q1 | mergers-acquisitions |
-| Integrare | Integrare | key-talent-slate | mergers-acquisitions |
-| Integrare | Integrare | leadership-day1 | mergers-acquisitions |
-| Integrare | Integrare | named-account-day1 | mergers-acquisitions |
-| Integrare | Integrare | operating-model-choice | mergers-acquisitions |
-| Integrare | Integrare | packaging-collision | mergers-acquisitions |
-| Integrare | Integrare | portfolio-keep-kill | mergers-acquisitions |
-| Integrare | Integrare | stack-decision | mergers-acquisitions |
-| Integrare | Integrare | synergy-tracker | mergers-acquisitions |
-| Integrare | Integrare | title-grade-map | mergers-acquisitions |
-| Integrare | Integrare | tsa-schedule | mergers-acquisitions |
-| Integrare | Integrare | integration-100 | management |
-| Dire e fare il file | Voce pubblica | bio-pack | branding |
-| Dire e fare il file | Voce pubblica | editorial-calendar | branding |
-| Dire e fare il file | Voce pubblica | positioning-house | branding |
-| Dire e fare il file | Voce pubblica | social-carousel | branding |
-| Dire e fare il file | Voce pubblica | thought-leadership-thesis | branding |
-| Dire e fare il file | Voce pubblica | voice-blueprint | writing |
-| Dire e fare il file | Voce pubblica | analyst-brief | comms |
-| Dire e fare il file | Il file | document-kit | documents |
-| Dire e fare il file | Il file | finance-workbook | documents |
-| Dire e fare il file | Il file | consulting-deck | documents |
-| Dire e fare il file | Il file | research-paper | documents |
-| Dire e fare il file | Il file | prd-spec | documents |
-| Dire e fare il file | Il file | pyramid-principle | writing |
-| La settimana e il catalogo | Settimana | signal-vs-noise | productivity |
-| La settimana e il catalogo | Settimana | calendar-audit | productivity |
-| La settimana e il catalogo | Settimana | weekly-cadence | productivity |
-| La settimana e il catalogo | Settimana | wip-limit | productivity |
-| La settimana e il catalogo | Settimana | commitment-register | productivity |
-| La settimana e il catalogo | Settimana | decision-journal | learning |
-| La settimana e il catalogo | Metodo | source-to-competence | learning |
-| La settimana e il catalogo | Metodo | competence-to-skill | learning |
-| La settimana e il catalogo | Metodo | team-method-transfer | learning |
-| La settimana e il catalogo | Catalogo | find-skill | productivity |
-| La settimana e il catalogo | Catalogo | create-skill | productivity |
-| La settimana e il catalogo | Catalogo | create-project | productivity |
-| La settimana e il catalogo | Catalogo | repo-setup | productivity |
+| Understand | Stuck | first-principles | problem-solving |
+| Understand | Stuck | verified-hard-problem | problem-solving |
+| Understand | Stuck | missing-axis | problem-solving |
+| Understand | Stuck | empty-and | problem-solving |
+| Understand | Stuck | red-queen | problem-solving |
+| Understand | Fake or worthless | ghost-problem | problem-solving |
+| Understand | Fake or worthless | value-problem-solver | problem-solving |
+| Understand | Fake or worthless | cobra-equilibrium | problem-solving |
+| Understand | Diagnosis | issue-tree | strategy |
+| Understand | Diagnosis | pre-mortem | management |
+| Bet | The bet | business-case | strategy |
+| Bet | The bet | capital-allocation | strategy |
+| Bet | The bet | competitive-teardown | strategy |
+| Bet | The bet | customer-concentration | strategy |
+| Bet | The bet | experiment-brief | strategy |
+| Bet | The bet | jobs-to-be-done | strategy |
+| Bet | The bet | kill-criteria | strategy |
+| Bet | The bet | make-vs-buy | strategy |
+| Bet | The bet | margin-bridge | strategy |
+| Bet | The bet | market-entry | strategy |
+| Bet | The bet | okr-cascade | strategy |
+| Bet | The bet | partner-memo | strategy |
+| Bet | The bet | pr-faq | strategy |
+| Bet | The bet | pricing-one-pager | strategy |
+| Bet | The bet | product-sunset | strategy |
+| Bet | The bet | scenario-planning | strategy |
+| Bet | The bet | unit-economics | strategy |
+| Bet | The bet | win-loss | strategy |
+| Bet | The bet | portfolio-stage-gate | management |
+| Bet | The bet | deprecation-notice | delivery |
+| Bet | Ownership and the raise | fundraising-one-pager | strategy |
+| Bet | Ownership and the raise | term-sheet-read | strategy |
+| Bet | Ownership and the raise | loi-screen | strategy |
+| Bet | Ownership and the raise | cap-table | finance |
+| Bet | Ownership and the raise | follow-on | finance |
+| Sell and keep the customer | Qualify | bid-no-bid | commercial |
+| Sell and keep the customer | Qualify | deal-desk | commercial |
+| Sell and keep the customer | Qualify | exec-sponsor-live | commercial |
+| Sell and keep the customer | Qualify | discovery-call | comms |
+| Sell and keep the customer | Qualify | economic-buyer | comms |
+| Sell and keep the customer | Qualify | champion-coach | comms |
+| Sell and keep the customer | Qualify | objection-map | comms |
+| Sell and keep the customer | Qualify | mutual-action-plan | accounts |
+| Sell and keep the customer | Close | close-ask | comms |
+| Sell and keep the customer | Close | negotiation-trades | comms |
+| Sell and keep the customer | Close | proposal-narrative | comms |
+| Sell and keep the customer | Close | demo-narrative | comms |
+| Sell and keep the customer | Close | proof-story | comms |
+| Sell and keep the customer | Close | intro-ask | comms |
+| Sell and keep the customer | Close | customer-ceo-letter | comms |
+| Sell and keep the customer | Close | reference-ask | commercial |
+| Sell and keep the customer | Close | discount-exception | strategy |
+| Sell and keep the customer | Close | sales-proposal | documents |
+| Sell and keep the customer | Close | sales-datasheet | documents |
+| Sell and keep the customer | Close | solution-brief | documents |
+| Sell and keep the customer | Close | battle-card | documents |
+| Sell and keep the customer | Close | value-eng | documents |
+| Sell and keep the customer | Close | trust-pack | documents |
+| Sell and keep the customer | Revenue book | forecast-call | commercial |
+| Sell and keep the customer | Revenue book | nrr-bridge | commercial |
+| Sell and keep the customer | Revenue book | cohort-retention | commercial |
+| Sell and keep the customer | Revenue book | channel-conflict | commercial |
+| Sell and keep the customer | Revenue book | partner-exit | commercial |
+| Sell and keep the customer | Revenue book | rate-card | delivery |
+| Sell and keep the customer | Named account | account-handoff | accounts |
+| Sell and keep the customer | Named account | account-health | accounts |
+| Sell and keep the customer | Named account | account-plan | accounts |
+| Sell and keep the customer | Named account | book-of-business | accounts |
+| Sell and keep the customer | Named account | churn-save | accounts |
+| Sell and keep the customer | Named account | client-escalation | accounts |
+| Sell and keep the customer | Named account | expansion-whitespace | accounts |
+| Sell and keep the customer | Named account | renewal-risk | accounts |
+| Sell and keep the customer | Named account | value-realization | accounts |
+| Sell and keep the customer | Named account | qbr | management |
+| Deliver | Authorize | project-charter | project |
+| Deliver | Authorize | kickoff-pack | project |
+| Deliver | Authorize | scope-baseline | project |
+| Deliver | Authorize | budget-baseline | project |
+| Deliver | Authorize | raci-delivery | project |
+| Deliver | Authorize | assumption-log | project |
+| Deliver | Authorize | program-charter | management |
+| Deliver | Run | weekly-status | project |
+| Deliver | Run | sponsor-status | project |
+| Deliver | Run | sponsor-brief | project |
+| Deliver | Run | project-health | project |
+| Deliver | Run | milestone-burn | project |
+| Deliver | Run | critical-path | project |
+| Deliver | Run | eac-pulse | project |
+| Deliver | Run | estimate-confidence | project |
+| Deliver | Run | dependency-unblock | project |
+| Deliver | Run | issue-escalate | project |
+| Deliver | Run | change-control | project |
+| Deliver | Run | client-ticket | project |
+| Deliver | Run | decision-log | project |
+| Deliver | Run | pmo-cadence | project |
+| Deliver | Run | steering-pack | project |
+| Deliver | Run | contingency-reserve | project |
+| Deliver | Run | unbilled-leakage | delivery |
+| Deliver | Go-live | phase-gate | project |
+| Deliver | Go-live | quality-dod | project |
+| Deliver | Go-live | go-live-readiness | project |
+| Deliver | Go-live | cutover-plan | project |
+| Deliver | Go-live | acceptance-signoff | project |
+| Deliver | Go-live | schedule-crash | project |
+| Deliver | Go-live | recovery-plan | project |
+| Deliver | Go-live | launch-brief | delivery |
+| Deliver | Go-live | e2e-manual-test-list | delivery |
+| Deliver | After | ops-handover | project |
+| Deliver | After | benefits-realization | project |
+| Deliver | After | project-close | project |
+| Deliver | After | lessons-register | project |
+| Deliver | After | after-action-review | management |
+| Deliver | Many projects and vendors | ims-rollup | project |
+| Deliver | Many projects and vendors | interdependency-map | project |
+| Deliver | Many projects and vendors | program-roadmap | project |
+| Deliver | Many projects and vendors | vendor-orchestration | project |
+| Deliver | Many projects and vendors | vendor-milestone | project |
+| Deliver | Many projects and vendors | vendor-scorecard | management |
+| Deliver | Many projects and vendors | vendor-sow | management |
+| Deliver | Staff | capacity-demand | delivery |
+| Deliver | Staff | resource-collision | delivery |
+| Deliver | Staff | staffing-mix | delivery |
+| Deliver | Staff | utilization-bench | delivery |
+| Govern | Month and cash | close-calendar | finance |
+| Govern | Month and cash | covenant-compliance | finance |
+| Govern | Month and cash | data-reconciliation | finance |
+| Govern | Month and cash | pe-monthly-flash | finance |
+| Govern | Month and cash | reforecast | finance |
+| Govern | Month and cash | working-capital | finance |
+| Govern | Month and cash | budget-variance | management |
+| Govern | Month and cash | cash-runway | management |
+| Govern | People | one-on-one | management |
+| Govern | People | skip-level | management |
+| Govern | People | hiring-scorecard | management |
+| Govern | People | comp-band-decision | management |
+| Govern | People | incentive-plan | management |
+| Govern | People | succession-slate | management |
+| Govern | People | span-of-control | management |
+| Govern | People | org-one-pager | management |
+| Govern | People | director-onboarding | management |
+| Govern | People | headcount-plan | management |
+| Govern | People | ninety-day-onboarding | learning |
+| Govern | People | offer-conversation | writing |
+| Govern | People | difficult-conversation | writing |
+| Govern | Board and investors | board-calendar | management |
+| Govern | Board and investors | executive-board-memo | management |
+| Govern | Board and investors | board-spoken | comms |
+| Govern | Board and investors | investor-spoken | comms |
+| Govern | Board and investors | board-qa-prep | writing |
+| Govern | Board and investors | investor-update | writing |
+| Govern | The room | decision-meeting | management |
+| Govern | The room | decision-rights | management |
+| Govern | The room | stakeholder-alignment | management |
+| Govern | The room | stakeholder-message-map | comms |
+| Govern | The room | room-narrative | comms |
+| Govern | The room | pre-read | comms |
+| Govern | The room | hostile-room | comms |
+| Govern | The room | cascade-script | comms |
+| Govern | The room | follow-up-48h | comms |
+| Govern | The room | all-hands | writing |
+| Govern | The room | meeting-notes-to-decisions | writing |
+| Govern | The room | principal-brief | writing |
+| Govern | Incident | severity-customer | delivery |
+| Govern | Incident | sla-credit | delivery |
+| Govern | Incident | crisis-holding | writing |
+| Govern | Incident | cyber-incident-brief | management |
+| Govern | Incident | litigation-reserve | management |
+| Govern | The company system | operating-review | management |
+| Govern | The company system | raid-register | management |
+| Govern | The company system | ai-ops-policy | management |
+| Govern | The company system | change-adoption | management |
+| Govern | The company system | data-residency | management |
+| Govern | The company system | decision-debt | finance |
+| Govern | The company system | insurance-renewal | finance |
+| Integrate | Integrate | acquired-org-onboard | mergers-acquisitions |
+| Integrate | Integrate | brand-architecture-deal | mergers-acquisitions |
+| Integrate | Integrate | contract-novation | mergers-acquisitions |
+| Integrate | Integrate | control-handover | mergers-acquisitions |
+| Integrate | Integrate | culture-fault-lines | mergers-acquisitions |
+| Integrate | Integrate | day1-continuity | mergers-acquisitions |
+| Integrate | Integrate | day1-employee-pack | mergers-acquisitions |
+| Integrate | Integrate | flight-risk-90 | mergers-acquisitions |
+| Integrate | Integrate | imo-charter | mergers-acquisitions |
+| Integrate | Integrate | joint-roadmap-q1 | mergers-acquisitions |
+| Integrate | Integrate | key-talent-slate | mergers-acquisitions |
+| Integrate | Integrate | leadership-day1 | mergers-acquisitions |
+| Integrate | Integrate | named-account-day1 | mergers-acquisitions |
+| Integrate | Integrate | operating-model-choice | mergers-acquisitions |
+| Integrate | Integrate | packaging-collision | mergers-acquisitions |
+| Integrate | Integrate | portfolio-keep-kill | mergers-acquisitions |
+| Integrate | Integrate | stack-decision | mergers-acquisitions |
+| Integrate | Integrate | synergy-tracker | mergers-acquisitions |
+| Integrate | Integrate | title-grade-map | mergers-acquisitions |
+| Integrate | Integrate | tsa-schedule | mergers-acquisitions |
+| Integrate | Integrate | integration-100 | management |
+| Voice and the file | Public voice | bio-pack | branding |
+| Voice and the file | Public voice | editorial-calendar | branding |
+| Voice and the file | Public voice | positioning-house | branding |
+| Voice and the file | Public voice | social-carousel | branding |
+| Voice and the file | Public voice | thought-leadership-thesis | branding |
+| Voice and the file | Public voice | voice-blueprint | writing |
+| Voice and the file | Public voice | analyst-brief | comms |
+| Voice and the file | The file | document-kit | documents |
+| Voice and the file | The file | finance-workbook | documents |
+| Voice and the file | The file | consulting-deck | documents |
+| Voice and the file | The file | research-paper | documents |
+| Voice and the file | The file | prd-spec | documents |
+| Voice and the file | The file | pyramid-principle | writing |
+| The week and the catalog | The week | signal-vs-noise | productivity |
+| The week and the catalog | The week | calendar-audit | productivity |
+| The week and the catalog | The week | weekly-cadence | productivity |
+| The week and the catalog | The week | wip-limit | productivity |
+| The week and the catalog | The week | commitment-register | productivity |
+| The week and the catalog | The week | decision-journal | learning |
+| The week and the catalog | Method | source-to-competence | learning |
+| The week and the catalog | Method | competence-to-skill | learning |
+| The week and the catalog | Method | team-method-transfer | learning |
+| The week and the catalog | Catalog | find-skill | productivity |
+| The week and the catalog | Catalog | create-skill | productivity |
+| The week and the catalog | Catalog | create-project | productivity |
+| The week and the catalog | Catalog | repo-setup | productivity |

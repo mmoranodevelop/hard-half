@@ -123,34 +123,34 @@ def self_test() -> int:
 
         ok_rows, parse_errors = parse_table(
             header
-            + "| Capire | Bloccato | alpha | problem-solving |\n"
-            + "| Capire | Bloccato | beta | problem-solving |\n"
+            + "| Understand | Stuck | alpha | problem-solving |\n"
+            + "| Understand | Stuck | beta | problem-solving |\n"
         )
         ok_errors = parse_errors + compare(ok_rows, disk)
         if ok_errors:
             failures.append(f"pass case: {ok_errors!r}")
 
         missing_rows, _ = parse_table(
-            header + "| Capire | Bloccato | alpha | problem-solving |\n"
+            header + "| Understand | Stuck | alpha | problem-solving |\n"
         )
         expect("missing", compare(missing_rows, disk), "beta")
 
         dup_rows, _ = parse_table(
             header
-            + "| Capire | Bloccato | alpha | problem-solving |\n"
-            + "| Capire | Bloccato | alpha | problem-solving |\n"
-            + "| Capire | Bloccato | beta | problem-solving |\n"
+            + "| Understand | Stuck | alpha | problem-solving |\n"
+            + "| Understand | Stuck | alpha | problem-solving |\n"
+            + "| Understand | Stuck | beta | problem-solving |\n"
         )
         expect("duplicate", compare(dup_rows, disk), "repeated")
 
         wrong_rows, _ = parse_table(
             header
-            + "| Capire | Bloccato | alpha | comms |\n"
-            + "| Capire | Bloccato | beta | problem-solving |\n"
+            + "| Understand | Stuck | alpha | comms |\n"
+            + "| Understand | Stuck | beta | problem-solving |\n"
         )
         expect("folder", compare(wrong_rows, disk), "comms")
 
-        _write_table(root, header + "| Capire | Bloccato | alpha | problem-solving |\n")
+        _write_table(root, header + "| Understand | Stuck | alpha | problem-solving |\n")
         expect("file", collect_errors(root), "beta")
 
     if failures:
