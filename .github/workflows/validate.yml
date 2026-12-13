@@ -40,15 +40,20 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           base="${{ github.event.pull_request.base.sha }}"
-          if git diff --quiet "$base" HEAD -- skills/ .claude-plugin/ .codex-plugin/ .agents/plugins/; then
+          if git diff --quiet "$base" HEAD -- hard-half/ .claude-plugin/ .agents/plugins/; then
             echo "No skill or manifest changes — version bump not required."
             exit 0
           fi
-          old=$(git show "$base:.claude-plugin/plugin.json" \
-                | python3 -c "import json,sys; print(json.load(sys.stdin).get('version',''))")
-          new=$(python3 -c "import json; print(json.load(open('.claude-plugin/plugin.json')).get('version',''))")
+          if git cat-file -e "$base:hard-half/.claude-plugin/plugin.json" 2>/dev/null; then
+            old=$(git show "$base:hard-half/.claude-plugin/plugin.json" \
+                  | python3 -c "import json,sys; print(json.load(sys.stdin).get('version',''))")
+          else
+            old=$(git show "$base:.claude-plugin/plugin.json" \
+                  | python3 -c "import json,sys; print(json.load(sys.stdin).get('version',''))")
+          fi
+          new=$(python3 -c "import json; print(json.load(open('hard-half/.claude-plugin/plugin.json')).get('version',''))")
           if [ "$old" = "$new" ]; then
-            echo "::error file=.claude-plugin/plugin.json::skills/ changed but version is still '$new'. Plugin users will never receive this change — bump it."
+            echo "::error file=hard-half/.claude-plugin/plugin.json::skills/ changed but version is still '$new'. Plugin users will never receive this change — bump it."
             exit 1
           fi
           echo "Version bumped: $old -> $new"

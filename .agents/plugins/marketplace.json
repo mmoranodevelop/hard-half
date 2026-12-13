@@ -8,7 +8,7 @@
       "name": "hard-half",
       "source": {
         "source": "local",
-        "path": "./"
+        "path": "./hard-half"
       },
       "policy": {
         "installation": "AVAILABLE",

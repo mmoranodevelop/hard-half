@@ -8,15 +8,15 @@ Shared vocabulary for this repository. When a term appears in a `SKILL.md`, it m
 
 **Channel A** — the `skills` CLI (`npx skills add owner/repo`). The registry is GitHub itself, not npm: `owner/repo` maps directly onto the repository. Nothing is published to a package registry. Files are **copied** into the user's project, so the user owns and may edit them.
 
-**Channel B** — the Claude Code plugin marketplace. `.claude-plugin/marketplace.json` at the repo root catalogs plugins; `.claude-plugin/plugin.json` declares this one. Installs a **managed, read-only, always-current** bundle. Skills are namespaced: `/hard-half:first-principles`.
+**Channel B** — the Claude Code plugin marketplace. `.claude-plugin/marketplace.json` at the repo root catalogs the plugin and points `source` at `./hard-half`. `hard-half/.claude-plugin/plugin.json` declares the skills. Installs a **managed, read-only, always-current** bundle. Skills are namespaced: `/hard-half:first-principles`.
 
-**Channel C** — the Codex / ChatGPT plugin marketplace. `.agents/plugins/marketplace.json` catalogs the plugin; `.codex-plugin/plugin.json` is the Codex identity. Codex also accepts the Claude marketplace as a legacy catalog. Users add it with `codex plugin marketplace add mmoranodevelop/hard-half`.
+**Channel C** — the Codex / ChatGPT plugin marketplace. `.agents/plugins/marketplace.json` catalogs the plugin and points at `./hard-half`. `hard-half/.codex-plugin/plugin.json` is the Codex identity. Codex also accepts the Claude marketplace as a legacy catalog. Users add it with `codex plugin marketplace add mmoranodevelop/hard-half`.
 
 **skills.sh page** — the public catalog listing at `skills.sh/owner/repo`. Groupings live in `skills.sh.json` at the repo root. Display only: it does not change how the CLI installs. skills.sh reads the file after an install with telemetry enabled, not when someone visits the page.
 
 **Immutable slug** — a public identifier users install with. Three of them: the marketplace name and the plugin name (both `hard-half`), and each skill's `name`. Changing one breaks existing installations with *plugin-not-found* or a dead invocation path. `displayName` is the mutable label — change that instead.
 
-**Category** — the folder grouping skills on disk: `skills/<category>/<name>/`. Organisational only; it carries no meaning to either channel and does not appear in invocation.
+**Process folder** — the folder grouping skills on disk: `hard-half/skills/<process>/<name>/`. It is the work moment (`understand`, `bet`, `customer`, `deliver`, `govern`, `integrate`, `voice`, `week`). Organisational only; it carries no meaning in the invocation. The invocation is the slug.
 
 **Skill declaration** — the full path of a skill in `plugin.json`'s `skills` array. Because categories nest skills one level below where the plugin's default scan looks, the declaration is what actually loads them. An undeclared skill is valid, installs, and is invisible on channel B — silently. CI treats a missing declaration as a build failure.
 

@@ -1,5 +1,7 @@
 # Codex marketplace lives at repo root, same as the Claude plugin
 
+> Superseded in part by [ADR 0005](0005-one-plugin-directory.md). The catalog stays at `.agents/plugins/marketplace.json`. The plugin identity moved to `hard-half/.codex-plugin/plugin.json`, and `source.path` is `./hard-half`, so Codex reads the same tree the directory listing scans.
+
 ## Context
 
 Codex and ChatGPT now read a plugin marketplace at `.agents/plugins/marketplace.json`, plus a plugin identity at `.codex-plugin/plugin.json`. The documented happy path stores plugins under `plugins/<name>/`. That layout is the same trap [ADR 0001](0001-repo-root-is-the-plugin.md) already rejected for Claude: the skills tree would sit *above* the plugin root, and every plugin path must start with `./`.

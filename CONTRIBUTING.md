@@ -18,14 +18,14 @@ Thanks for considering it. This repo has a narrow bar, and stating it up front s
    npx skills init your-skill-name
    ```
 
-   Then move it to `skills/<category>/your-skill-name/` — pick an existing category or add one. Current: `accounts`, `branding`, `commercial`, `comms`, `delivery`, `documents`, `finance`, `five-horizons`, `learning`, `mergers-acquisitions`, `management`, `problem-solving`, `productivity`, `project`, `strategy`, `writing`.
+   Then move it to `hard-half/skills/<process>/your-skill-name/`. The process is the work moment: `understand`, `bet`, `customer`, `deliver`, `govern`, `integrate`, `voice`, `week`. `deprecated/`, `wip/`, and `draft/` stay the folders for skills that do not ship.
 
-   For the craft itself — description as a routing rule, the information hierarchy, leading words, testing that it actually fires — use the [`create-skill`](skills/productivity/create-skill/SKILL.md) skill. It is the discipline this repo holds itself to.
+   For the craft itself — description as a routing rule, the information hierarchy, leading words, testing that it actually fires — use the [`create-skill`](hard-half/skills/week/create-skill/SKILL.md) skill. It is the discipline this repo holds itself to.
 
-   **Then add its full path to the `skills` array in `.claude-plugin/plugin.json`:**
+   **Then add its full path to the `skills` array in `hard-half/.claude-plugin/plugin.json`:**
 
    ```json
-   "skills": ["./skills/problem-solving/first-principles", "./skills/<category>/your-skill-name"]
+   "skills": ["./skills/understand/first-principles", "./skills/<category>/your-skill-name"]
    ```
 
    This is not optional bookkeeping. The plugin's default `skills/` scan looks one level down, finds category folders, and stops — the explicit array is the only thing that loads a nested skill. Skip it and your skill installs cleanly and is invisible to every plugin user, with no error. CI fails on this and tells you the exact line to add.
@@ -44,7 +44,7 @@ Thanks for considering it. This repo has a narrow bar, and stating it up front s
 
    If the skill is user-invoked, it also needs `policy.allow_implicit_invocation: false` here *and* `disable-model-invocation: true` in the frontmatter — both, or the skill behaves differently per harness. See [`.agents/invocation.md`](.agents/invocation.md).
 
-5. **Add it to the bucket `README.md`** at `skills/<category>/README.md`, under the right invocation heading.
+5. **Add it to the process `README.md`** at `hard-half/skills/<process>/README.md`, and add a row to `hard-half/skills/week/find-skill/references/work-moments.md`. The folder cell is the process directory. `scripts/check_work_moments.py` fails the build when the row and the disk disagree.
 
    Add the skill slug to the matching group in [`skills.sh.json`](skills.sh.json) at the repo root. That file only changes how the catalog appears on [skills.sh](https://www.skills.sh/docs/customize) — not how the CLI installs. Skip it and the skill lands in "Other skills".
 
@@ -73,7 +73,7 @@ Thanks for considering it. This repo has a narrow bar, and stating it up front s
    - [ ] The body produces a useful output, not a description of an output
    - [ ] It works in a repository that isn't yours
 
-10. **Bump the version** in `.claude-plugin/plugin.json`. Channel B pins to that string, so users don't receive the change until it moves — an unbumped release is invisible to everyone who already installed. CI fails a pull request that touches `skills/` without moving it.
+10. **Bump the version** in `hard-half/.claude-plugin/plugin.json`, and keep the same string in `.claude-plugin/marketplace.json` and `hard-half/.codex-plugin/plugin.json`. Channel B pins to that string, so users don't receive the change until it moves — an unbumped release is invisible to everyone who already installed. CI fails a pull request that touches `hard-half/` without moving it.
 
 ## Compliance — read before your first commit
 

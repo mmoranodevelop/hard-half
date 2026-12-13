@@ -1,5 +1,7 @@
 # Skills live in category folders, and every one must be declared explicitly
 
+> The folder under `skills/` is now a work moment (`understand`, `bet`, `customer`, `deliver`, `govern`, `integrate`, `voice`, `week`). See [ADR 0005](0005-one-plugin-directory.md). The declaration rule is unchanged: every nested skill needs its own path in `hard-half/.claude-plugin/plugin.json`.
+
 Skills are at `skills/<category>/<name>/SKILL.md` — `problem-solving/` today, `delivery/` and `comms/` planned. Categories keep the set navigable as it grows past a handful.
 
 This has a consequence that is easy to get wrong twice, in opposite directions.
@@ -11,7 +13,7 @@ The plugin's default scan of `skills/` looks for `<name>/SKILL.md` **one level d
 What loads them is the explicit array in `plugin.json`:
 
 ```json
-"skills": ["./skills/problem-solving/first-principles"]
+"skills": ["./skills/understand/first-principles"]
 ```
 
 Each skill needs its own full path. There is no glob, no category-level include, no recursion.

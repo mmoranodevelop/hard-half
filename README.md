@@ -71,7 +71,7 @@ Don't browse two hundred files. Tell the agent the situation:
 I need the skill for [the room / the artifact / the decision].
 ```
 
-[`find-skill`](skills/productivity/find-skill/SKILL.md) names the one that owns that job — and the two neighbours it is not.
+[`find-skill`](hard-half/skills/week/find-skill/SKILL.md) names the one that owns that job — and the two neighbours it is not.
 
 These follow the [Agent Skills](https://agentskills.io) open standard. [A lot of clients load them](https://agentskills.io/clients): Claude Code, Claude chat and Cowork, ChatGPT and Codex, Cursor, GitHub Copilot, Gemini CLI, Amp, OpenCode, Goose, and others. Claude and Codex have a plugin store. Everywhere else is a directory: `~/.agents/skills/` (user) and `.agents/skills/` (project). The CLI writes there.
 
@@ -89,31 +89,31 @@ These follow the [Agent Skills](https://agentskills.io) open standard. [A lot of
 
 The stated problem was a ghost — a proxy metric, a war that already ended, a slogan nobody can source. Prove it is load-bearing, or name the problem whose death would make this one evaporate.
 
-→ [`ghost-problem`](skills/problem-solving/ghost-problem/SKILL.md)
+→ [`ghost-problem`](hard-half/skills/understand/ghost-problem/SKILL.md)
 
 ### 2. Seven things are on. Nothing is moving.
 
 Cut to the 3–5 items that move the mission in the next 18 hours. Everything else gets a disposition: delegated, deferred, batched, or deleted.
 
-→ [`signal-vs-noise`](skills/productivity/signal-vs-noise/SKILL.md)
+→ [`signal-vs-noise`](hard-half/skills/week/signal-vs-noise/SKILL.md)
 
 ### 3. The status update didn't decide anything.
 
 One page, one ASK, the exception — not a diary of activity. For a board or a CEO, the sibling is a decision memo, not a longer status.
 
-→ [`weekly-status`](skills/project/weekly-status/SKILL.md) · [`executive-board-memo`](skills/management/executive-board-memo/SKILL.md)
+→ [`weekly-status`](hard-half/skills/deliver/weekly-status/SKILL.md) · [`executive-board-memo`](hard-half/skills/govern/executive-board-memo/SKILL.md)
 
 ### 4. A client email became a messy ticket.
 
 Read the list's live fields. Bind type, size, and dates to real option IDs. Don't invent the schema.
 
-→ [`client-ticket`](skills/project/client-ticket/SKILL.md)
+→ [`client-ticket`](hard-half/skills/deliver/client-ticket/SKILL.md)
 
 ### 5. I wrote a skill and the agent never uses it.
 
 The `description` is a routing rule, not a title. Write it first. Test the three nearest requests that must stay silent.
 
-→ [`create-skill`](skills/productivity/create-skill/SKILL.md)
+→ [`create-skill`](hard-half/skills/week/create-skill/SKILL.md)
 
 ## The catalog
 
@@ -124,26 +124,18 @@ Skills divide on one axis: **who can invoke them.**
 
 A user-invoked skill may call model-invoked ones, never another user-invoked one.
 
-On disk: `skills/<category>/<name>/`. Each bucket has a `README.md` for whoever adds a skill. [`find-skill`](skills/productivity/find-skill/SKILL.md) reads work moments, and opens a bucket README when you name that folder.
+On disk: `hard-half/skills/<process>/<name>/`. The process is the work moment. The slug is the invocation, and it does not include the folder. [`find-skill`](hard-half/skills/week/find-skill/SKILL.md) reads the moments, and opens a process README when you name that folder.
 
-| Bucket | Skills | Open when |
+| Process | Skills | Open when |
 |---|---:|---|
-| [problem-solving](skills/problem-solving/README.md) | 8 | Stuck, wrong problem, gamed metric, unsolved claim |
-| [productivity](skills/productivity/README.md) | 9 | Find a skill, write a skill, calendar, WIP |
-| [project](skills/project/README.md) | 38 | Charter to close, status, tickets, go-live |
-| [management](skills/management/README.md) | 32 | Board, people, RAID, operating rhythm |
-| [strategy](skills/strategy/README.md) | 23 | Case, price, market, kill criteria |
-| [accounts](skills/accounts/README.md) | 10 | Named account, renewal, save |
-| [commercial](skills/commercial/README.md) | 9 | Bid, desk, forecast, channel |
-| [comms](skills/comms/README.md) | 20 | Rooms that decide, spoken and written |
-| [delivery](skills/delivery/README.md) | 11 | Capacity, SLA, launch, leakage |
-| [finance](skills/finance/README.md) | 10 | Cash, close, capital |
-| [documents](skills/documents/README.md) | 11 | PRD, proposal, deck, workbook |
-| [writing](skills/writing/README.md) | 10 | Voice, memo, conversation |
-| [branding](skills/branding/README.md) | 5 | Bio, positioning, calendar |
-| [learning](skills/learning/README.md) | 5 | Turn a source into a method |
-| [five-horizons](skills/five-horizons/README.md) | 5 | Year to day, company or personal |
-| [mergers-acquisitions](skills/mergers-acquisitions/README.md) | 20 | Day-1, TSA, talent, brand after close |
+| [understand](hard-half/skills/understand/README.md) | 10 | Stuck, fake, or not diagnosed yet |
+| [bet](hard-half/skills/bet/README.md) | 25 | Choosing, pricing, or killing a bet, or reading a raise |
+| [customer](hard-half/skills/customer/README.md) | 39 | Qualify, close, the revenue book, or one named account |
+| [deliver](hard-half/skills/deliver/README.md) | 49 | Authorize, run, go live, after, several projects, or staff |
+| [govern](hard-half/skills/govern/README.md) | 51 | Cash, people, the board, the room, an incident, the company system |
+| [integrate](hard-half/skills/integrate/README.md) | 21 | A deal has closed and the work is the integration |
+| [voice](hard-half/skills/voice/README.md) | 13 | The public voice, or a file with no business moment of its own |
+| [week](hard-half/skills/week/README.md) | 18 | The year down to the day, the week, how the team learns, or this catalog |
 
 ## Design principles
 

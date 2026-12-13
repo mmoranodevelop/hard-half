@@ -4,39 +4,44 @@ Rules that apply to any agent working in this repository. These are conventions 
 
 ## What this repo is
 
-A public catalog of agent skills, distributed through three independent channels that read the same `skills/` tree:
+A public catalog of agent skills, distributed through three independent channels that read the same tree under `hard-half/skills/`:
 
-- **Channel A** — the `skills` CLI (`npx skills add mmoranodevelop/hard-half`), which copies files into a user's project.
-- **Channel B** — a Claude Code plugin marketplace (`.claude-plugin/`), which installs a managed read-only bundle.
-- **Channel C** — a Codex / ChatGPT plugin marketplace (`.agents/plugins/marketplace.json` + `.codex-plugin/plugin.json`). Codex also accepts the Claude marketplace as a legacy catalog.
+- **Channel A** — the `skills` CLI (`npx skills add mmoranodevelop/hard-half`), which copies files into a user's project. It follows the marketplace `source` and the `skills/` directory inside that plugin.
+- **Channel B** — a Claude Code plugin marketplace (`.claude-plugin/marketplace.json`), which installs a managed read-only bundle. The plugin itself is `hard-half/`.
+- **Channel C** — a Codex / ChatGPT plugin marketplace (`.agents/plugins/marketplace.json` + `hard-half/.codex-plugin/plugin.json`). Codex also accepts the Claude marketplace as a legacy catalog.
 
-All three read the same `skills/` directory. Anything that breaks one channel silently breaks a third of the distribution, so the structural rules below are not negotiable.
+All three read that one tree. Anything that breaks one channel silently breaks a third of the distribution, so the structural rules below are not negotiable.
+
+The directory listing scans `hard-half/` only. `AGENTS.md`, `scripts/`, and the ADRs stay at the repo root, outside that scan. One plugin. The slug stays `hard-half`.
 
 ## Structure
 
 ```
 .claude-plugin/
-  marketplace.json      # channel B catalog — must be at repo root
-  plugin.json           # plugin manifest; the repo root IS the plugin (source "./")
-.codex-plugin/
-  plugin.json           # channel C — Codex / ChatGPT plugin identity
+  marketplace.json      # channel B catalog — repo root; source is ./hard-half
+  icon.png              # not part of this layout change
+hard-half/              # the plugin. The directory scan is this folder.
+  .claude-plugin/
+    plugin.json         # manifest. skills paths are ./skills/<process>/<name>
+  .codex-plugin/
+    plugin.json         # channel C identity; skills: ./skills/
+  README.md
+  skills/
+    <process>/          # understand, bet, customer, deliver, govern, integrate, voice, week
+      README.md
+      <skill-name>/
+        SKILL.md        # required. name equals the directory, which is the invocation slug
+        agents/
+          openai.yaml
+        references/     # optional, loaded on demand
+design-source/fonts/    # font files. Banned inside the directory scan.
 skills.sh.json          # skills.sh repo page groupings — display only, not install
 .agents/
-  invocation.md         # user-invoked vs model-invoked, and how each harness enforces it
-  plugins/marketplace.json # channel C catalog (Codex also reads the Claude one)
+  invocation.md
+  plugins/marketplace.json # channel C catalog; path is ./hard-half
   adr/                  # why the repo is shaped this way — read before "fixing" it
-.out-of-scope/          # deliberately rejected, so it isn't re-litigated
-skills/
-  <category>/           # problem-solving, delivery, comms, …
-    README.md           # the bucket index, grouped by invocation
-    <skill-name>/
-      SKILL.md          # required
-      agents/
-        openai.yaml     # Codex display metadata — cross-harness
-      references/       # optional, loaded on demand
-      assets/           # optional, used in output
-      scripts/          # optional, executed without being read into context
-scripts/                # repo tooling — not shipped as a skill
+.out-of-scope/
+scripts/                # repo tooling — not inside the plugin
 .github/workflows/
 ```
 
@@ -44,17 +49,17 @@ scripts/                # repo tooling — not shipped as a skill
 
 Read the relevant ADR in [`.agents/adr/`](./.agents/adr/) before changing the plugin layout, the category structure, or the gitignore.
 
-**Skills live at exactly `skills/<category>/<name>/SKILL.md`.**
+**Skills live at exactly `hard-half/skills/<process>/<name>/SKILL.md`.** The process folder is the work moment. The slug is the directory name, and it does not change when the folder does.
 
-The category folder has a consequence that is easy to get wrong: **the plugin's default `skills/` scan does not reach into it.** That scan looks for `<name>/SKILL.md` one level down and finds category folders instead. What makes nested skills load is the explicit `skills` array in `plugin.json`:
+The process folder has a consequence that is easy to get wrong: **the plugin's default `skills/` scan does not reach into it.** That scan looks for `<name>/SKILL.md` one level down and finds process folders instead. What makes nested skills load is the explicit `skills` array in `hard-half/.claude-plugin/plugin.json`:
 
 ```json
-"skills": ["./skills/problem-solving/first-principles"]
+"skills": ["./skills/understand/first-principles"]
 ```
 
 Every skill needs its own full path in that array. Forget one and the skill is perfectly valid, installs without complaint, and is **simply absent for every channel-B user** — no error, anywhere. `validate_skills.py` fails the build on exactly this, and prints the line to add.
 
-A category listed nowhere in the array ships to nobody. That is the intended way to stage work: `deprecated/`, `wip/` and `draft/` are recognised as deliberately unshipped and downgraded to a warning.
+A process folder listed nowhere in the array ships to nobody. `deprecated/`, `wip/` and `draft/` stay the names for skills that are deliberately unshipped, and the validator downgrades those to a warning.
 
 ## The frontmatter contract
 
@@ -163,6 +168,10 @@ python3 scripts/compliance_check.py --repo-root .
 claude plugin validate . --strict
 ```
 
+```bash
+claude plugin validate hard-half --strict --profile directory
+```
+
 Both run in CI. The second one matters more than it looks: this repo turns delivery experience into public material, so the characteristic failure is publishing a client name or an internal identifier — and git history preserves it after deletion. Run the term layer locally (see `CONTRIBUTING.md`); CI can only run the pattern layer, because the term list is deliberately gitignored.
 
 ## Things that will break users
@@ -170,10 +179,11 @@ Both run in CI. The second one matters more than it looks: this repo turns deliv
 - **Renaming the plugin.** `hard-half` is an immutable public slug. Users installed with it; changing it breaks their installation with *plugin-not-found*. Change `displayName` instead.
 - **Renaming the marketplace.** Same reasoning for `hard-half`.
 - **Renaming a skill.** Same again — the invocation path changes.
-- **Adding `CLAUDE.md` at the plugin root.** The repository root is the plugin. Claude Code does not load that file as plugin context, and `claude plugin validate --strict` fails when the file is there. Keep contributor instructions in this file. Claude Code reads `AGENTS.md` when no `CLAUDE.md` is present. Instructions for plugin users ship as skills.
+- **Adding `CLAUDE.md` inside `hard-half/`.** That directory is the plugin the directory listing scans. Keep contributor instructions in this file, at the repo root, outside the scan. Instructions for plugin users ship as skills.
+- **Pointing the plugin at the repository root.** `source: "./"` pulls `scripts/`, this file, and font binaries into the listing. The plugin cannot point above itself either. Skills live inside `hard-half/`. See ADR 0005.
 - **Adding a skill without listing it in `plugin.json`'s `skills` array.** It ships to nobody on channel B, silently. CI catches this.
 - **Adding a skill without listing its slug in `skills.sh.json`.** The CLI still installs it; the skills.sh repo page dumps it into "Other skills". CI catches this.
-- **Nesting deeper than `skills/<category>/<name>/`.** Two levels is the contract; the validator enforces it.
+- **Nesting deeper than `hard-half/skills/<process>/<name>/`.** Two levels under `skills/` is the contract; the validator enforces it.
 - **Declaring components in both `plugin.json` and the marketplace entry.** With `strict: true` (the default) that is a conflict and the plugin fails to load. Components are declared in `plugin.json` only.
 
 ## Never publish
