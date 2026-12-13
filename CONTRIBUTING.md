@@ -18,11 +18,20 @@ Thanks for considering it. This repo has a narrow bar, and stating it up front s
    npx skills init your-skill-name
    ```
 
-   Then move it to `skills/<category>/your-skill-name/` — pick an existing category or add one. Current: `accounts`, `branding`, `commercial`, `comms`, `delivery`, `documents`, `finance`, `five-horizons`, `learning`, `mergers-acquisitions`, `management`, `problem-solving`, `productivity`, `project`, `strategy`, `writing`.
+   Then move it to `plugins/<plugin>/skills/<category>/your-skill-name/`. Pick the plugin that already holds that category. The directory caps a plugin at 512 files and 500 KiB of non-image text; if the category no longer fits, give it a new plugin directory instead of pushing this one over the line.
 
-   For the craft itself — description as a routing rule, the information hierarchy, leading words, testing that it actually fires — use the [`create-skill`](skills/productivity/create-skill/SKILL.md) skill. It is the discipline this repo holds itself to.
+   | Plugin | Categories |
+   |---|---|
+   | `hard-half` | `problem-solving`, `productivity`, `five-horizons` |
+   | `hard-half-delivery` | `project`, `delivery` |
+   | `hard-half-management` | `management`, `learning` |
+   | `hard-half-commercial` | `strategy`, `commercial`, `accounts`, `finance` |
+   | `hard-half-comms` | `comms`, `writing`, `documents`, `branding` |
+   | `hard-half-mergers` | `mergers-acquisitions` |
 
-   **Then add its full path to the `skills` array in `.claude-plugin/plugin.json`:**
+   For the craft itself — description as a routing rule, the information hierarchy, leading words, testing that it actually fires — use the [`create-skill`](plugins/hard-half/skills/productivity/create-skill/SKILL.md) skill. It is the discipline this repo holds itself to.
+
+   **Then add its full path to the `skills` array in that plugin's `plugins/<plugin>/.claude-plugin/plugin.json`.** The path is relative to the plugin directory:
 
    ```json
    "skills": ["./skills/problem-solving/first-principles", "./skills/<category>/your-skill-name"]
@@ -44,7 +53,7 @@ Thanks for considering it. This repo has a narrow bar, and stating it up front s
 
    If the skill is user-invoked, it also needs `policy.allow_implicit_invocation: false` here *and* `disable-model-invocation: true` in the frontmatter — both, or the skill behaves differently per harness. See [`.agents/invocation.md`](.agents/invocation.md).
 
-5. **Add it to the bucket `README.md`** at `skills/<category>/README.md`, under the right invocation heading.
+5. **Add it to the bucket `README.md`** at `plugins/<plugin>/skills/<category>/README.md`, under the right invocation heading.
 
    Add the skill slug to the matching group in [`skills.sh.json`](skills.sh.json) at the repo root. That file only changes how the catalog appears on [skills.sh](https://www.skills.sh/docs/customize) — not how the CLI installs. Skip it and the skill lands in "Other skills".
 
@@ -56,6 +65,10 @@ Thanks for considering it. This repo has a narrow bar, and stating it up front s
 
    ```bash
    claude plugin validate . --strict
+   ```
+
+   ```bash
+   for plugin in plugins/*; do claude plugin validate "$plugin" --strict; done
    ```
 
 7. **Link it locally and use it**, so the edit loop is instant:
@@ -73,7 +86,7 @@ Thanks for considering it. This repo has a narrow bar, and stating it up front s
    - [ ] The body produces a useful output, not a description of an output
    - [ ] It works in a repository that isn't yours
 
-10. **Bump the version** in `.claude-plugin/plugin.json`. Channel B pins to that string, so users don't receive the change until it moves — an unbumped release is invisible to everyone who already installed. CI fails a pull request that touches `skills/` without moving it.
+10. **Bump the version** in that plugin's `plugins/<plugin>/.claude-plugin/plugin.json`, and move `.claude-plugin/marketplace.json` and `.codex-plugin/plugin.json` to the same catalog version. Channel B pins to the plugin's string, so users don't receive the change until it moves — an unbumped release is invisible to everyone who already installed. CI fails a pull request that touches a plugin directory without moving its version.
 
 ## Compliance — read before your first commit
 

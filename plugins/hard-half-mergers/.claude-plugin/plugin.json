@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "hard-half-mergers",
+  "displayName": "The Hard Half \u2014 Mergers",
+  "version": "1.3.0",
+  "description": "Merger and acquisition skills for The Hard Half: day one, TSA, talent, and the operating model after close. Not the steady-state account plan and not the project control set; those are sibling plugins.",
+  "author": {
+    "name": "Manuel Morano",
+    "url": "https://github.com/mmoranodevelop"
+  },
+  "homepage": "https://github.com/mmoranodevelop/hard-half",
+  "repository": "https://github.com/mmoranodevelop/hard-half",
+  "license": "MIT",
+  "keywords": [
+    "mergers",
+    "acquisitions",
+    "integration"
+  ],
+  "skills": [
+    "./skills/mergers-acquisitions/acquired-org-onboard",
+    "./skills/mergers-acquisitions/brand-architecture-deal",
+    "./skills/mergers-acquisitions/contract-novation",
+    "./skills/mergers-acquisitions/control-handover",
+    "./skills/mergers-acquisitions/culture-fault-lines",
+    "./skills/mergers-acquisitions/day1-continuity",
+    "./skills/mergers-acquisitions/day1-employee-pack",
+    "./skills/mergers-acquisitions/flight-risk-90",
+    "./skills/mergers-acquisitions/imo-charter",
+    "./skills/mergers-acquisitions/joint-roadmap-q1",
+    "./skills/mergers-acquisitions/key-talent-slate",
+    "./skills/mergers-acquisitions/leadership-day1",
+    "./skills/mergers-acquisitions/named-account-day1",
+    "./skills/mergers-acquisitions/operating-model-choice",
+    "./skills/mergers-acquisitions/packaging-collision",
+    "./skills/mergers-acquisitions/portfolio-keep-kill",
+    "./skills/mergers-acquisitions/stack-decision",
+    "./skills/mergers-acquisitions/synergy-tracker",
+    "./skills/mergers-acquisitions/title-grade-map",
+    "./skills/mergers-acquisitions/tsa-schedule"
+  ]
+}

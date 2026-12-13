@@ -8,7 +8,7 @@
       "name": "hard-half",
       "source": {
         "source": "local",
-        "path": "./"
+        "path": "./plugins/hard-half"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -17,6 +17,81 @@
       "category": "Productivity",
       "interface": {
         "displayName": "The Hard Half"
+      }
+    },
+    {
+      "name": "hard-half-delivery",
+      "source": {
+        "source": "local",
+        "path": "./plugins/hard-half-delivery"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity",
+      "interface": {
+        "displayName": "The Hard Half \u2014 Delivery"
+      }
+    },
+    {
+      "name": "hard-half-management",
+      "source": {
+        "source": "local",
+        "path": "./plugins/hard-half-management"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity",
+      "interface": {
+        "displayName": "The Hard Half \u2014 Management"
+      }
+    },
+    {
+      "name": "hard-half-commercial",
+      "source": {
+        "source": "local",
+        "path": "./plugins/hard-half-commercial"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity",
+      "interface": {
+        "displayName": "The Hard Half \u2014 Commercial"
+      }
+    },
+    {
+      "name": "hard-half-comms",
+      "source": {
+        "source": "local",
+        "path": "./plugins/hard-half-comms"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity",
+      "interface": {
+        "displayName": "The Hard Half \u2014 Comms"
+      }
+    },
+    {
+      "name": "hard-half-mergers",
+      "source": {
+        "source": "local",
+        "path": "./plugins/hard-half-mergers"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity",
+      "interface": {
+        "displayName": "The Hard Half \u2014 Mergers"
       }
     }
   ]

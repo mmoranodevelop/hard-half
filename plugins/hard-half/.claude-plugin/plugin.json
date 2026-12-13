@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "hard-half",
+  "displayName": "The Hard Half",
+  "version": "1.3.0",
+  "description": "Skills for the hard half of professional work: first-principles attack on stuck problems, plus the daily skills that find the right skill, cut the day, and plan the year down to today. Projects, management, commercial work, rooms, and mergers are sibling plugins in this marketplace.",
+  "author": {
+    "name": "Manuel Morano",
+    "url": "https://github.com/mmoranodevelop"
+  },
+  "homepage": "https://github.com/mmoranodevelop/hard-half",
+  "repository": "https://github.com/mmoranodevelop/hard-half",
+  "license": "MIT",
+  "keywords": [
+    "reasoning",
+    "first-principles",
+    "problem-solving",
+    "productivity"
+  ],
+  "skills": [
+    "./skills/five-horizons/goal-cards",
+    "./skills/five-horizons/named-fears",
+    "./skills/five-horizons/never-miss-twice",
+    "./skills/five-horizons/one-habit",
+    "./skills/five-horizons/worst-day-floor",
+    "./skills/problem-solving/cobra-equilibrium",
+    "./skills/problem-solving/empty-and",
+    "./skills/problem-solving/first-principles",
+    "./skills/problem-solving/ghost-problem",
+    "./skills/problem-solving/missing-axis",
+    "./skills/problem-solving/red-queen",
+    "./skills/problem-solving/value-problem-solver",
+    "./skills/problem-solving/verified-hard-problem",
+    "./skills/productivity/calendar-audit",
+    "./skills/productivity/commitment-register",
+    "./skills/productivity/create-project",
+    "./skills/productivity/create-skill",
+    "./skills/productivity/find-skill",
+    "./skills/productivity/repo-setup",
+    "./skills/productivity/signal-vs-noise",
+    "./skills/productivity/weekly-cadence",
+    "./skills/productivity/wip-limit"
+  ]
+}

@@ -31,27 +31,15 @@ jobs:
       - name: Check for leaked credentials and internal identifiers
         run: python3 scripts/compliance_check.py --repo-root .
 
-      # Channel B shows users an update only when plugin.json's `version` string
+      # Channel B shows users an update only when that plugin's version string
       # changes. Ship a skill change without bumping it and existing installs
-      # silently keep the old copy forever. The Codex manifest carries the same
-      # version (validate_skills.py checks the three agree), so a change there
-      # counts too.
+      # silently keep the old copy forever. The marketplace version and the
+      # root Codex manifest move with it.
       - name: Require a version bump when skills change
         if: github.event_name == 'pull_request'
-        run: |
-          base="${{ github.event.pull_request.base.sha }}"
-          if git diff --quiet "$base" HEAD -- skills/ .claude-plugin/ .codex-plugin/ .agents/plugins/; then
-            echo "No skill or manifest changes — version bump not required."
-            exit 0
-          fi
-          old=$(git show "$base:.claude-plugin/plugin.json" \
-                | python3 -c "import json,sys; print(json.load(sys.stdin).get('version',''))")
-          new=$(python3 -c "import json; print(json.load(open('.claude-plugin/plugin.json')).get('version',''))")
-          if [ "$old" = "$new" ]; then
-            echo "::error file=.claude-plugin/plugin.json::skills/ changed but version is still '$new'. Plugin users will never receive this change — bump it."
-            exit 1
-          fi
-          echo "Version bumped: $old -> $new"
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: python3 scripts/check_version_bump.py
 
       # The official validator. Informational: it needs the Claude Code CLI, and
       # a failure to install it must not block a change that our own checks pass.
@@ -62,3 +50,6 @@ jobs:
           npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 || {
             echo "Claude Code CLI unavailable — skipping."; exit 0; }
           claude plugin validate . --strict
+          for plugin in plugins/*; do
+            claude plugin validate "$plugin" --strict
+          done

@@ -1,0 +1,6 @@
+{
+  "name": "hard-half-comms",
+  "version": "1.3.0",
+  "description": "Communication, writing, document, and branding skills for The Hard Half: the room, the page, and the file you leave behind. Not the deal maths and not the project plan; those are sibling plugins in this marketplace.",
+  "skills": "./skills/"
+}

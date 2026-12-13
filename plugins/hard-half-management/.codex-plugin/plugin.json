@@ -1,0 +1,6 @@
+{
+  "name": "hard-half-management",
+  "version": "1.3.0",
+  "description": "Management and learning skills for The Hard Half: the operating rhythm, the people decisions, and turning a source into a method the team can run. Not the project plan and not the deal; those are sibling plugins.",
+  "skills": "./skills/"
+}

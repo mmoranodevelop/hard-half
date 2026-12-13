@@ -1,0 +1,6 @@
+{
+  "name": "hard-half-commercial",
+  "version": "1.3.0",
+  "description": "Strategy, commercial, account, and finance skills for The Hard Half: the bet, the deal, the named account, and the number. Not the project plan and not the room script; those are sibling plugins in this marketplace.",
+  "skills": "./skills/"
+}

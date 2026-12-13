@@ -1,0 +1,6 @@
+{
+  "name": "hard-half",
+  "version": "1.3.0",
+  "description": "Skills for the hard half of professional work: first-principles attack on stuck problems, plus the daily skills that find the right skill, cut the day, and plan the year down to today. Projects, management, commercial work, rooms, and mergers are sibling plugins in this marketplace.",
+  "skills": "./skills/"
+}

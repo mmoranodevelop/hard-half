@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "hard-half",
   "description": "Skills for the hard half of professional work \u2014 the half that isn't writing code",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "owner": {
     "name": "Manuel Morano",
     "email": "m.morano.develop@gmail.com"
@@ -11,16 +11,103 @@
     {
       "name": "hard-half",
       "displayName": "The Hard Half",
-      "source": "./",
-      "description": "Skills for the hard half of professional work: the decisions, delivery, communication, and judgment that writing code never was. First-principles attack on stuck problems, plus the operating disciplines for strategy, deals, accounts, projects, and rooms that decide.",
+      "source": "./plugins/hard-half",
+      "description": "Skills for the hard half of professional work: first-principles attack on stuck problems, plus the daily skills that find the right skill, cut the day, and plan the year down to today. Projects, management, commercial work, rooms, and mergers are sibling plugins in this marketplace.",
       "category": "productivity",
       "tags": [
         "reasoning",
+        "problem-solving",
+        "productivity"
+      ],
+      "author": {
+        "name": "Manuel Morano"
+      },
+      "homepage": "https://github.com/mmoranodevelop/hard-half",
+      "repository": "https://github.com/mmoranodevelop/hard-half",
+      "license": "MIT"
+    },
+    {
+      "name": "hard-half-delivery",
+      "displayName": "The Hard Half \u2014 Delivery",
+      "source": "./plugins/hard-half-delivery",
+      "description": "Project and delivery skills for The Hard Half: charter through close, status, tickets, go-live, capacity, SLA, and launch. Not the reasoning set and not the management set; those are sibling plugins in this marketplace.",
+      "category": "productivity",
+      "tags": [
         "delivery",
-        "strategy",
+        "project",
+        "launch"
+      ],
+      "author": {
+        "name": "Manuel Morano"
+      },
+      "homepage": "https://github.com/mmoranodevelop/hard-half",
+      "repository": "https://github.com/mmoranodevelop/hard-half",
+      "license": "MIT"
+    },
+    {
+      "name": "hard-half-management",
+      "displayName": "The Hard Half \u2014 Management",
+      "source": "./plugins/hard-half-management",
+      "description": "Management and learning skills for The Hard Half: the operating rhythm, the people decisions, and turning a source into a method the team can run. Not the project plan and not the deal; those are sibling plugins.",
+      "category": "productivity",
+      "tags": [
         "management",
+        "learning"
+      ],
+      "author": {
+        "name": "Manuel Morano"
+      },
+      "homepage": "https://github.com/mmoranodevelop/hard-half",
+      "repository": "https://github.com/mmoranodevelop/hard-half",
+      "license": "MIT"
+    },
+    {
+      "name": "hard-half-commercial",
+      "displayName": "The Hard Half \u2014 Commercial",
+      "source": "./plugins/hard-half-commercial",
+      "description": "Strategy, commercial, account, and finance skills for The Hard Half: the bet, the deal, the named account, and the number. Not the project plan and not the room script; those are sibling plugins in this marketplace.",
+      "category": "productivity",
+      "tags": [
+        "strategy",
+        "commercial",
+        "accounts",
+        "finance"
+      ],
+      "author": {
+        "name": "Manuel Morano"
+      },
+      "homepage": "https://github.com/mmoranodevelop/hard-half",
+      "repository": "https://github.com/mmoranodevelop/hard-half",
+      "license": "MIT"
+    },
+    {
+      "name": "hard-half-comms",
+      "displayName": "The Hard Half \u2014 Comms",
+      "source": "./plugins/hard-half-comms",
+      "description": "Communication, writing, document, and branding skills for The Hard Half: the room, the page, and the file you leave behind. Not the deal maths and not the project plan; those are sibling plugins in this marketplace.",
+      "category": "productivity",
+      "tags": [
         "comms",
-        "operating-system"
+        "writing",
+        "documents"
+      ],
+      "author": {
+        "name": "Manuel Morano"
+      },
+      "homepage": "https://github.com/mmoranodevelop/hard-half",
+      "repository": "https://github.com/mmoranodevelop/hard-half",
+      "license": "MIT"
+    },
+    {
+      "name": "hard-half-mergers",
+      "displayName": "The Hard Half \u2014 Mergers",
+      "source": "./plugins/hard-half-mergers",
+      "description": "Merger and acquisition skills for The Hard Half: day one, TSA, talent, and the operating model after close. Not the steady-state account plan and not the project control set; those are sibling plugins.",
+      "category": "productivity",
+      "tags": [
+        "mergers",
+        "integration",
+        "day-one"
       ],
       "author": {
         "name": "Manuel Morano"

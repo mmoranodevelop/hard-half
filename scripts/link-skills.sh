@@ -31,10 +31,10 @@ while IFS= read -r -d '' skill_md; do
   fi
   names+=("$(basename "$src")")
   srcs+=("$src")
-done < <(find "$REPO/skills" -name SKILL.md -not -path '*/node_modules/*' -print0)
+done < <(find "$REPO/plugins" -name SKILL.md -not -path '*/node_modules/*' -print0)
 
 if [ ${#names[@]} -eq 0 ]; then
-  echo "no skills found under $REPO/skills" >&2
+  echo "no skills found under $REPO/plugins" >&2
   exit 1
 fi
 

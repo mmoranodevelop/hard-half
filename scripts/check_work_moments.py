@@ -8,22 +8,33 @@ import sys
 import tempfile
 from pathlib import Path
 
-TABLE_REL = Path("skills/productivity/find-skill/references/work-moments.md")
+TABLE_REL = Path(
+    "plugins/hard-half/skills/productivity/find-skill/references/work-moments.md"
+)
 SKILLS_SH_REL = Path("skills.sh.json")
 HEADER = ("Moment", "Step", "Slug", "Folder")
 UNSHIPPED = {"deprecated", "wip", "draft"}
 
 
+def skill_roots(repo_root: Path) -> list[Path]:
+    roots: list[Path] = []
+    plugins = repo_root / "plugins"
+    if plugins.is_dir():
+        roots.extend(sorted(path for path in plugins.glob("*/skills") if path.is_dir()))
+    legacy = repo_root / "skills"
+    if legacy.is_dir():
+        roots.append(legacy)
+    return roots
+
+
 def shipped_on_disk(repo_root: Path) -> dict[str, str]:
     found: dict[str, str] = {}
-    skills = repo_root / "skills"
-    if not skills.is_dir():
-        return found
-    for skill_md in sorted(skills.glob("*/*/SKILL.md")):
-        category = skill_md.parent.parent.name
-        if category in UNSHIPPED:
-            continue
-        found[skill_md.parent.name] = category
+    for skills in skill_roots(repo_root):
+        for skill_md in sorted(skills.glob("*/*/SKILL.md")):
+            category = skill_md.parent.parent.name
+            if category in UNSHIPPED:
+                continue
+            found[skill_md.parent.name] = category
     return found
 
 

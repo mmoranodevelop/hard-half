@@ -1,0 +1,6 @@
+{
+  "name": "hard-half-delivery",
+  "version": "1.3.0",
+  "description": "Project and delivery skills for The Hard Half: charter through close, status, tickets, go-live, capacity, SLA, and launch. Not the reasoning set and not the management set; those are sibling plugins in this marketplace.",
+  "skills": "./skills/"
+}

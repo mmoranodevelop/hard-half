@@ -5,10 +5,12 @@ Channel A (`npx skills add mmoranodevelop/hard-half`) needs every SKILL.md to ca
 `name` and `description` in YAML frontmatter — without them the skill is simply
 invisible to the CLI, with no error.
 
-Channel B (Claude Code plugin) needs `.claude-plugin/marketplace.json` and
-`.claude-plugin/plugin.json` to be valid, and needs skills to sit at
-`skills/<category>/<name>/SKILL.md` declared explicitly in plugin.json's `skills`
-array — the default scan does not reach into category folders.
+Channel B (Claude Code plugin) needs `.claude-plugin/marketplace.json` at the
+repo root and one `.claude-plugin/plugin.json` per directory under `plugins/`.
+Skills sit at `plugins/<plugin>/skills/<category>/<name>/SKILL.md` and are
+declared in that plugin's `skills` array — the default scan does not reach
+into category folders. Each plugin directory is what a directory submission
+scans, so it has to stay inside the file-count and text-size caps on its own.
 
 The skills.sh repo page is display-only and reads `skills.sh.json` at the
 repo root. Every shipped skill must appear in exactly one grouping.
@@ -30,7 +32,7 @@ import re
 import sys
 from pathlib import Path
 
-from check_work_moments import collect_errors
+from check_work_moments import TABLE_REL, collect_errors
 
 # A skill body longer than this is a signal to move detail into references/.
 # Not fatal — the loader has no limit — but long bodies burn context on every
@@ -53,6 +55,16 @@ DESCRIPTION_MAX_CHARS = 1536
 DESCRIPTION_WARN_CHARS = 1400
 
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+
+# Directory listing caps for a plugin folder. Non-image files share one budget;
+# images do not count toward it. A file the listing will not accept fails here
+# so the next skill does not silently push a plugin back over the line.
+TEXT_CAP = 500 * 1024
+FILE_CAP = 512
+TEXT_FILE_CAP = 256 * 1024
+IMAGE_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
+ALLOWED_EXT = IMAGE_EXT | {".md", ".txt", ".json", ".yaml", ".yml"}
+FORBIDDEN_NAMES = {"AGENTS.md", "CLAUDE.md", "CLAUDE.local.md"}
 
 # Phrases that indicate the description states its own negative space. A
 # description without one of these will over-trigger, which is the fastest way
@@ -139,6 +151,14 @@ def strip_quotes(value: str) -> str:
     return value
 
 
+def skills_anchor(skill_md: Path) -> Path | None:
+    """The skills/ directory of the plugin that contains this SKILL.md."""
+    for parent in skill_md.parents:
+        if parent.name == "skills" and (parent.parent / ".claude-plugin" / "plugin.json").is_file():
+            return parent
+    return None
+
+
 def validate_skill(skill_md: Path, repo_root: Path, report: Report, seen: dict[str, Path]) -> None:
     where = str(skill_md.relative_to(repo_root))
     text = skill_md.read_text(encoding="utf-8")
@@ -201,19 +221,23 @@ def validate_skill(skill_md: Path, repo_root: Path, report: Report, seen: dict[s
                 "description never says when NOT to use the skill — expect spurious activation",
             )
 
-    # Layout: skills/<category>/<name>/SKILL.md. Categories are organisational
-    # only — the plugin loader does not infer them, which is why every skill has
-    # to be declared explicitly in plugin.json (checked in validate_manifests).
-    try:
-        rel = skill_md.relative_to(repo_root / "skills")
-    except ValueError:
-        report.warn(where, "SKILL.md lives outside skills/ — the plugin default scan will not see it")
+    # Layout: plugins/<plugin>/skills/<category>/<name>/SKILL.md. Categories are
+    # organisational only — the plugin loader does not infer them, which is why
+    # every skill has to be declared explicitly in that plugin's plugin.json.
+    anchor = skills_anchor(skill_md)
+    if anchor is None:
+        report.error(
+            where,
+            "SKILL.md is not inside plugins/<plugin>/skills/ — the directory scan "
+            "only sees files inside a plugin directory",
+        )
     else:
+        rel = skill_md.relative_to(anchor)
         if len(rel.parts) != 3:
             report.error(
                 where,
-                "must be exactly skills/<category>/<name>/SKILL.md — the category folder is "
-                "required so the set stays organised as it grows",
+                "must be exactly skills/<category>/<name>/SKILL.md inside the plugin — "
+                "the category folder is required so the set stays organised as it grows",
             )
 
     body_lines = len(text.splitlines()) - body_start
@@ -270,19 +294,16 @@ UNSHIPPED_CATEGORIES = {"deprecated", "wip", "draft"}
 
 
 def validate_skill_declarations(
-    repo_root: Path, plugin: dict, report: Report, skill_names: dict[str, Path]
+    plugin_root: Path, plugin: dict, report: Report, skill_names: dict[str, Path], repo_root: Path
 ) -> None:
-    """Every skill must be listed in plugin.json's `skills` array.
+    """Every skill in this plugin must be listed in its plugin.json `skills` array.
 
-    This is the one check that matters most. Because skills live at
-    skills/<category>/<name>/, the plugin's default `skills/` scan does not reach
-    them — it looks for <name>/SKILL.md one level down and finds category folders
-    instead. The explicit `skills` array is what makes them load.
-
-    Forget to add the path and the skill is perfectly valid, installs fine, and is
-    simply absent on channel B, with no error anywhere. That silence is the whole
-    reason this check exists.
+    Skills live at skills/<category>/<name>/ inside the plugin directory. The
+    default scan looks one level down, finds the category folder, and stops.
+    The explicit array is what loads them. A missing entry installs cleanly and
+    is simply absent, with no error anywhere.
     """
+    label = plugin.get("name") or plugin_root.name
     declared_raw = plugin.get("skills", [])
     if isinstance(declared_raw, str):
         declared_raw = [declared_raw]
@@ -290,41 +311,79 @@ def validate_skill_declarations(
     declared: set[Path] = set()
     for entry in declared_raw:
         if not isinstance(entry, str):
-            report.error("plugin.json", f"skills entry is not a string: {entry!r}")
+            report.error(label, f"skills entry is not a string: {entry!r}")
             continue
         if not entry.startswith("./"):
-            report.error("plugin.json", f"skills path '{entry}' must start with './'")
+            report.error(label, f"skills path '{entry}' must start with './'")
             continue
-        target = repo_root / entry
+        if ".." in Path(entry).parts:
+            report.error(label, f"skills path '{entry}' must stay inside the plugin")
+            continue
+        target = plugin_root / entry
         if not target.exists():
-            report.error("plugin.json", f"skills path '{entry}' does not exist")
+            report.error(label, f"skills path '{entry}' does not exist")
             continue
         if not (target / "SKILL.md").exists():
-            report.error("plugin.json", f"skills path '{entry}' contains no SKILL.md")
+            report.error(label, f"skills path '{entry}' contains no SKILL.md")
             continue
         declared.add(target.resolve())
 
     for name, skill_md_rel in sorted(skill_names.items()):
-        skill_dir = (repo_root / skill_md_rel).parent.resolve()
+        skill_md = (repo_root / skill_md_rel).resolve()
+        if not skill_md.is_relative_to(plugin_root):
+            continue
+        skill_dir = skill_md.parent.resolve()
         if skill_dir in declared:
             continue
-        try:
-            category = skill_md_rel.parts[1]
-        except IndexError:
-            category = ""
-        rel_path = "./" + str(skill_dir.relative_to(repo_root))
+        category = skill_md.parent.parent.name
+        rel_path = "./" + skill_dir.relative_to(plugin_root).as_posix()
         if category in UNSHIPPED_CATEGORIES:
             report.warn(
-                "plugin.json",
+                label,
                 f"skill '{name}' is in '{category}/' and not shipped in the plugin — "
                 "intentional, but it is invisible to channel B users",
             )
         else:
             report.error(
-                "plugin.json",
+                label,
                 f"skill '{name}' is not declared in the 'skills' array — it will be "
                 f"silently missing for every plugin user. Add \"{rel_path}\"",
             )
+
+
+def validate_directory_budget(plugin_root: Path, report: Report) -> None:
+    """Fail when a plugin folder would be refused as a directory submission."""
+    label = plugin_root.name
+    files = [path for path in plugin_root.rglob("*") if path.is_file()]
+    if len(files) > FILE_CAP:
+        report.error(label, f"{len(files)} files — the directory cap is {FILE_CAP}")
+    text = 0
+    for path in files:
+        rel = path.relative_to(plugin_root)
+        if path.name in FORBIDDEN_NAMES:
+            report.error(label, f"{rel.as_posix()} cannot ship inside the plugin")
+        if ".claude" in rel.parts:
+            index = rel.parts.index(".claude")
+            if index + 1 < len(rel.parts) and rel.parts[index + 1] == "rules":
+                report.error(label, f"{rel.as_posix()} is a rules file the directory will not accept")
+        suffix = path.suffix.lower()
+        if suffix not in ALLOWED_EXT:
+            report.error(label, f"file type not allowed in the plugin: {rel.as_posix()}")
+            continue
+        if suffix in IMAGE_EXT:
+            continue
+        size = path.stat().st_size
+        text += size
+        if size > TEXT_FILE_CAP:
+            report.error(
+                label,
+                f"{rel.as_posix()} is {size} bytes — a text file must stay under {TEXT_FILE_CAP}",
+            )
+    if text > TEXT_CAP:
+        report.error(
+            label,
+            f"non-image files total {text} bytes — the directory cap is {TEXT_CAP}",
+        )
 
 
 def validate_e2e_coverage(repo_root: Path, report: Report, skill_names: dict[str, Path]) -> None:
@@ -438,60 +497,101 @@ def validate_skills_sh(repo_root: Path, report: Report, skill_names: dict[str, P
 
 def validate_manifests(repo_root: Path, report: Report, skill_names: dict[str, Path]) -> None:
     market = load_json(repo_root / ".claude-plugin" / "marketplace.json", report)
-    plugin = load_json(repo_root / ".claude-plugin" / "plugin.json", report)
+    if market is None:
+        return
 
-    if market is not None:
-        for field in ("name", "owner", "plugins"):
-            if field not in market:
-                report.error("marketplace.json", f"missing required field '{field}'")
-        if isinstance(market.get("owner"), dict) and "name" not in market["owner"]:
-            report.error("marketplace.json", "owner.name is required")
-        name = market.get("name", "")
-        if name and not NAME_RE.match(name):
-            report.error("marketplace.json", f"marketplace name '{name}' must be kebab-case")
+    for field in ("name", "owner", "plugins"):
+        if field not in market:
+            report.error("marketplace.json", f"missing required field '{field}'")
+    if isinstance(market.get("owner"), dict) and "name" not in market["owner"]:
+        report.error("marketplace.json", "owner.name is required")
+    name = market.get("name", "")
+    if name and not NAME_RE.match(name):
+        report.error("marketplace.json", f"marketplace name '{name}' must be kebab-case")
 
-        for entry in market.get("plugins", []):
-            label = f"marketplace.json[{entry.get('name', '?')}]"
-            if "name" not in entry:
-                report.error(label, "plugin entry missing 'name'")
-            if "source" not in entry:
-                report.error(label, "plugin entry missing 'source'")
-            source = entry.get("source")
-            if isinstance(source, str):
-                if not source.startswith("./"):
-                    report.error(label, f"relative source '{source}' must start with './'")
-                elif not (repo_root / source).exists():
-                    report.error(label, f"source path '{source}' does not exist")
+    codex_path = repo_root / ".codex-plugin" / "plugin.json"
+    codex = load_json(codex_path, report) if codex_path.is_file() else None
+    if codex is not None and codex.get("version") != market.get("version"):
+        report.error(
+            "manifests",
+            "'.codex-plugin/plugin.json' version and marketplace.json version differ",
+        )
+    if isinstance(codex, dict):
+        skills = codex.get("skills")
+        if isinstance(skills, str) and not (repo_root / skills).is_dir():
+            report.error(".codex-plugin/plugin.json", f"skills path '{skills}' does not exist")
 
-    if plugin is not None:
-        if "name" not in plugin:
-            report.error("plugin.json", "missing required field 'name'")
+    covered: list[Path] = []
+    listed: set[str] = set()
+    for entry in market.get("plugins", []):
+        label = f"marketplace.json[{entry.get('name', '?')}]"
+        if "name" not in entry:
+            report.error(label, "plugin entry missing 'name'")
+        if "source" not in entry:
+            report.error(label, "plugin entry missing 'source'")
+            continue
+        source = entry.get("source")
+        if not isinstance(source, str):
+            report.error(label, "source must be a relative path string")
+            continue
+        if not source.startswith("./"):
+            report.error(label, f"relative source '{source}' must start with './'")
+            continue
+        if ".." in Path(source).parts:
+            report.error(label, f"source '{source}' must not climb out of the repository")
+            continue
+        plugin_root = (repo_root / source).resolve()
+        if not plugin_root.is_dir():
+            report.error(label, f"source path '{source}' does not exist")
+            continue
+        if plugin_root.name != entry.get("name"):
+            report.error(label, "directory name and plugin name differ")
+        manifest_path = plugin_root / ".claude-plugin" / "plugin.json"
+        plugin = load_json(manifest_path, report)
+        if plugin is None:
+            continue
         pname = plugin.get("name", "")
         if pname and not NAME_RE.match(pname):
-            report.error("plugin.json", f"plugin name '{pname}' must be kebab-case")
-
-        validate_skill_declarations(repo_root, plugin, report, skill_names)
-
-    # The plugin slug is public and immutable once installed; a mismatch between
-    # the two manifests means /plugin install resolves one name and the runtime
-    # registers another.
-    if market and plugin:
-        entries = [p.get("name") for p in market.get("plugins", [])]
-        if plugin.get("name") not in entries:
+            report.error(label, f"plugin name '{pname}' must be kebab-case")
+        if pname != entry.get("name"):
             report.error(
-                "manifests",
-                f"plugin.json name '{plugin.get('name')}' is not listed in marketplace.json "
-                f"plugins {entries}",
+                label,
+                f"plugin.json name '{pname}' is not the marketplace entry '{entry.get('name')}'",
             )
-        for entry in market.get("plugins", []):
-            if entry.get("name") == plugin.get("name"):
-                for shared in ("version", "description"):
-                    a, b = entry.get(shared), plugin.get(shared)
-                    if a and b and a != b:
-                        report.warn("manifests", f"'{shared}' differs between marketplace.json and plugin.json")
+        if pname in listed:
+            report.error(label, f"plugin name '{pname}' is listed more than once")
+        listed.add(pname)
+        for shared in ("version", "description"):
+            a, b = entry.get(shared), plugin.get(shared)
+            if a and b and a != b:
+                report.warn(label, f"'{shared}' differs between marketplace.json and plugin.json")
+        nested = plugin_root / ".codex-plugin" / "plugin.json"
+        if nested.is_file():
+            nested_data = load_json(nested, report)
+            if nested_data is not None:
+                if nested_data.get("version") != plugin.get("version"):
+                    report.error(label, "codex version differs from plugin.json")
+                if nested_data.get("name") != pname:
+                    report.error(label, "codex name differs from plugin.json")
+                if nested_data.get("skills") != "./skills/":
+                    report.error(label, "codex skills path must be './skills/'")
+                if nested_data.get("description") != plugin.get("description"):
+                    report.warn(label, "description differs between codex and plugin.json")
+        validate_skill_declarations(plugin_root, plugin, report, skill_names, repo_root)
+        validate_directory_budget(plugin_root, report)
+        covered.append(plugin_root)
+
+    for skill_name, skill_md_rel in sorted(skill_names.items()):
+        skill_md = (repo_root / skill_md_rel).resolve()
+        if any(skill_md.is_relative_to(plugin_root) for plugin_root in covered):
+            continue
+        report.error(
+            skill_name,
+            "skill is not inside a plugin directory listed in marketplace.json",
+        )
 
     if not skill_names:
-        report.error("skills/", "no skills found — both channels would install an empty plugin")
+        report.error("plugins/", "no skills found — both channels would install an empty catalog")
 
 
 def main() -> int:
@@ -503,7 +603,7 @@ def main() -> int:
     report = Report()
     seen: dict[str, Path] = {}
 
-    skill_files = sorted(repo_root.glob("skills/**/SKILL.md"))
+    skill_files = sorted(repo_root.glob("plugins/*/skills/**/SKILL.md"))
     for skill_md in skill_files:
         validate_skill(skill_md, repo_root, report, seen)
 
@@ -511,7 +611,7 @@ def main() -> int:
     validate_skills_sh(repo_root, report, seen)
     validate_e2e_coverage(repo_root, report, seen)
     for msg in collect_errors(repo_root):
-        report.error("skills/productivity/find-skill/references/work-moments.md", msg)
+        report.error(TABLE_REL.as_posix(), msg)
 
     print(f"Validated {len(skill_files)} skill(s) in {repo_root}")
     for name in sorted(seen):

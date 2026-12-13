@@ -1,0 +1,6 @@
+{
+  "name": "hard-half-mergers",
+  "version": "1.3.0",
+  "description": "Merger and acquisition skills for The Hard Half: day one, TSA, talent, and the operating model after close. Not the steady-state account plan and not the project control set; those are sibling plugins.",
+  "skills": "./skills/"
+}

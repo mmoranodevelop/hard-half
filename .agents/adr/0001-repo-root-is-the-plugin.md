@@ -1,5 +1,7 @@
 # The repository root is the plugin
 
+> **Superseded in part by [ADR 0005](0005-plugin-directories-under-the-directory-cap.md).** The repository root is no longer the Claude plugin. The constraint below still holds: a plugin path cannot point above its own directory, so each plugin directory contains the skills it ships. Do not move the skills back to the repository root above `plugins/`.
+
 The repo ships through two channels off one `skills/` tree. Channel B (the Claude Code plugin) needs a plugin directory, and there are two ways to arrange that.
 
 ## The rejected layout
