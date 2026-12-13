@@ -75,7 +75,7 @@ Read only what the mode needs, in this order.
 | Govern | The month and cash, people, the board, the room, an incident, or the company system |
 | Integrate | A deal has closed and the work is the integration |
 | Voice and the file | The work is the public voice, or a file with no business moment of its own |
-| The week and the catalog | The week, how the team learns, or this catalog |
+| The week and the catalog | The year down to the day, the week, how the team learns, or this catalog |
 
 Match on **audience + artifact + moment**, not on shared keywords. `weekly-status` and `sponsor-status` share "status". They are different artifacts.
 

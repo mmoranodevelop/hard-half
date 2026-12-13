@@ -355,6 +355,17 @@
       ]
     },
     {
+      "title": "Year to day",
+      "description": "The week and the catalog",
+      "skills": [
+        "goal-cards",
+        "named-fears",
+        "one-habit",
+        "never-miss-twice",
+        "worst-day-floor"
+      ]
+    },
+    {
       "title": "The week",
       "description": "The week and the catalog",
       "skills": [
@@ -383,17 +394,6 @@
         "create-skill",
         "create-project",
         "repo-setup"
-      ]
-    },
-    {
-      "title": "Five horizons",
-      "description": "Year to day, for a company or a person.",
-      "skills": [
-        "goal-cards",
-        "named-fears",
-        "one-habit",
-        "never-miss-twice",
-        "worst-day-floor"
       ]
     }
   ]

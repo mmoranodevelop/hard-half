@@ -214,6 +214,11 @@ Do not list a step with more than 12 rows. Ask which artifact, then switch to Fi
 | Voice and the file | The file | research-paper | documents |
 | Voice and the file | The file | prd-spec | documents |
 | Voice and the file | The file | pyramid-principle | writing |
+| The week and the catalog | Year to day | goal-cards | five-horizons |
+| The week and the catalog | Year to day | named-fears | five-horizons |
+| The week and the catalog | Year to day | one-habit | five-horizons |
+| The week and the catalog | Year to day | never-miss-twice | five-horizons |
+| The week and the catalog | Year to day | worst-day-floor | five-horizons |
 | The week and the catalog | The week | signal-vs-noise | productivity |
 | The week and the catalog | The week | calendar-audit | productivity |
 | The week and the catalog | The week | weekly-cadence | productivity |
