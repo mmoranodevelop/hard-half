@@ -30,6 +30,8 @@ import re
 import sys
 from pathlib import Path
 
+from check_work_moments import collect_errors
+
 # A skill body longer than this is a signal to move detail into references/.
 # Not fatal — the loader has no limit — but long bodies burn context on every
 # invocation, which is the actual cost.
@@ -508,6 +510,8 @@ def main() -> int:
     validate_manifests(repo_root, report, seen)
     validate_skills_sh(repo_root, report, seen)
     validate_e2e_coverage(repo_root, report, seen)
+    for msg in collect_errors(repo_root):
+        report.error("skills/productivity/find-skill/references/work-moments.md", msg)
 
     print(f"Validated {len(skill_files)} skill(s) in {repo_root}")
     for name in sorted(seen):
