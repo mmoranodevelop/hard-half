@@ -1,6 +1,6 @@
 # Catalog map
 
-Index for `find-skill`. One line per skill. Read the matching category `README.md` if you need neighbours. Do not open every `SKILL.md`.
+One line per skill, for `find-skill`. The moment and the step are in `work-moments.md`. Read that file first. Read a category `README.md` when the person named that folder. Do not open every `SKILL.md`.
 
 ## accounts
 

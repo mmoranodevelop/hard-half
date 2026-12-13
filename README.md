@@ -122,7 +122,7 @@ Skills divide on one axis: **who can invoke them.**
 
 A user-invoked skill may call model-invoked ones, never another user-invoked one.
 
-On disk: `skills/<category>/<name>/`. Each bucket has a `README.md`. [`find-skill`](skills/productivity/find-skill/SKILL.md) walks those indexes.
+On disk: `skills/<category>/<name>/`. Each bucket has a `README.md` for whoever adds a skill. [`find-skill`](skills/productivity/find-skill/SKILL.md) reads work moments, and opens a bucket README when you name that folder.
 
 | Bucket | Skills | Open when |
 |---|---:|---|
