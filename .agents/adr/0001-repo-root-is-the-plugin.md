@@ -40,7 +40,7 @@ One tree, one source of truth, reachable by both channels. This is a documented 
 - `plugin.json` and `marketplace.json` sit in the same directory. That is fine — they are different files with different schemas.
 - Components are declared in **`plugin.json` only**. With `strict: true` (the default), a component declared in both the manifest and the marketplace entry is a conflict and the plugin refuses to load.
 - The marketplace entry stays metadata-only: name, source, description, category, tags.
-- Contributor rules are `maintainer/repo-rules.md`. Program files are not in this tree.
+- Contributor notes that are not part of the plugin are not stored under a `maintainer/` file. The directory could not inventory that file.
 
 ## Do not
 
