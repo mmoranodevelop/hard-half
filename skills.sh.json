@@ -3,131 +3,44 @@
   "notGrouped": "bottom",
   "groupings": [
     {
-      "title": "Problem solving",
-      "description": "Stuck problems, wrong problems, gamed metrics, unsolved claims.",
+      "title": "Stuck",
+      "description": "Understand",
       "skills": [
-        "cobra-equilibrium",
-        "empty-and",
         "first-principles",
-        "ghost-problem",
+        "verified-hard-problem",
         "missing-axis",
-        "red-queen",
+        "empty-and",
+        "red-queen"
+      ]
+    },
+    {
+      "title": "Fake or worthless",
+      "description": "Understand",
+      "skills": [
+        "ghost-problem",
         "value-problem-solver",
-        "verified-hard-problem"
+        "cobra-equilibrium"
       ]
     },
     {
-      "title": "Productivity",
-      "description": "Find a skill, write a skill, or run the week's operating loop.",
+      "title": "Diagnosis",
+      "description": "Understand",
       "skills": [
-        "calendar-audit",
-        "commitment-register",
-        "create-project",
-        "create-skill",
-        "find-skill",
-        "repo-setup",
-        "signal-vs-noise",
-        "weekly-cadence",
-        "wip-limit"
+        "issue-tree",
+        "pre-mortem"
       ]
     },
     {
-      "title": "Project",
-      "description": "Charter to close: status, tickets, go-live.",
-      "skills": [
-        "acceptance-signoff",
-        "assumption-log",
-        "benefits-realization",
-        "budget-baseline",
-        "change-control",
-        "client-ticket",
-        "contingency-reserve",
-        "critical-path",
-        "cutover-plan",
-        "decision-log",
-        "dependency-unblock",
-        "eac-pulse",
-        "estimate-confidence",
-        "go-live-readiness",
-        "ims-rollup",
-        "interdependency-map",
-        "issue-escalate",
-        "kickoff-pack",
-        "lessons-register",
-        "milestone-burn",
-        "ops-handover",
-        "phase-gate",
-        "pmo-cadence",
-        "program-roadmap",
-        "project-charter",
-        "project-close",
-        "project-health",
-        "quality-dod",
-        "raci-delivery",
-        "recovery-plan",
-        "schedule-crash",
-        "scope-baseline",
-        "sponsor-brief",
-        "sponsor-status",
-        "steering-pack",
-        "vendor-milestone",
-        "vendor-orchestration",
-        "weekly-status"
-      ]
-    },
-    {
-      "title": "Management",
-      "description": "Board, people, RAID, operating rhythm.",
-      "skills": [
-        "after-action-review",
-        "ai-ops-policy",
-        "board-calendar",
-        "budget-variance",
-        "cash-runway",
-        "change-adoption",
-        "comp-band-decision",
-        "cyber-incident-brief",
-        "data-residency",
-        "decision-meeting",
-        "decision-rights",
-        "director-onboarding",
-        "executive-board-memo",
-        "headcount-plan",
-        "hiring-scorecard",
-        "incentive-plan",
-        "integration-100",
-        "litigation-reserve",
-        "one-on-one",
-        "operating-review",
-        "org-one-pager",
-        "portfolio-stage-gate",
-        "pre-mortem",
-        "program-charter",
-        "qbr",
-        "raid-register",
-        "skip-level",
-        "span-of-control",
-        "stakeholder-alignment",
-        "succession-slate",
-        "vendor-scorecard",
-        "vendor-sow"
-      ]
-    },
-    {
-      "title": "Strategy",
-      "description": "Case, price, market, kill criteria.",
+      "title": "The bet",
+      "description": "Bet",
       "skills": [
         "business-case",
         "capital-allocation",
         "competitive-teardown",
         "customer-concentration",
-        "discount-exception",
         "experiment-brief",
-        "fundraising-one-pager",
-        "issue-tree",
         "jobs-to-be-done",
         "kill-criteria",
-        "loi-screen",
         "make-vs-buy",
         "margin-bridge",
         "market-entry",
@@ -137,14 +50,73 @@
         "pricing-one-pager",
         "product-sunset",
         "scenario-planning",
-        "term-sheet-read",
         "unit-economics",
-        "win-loss"
+        "win-loss",
+        "portfolio-stage-gate",
+        "deprecation-notice"
       ]
     },
     {
-      "title": "Accounts",
-      "description": "Named accounts, renewal, save.",
+      "title": "Ownership and the raise",
+      "description": "Bet",
+      "skills": [
+        "fundraising-one-pager",
+        "term-sheet-read",
+        "loi-screen",
+        "cap-table",
+        "follow-on"
+      ]
+    },
+    {
+      "title": "Qualify",
+      "description": "Sell and keep the customer",
+      "skills": [
+        "bid-no-bid",
+        "deal-desk",
+        "exec-sponsor-live",
+        "discovery-call",
+        "economic-buyer",
+        "champion-coach",
+        "objection-map",
+        "mutual-action-plan"
+      ]
+    },
+    {
+      "title": "Close",
+      "description": "Sell and keep the customer",
+      "skills": [
+        "close-ask",
+        "negotiation-trades",
+        "proposal-narrative",
+        "demo-narrative",
+        "proof-story",
+        "intro-ask",
+        "customer-ceo-letter",
+        "reference-ask",
+        "discount-exception",
+        "sales-proposal",
+        "sales-datasheet",
+        "solution-brief",
+        "battle-card",
+        "value-eng",
+        "trust-pack"
+      ]
+    },
+    {
+      "title": "Revenue book",
+      "description": "Sell and keep the customer",
+      "skills": [
+        "forecast-call",
+        "nrr-bridge",
+        "cohort-retention",
+        "channel-conflict",
+        "partner-exit",
+        "rate-card"
+      ]
+    },
+    {
+      "title": "Named account",
+      "description": "Sell and keep the customer",
       "skills": [
         "account-handoff",
         "account-health",
@@ -153,143 +125,186 @@
         "churn-save",
         "client-escalation",
         "expansion-whitespace",
-        "mutual-action-plan",
         "renewal-risk",
-        "value-realization"
+        "value-realization",
+        "qbr"
       ]
     },
     {
-      "title": "Commercial",
-      "description": "Bid, desk, forecast, channel.",
+      "title": "Authorize",
+      "description": "Deliver",
       "skills": [
-        "bid-no-bid",
-        "channel-conflict",
-        "cohort-retention",
-        "deal-desk",
-        "exec-sponsor-live",
-        "forecast-call",
-        "nrr-bridge",
-        "partner-exit",
-        "reference-ask"
+        "project-charter",
+        "kickoff-pack",
+        "scope-baseline",
+        "budget-baseline",
+        "raci-delivery",
+        "assumption-log",
+        "program-charter"
       ]
     },
     {
-      "title": "Comms",
-      "description": "Rooms that decide — spoken and written.",
+      "title": "Run",
+      "description": "Deliver",
       "skills": [
-        "analyst-brief",
-        "board-spoken",
-        "cascade-script",
-        "champion-coach",
-        "close-ask",
-        "customer-ceo-letter",
-        "demo-narrative",
-        "discovery-call",
-        "economic-buyer",
-        "follow-up-48h",
-        "hostile-room",
-        "intro-ask",
-        "investor-spoken",
-        "negotiation-trades",
-        "objection-map",
-        "pre-read",
-        "proof-story",
-        "proposal-narrative",
-        "room-narrative",
-        "stakeholder-message-map"
+        "weekly-status",
+        "sponsor-status",
+        "sponsor-brief",
+        "project-health",
+        "milestone-burn",
+        "critical-path",
+        "eac-pulse",
+        "estimate-confidence",
+        "dependency-unblock",
+        "issue-escalate",
+        "change-control",
+        "client-ticket",
+        "decision-log",
+        "pmo-cadence",
+        "steering-pack",
+        "contingency-reserve",
+        "unbilled-leakage"
       ]
     },
     {
-      "title": "Delivery",
-      "description": "Capacity, SLA, launch, leakage.",
+      "title": "Go-live",
+      "description": "Deliver",
+      "skills": [
+        "phase-gate",
+        "quality-dod",
+        "go-live-readiness",
+        "cutover-plan",
+        "acceptance-signoff",
+        "schedule-crash",
+        "recovery-plan",
+        "launch-brief",
+        "e2e-manual-test-list"
+      ]
+    },
+    {
+      "title": "After",
+      "description": "Deliver",
+      "skills": [
+        "ops-handover",
+        "benefits-realization",
+        "project-close",
+        "lessons-register",
+        "after-action-review"
+      ]
+    },
+    {
+      "title": "Many projects and vendors",
+      "description": "Deliver",
+      "skills": [
+        "ims-rollup",
+        "interdependency-map",
+        "program-roadmap",
+        "vendor-orchestration",
+        "vendor-milestone",
+        "vendor-scorecard",
+        "vendor-sow"
+      ]
+    },
+    {
+      "title": "Staff",
+      "description": "Deliver",
       "skills": [
         "capacity-demand",
-        "deprecation-notice",
-        "e2e-manual-test-list",
-        "launch-brief",
-        "rate-card",
         "resource-collision",
-        "severity-customer",
-        "sla-credit",
         "staffing-mix",
-        "unbilled-leakage",
         "utilization-bench"
       ]
     },
     {
-      "title": "Finance",
-      "description": "Cash, close, capital.",
+      "title": "Month and cash",
+      "description": "Govern",
       "skills": [
-        "cap-table",
         "close-calendar",
         "covenant-compliance",
         "data-reconciliation",
-        "decision-debt",
-        "follow-on",
-        "insurance-renewal",
         "pe-monthly-flash",
         "reforecast",
-        "working-capital"
+        "working-capital",
+        "budget-variance",
+        "cash-runway"
       ]
     },
     {
-      "title": "Documents",
-      "description": "PRD, proposal, deck, workbook.",
+      "title": "People",
+      "description": "Govern",
       "skills": [
-        "battle-card",
-        "consulting-deck",
-        "document-kit",
-        "finance-workbook",
-        "prd-spec",
-        "research-paper",
-        "sales-datasheet",
-        "sales-proposal",
-        "solution-brief",
-        "trust-pack",
-        "value-eng"
-      ]
-    },
-    {
-      "title": "Writing",
-      "description": "Voice, memo, conversation.",
-      "skills": [
-        "all-hands",
-        "board-qa-prep",
-        "crisis-holding",
-        "difficult-conversation",
-        "investor-update",
-        "meeting-notes-to-decisions",
-        "offer-conversation",
-        "principal-brief",
-        "pyramid-principle",
-        "voice-blueprint"
-      ]
-    },
-    {
-      "title": "Branding",
-      "description": "Bio, positioning, editorial calendar.",
-      "skills": [
-        "bio-pack",
-        "editorial-calendar",
-        "positioning-house",
-        "social-carousel",
-        "thought-leadership-thesis"
-      ]
-    },
-    {
-      "title": "Learning",
-      "description": "Turn a source into a method.",
-      "skills": [
-        "competence-to-skill",
-        "decision-journal",
+        "one-on-one",
+        "skip-level",
+        "hiring-scorecard",
+        "comp-band-decision",
+        "incentive-plan",
+        "succession-slate",
+        "span-of-control",
+        "org-one-pager",
+        "director-onboarding",
+        "headcount-plan",
         "ninety-day-onboarding",
-        "source-to-competence",
-        "team-method-transfer"
+        "offer-conversation",
+        "difficult-conversation"
       ]
     },
     {
-      "title": "M&A",
-      "description": "Day-1, TSA, talent, brand after close.",
+      "title": "Board and investors",
+      "description": "Govern",
+      "skills": [
+        "board-calendar",
+        "executive-board-memo",
+        "board-spoken",
+        "investor-spoken",
+        "board-qa-prep",
+        "investor-update"
+      ]
+    },
+    {
+      "title": "The room",
+      "description": "Govern",
+      "skills": [
+        "decision-meeting",
+        "decision-rights",
+        "stakeholder-alignment",
+        "stakeholder-message-map",
+        "room-narrative",
+        "pre-read",
+        "hostile-room",
+        "cascade-script",
+        "follow-up-48h",
+        "all-hands",
+        "meeting-notes-to-decisions",
+        "principal-brief"
+      ]
+    },
+    {
+      "title": "Incident",
+      "description": "Govern",
+      "skills": [
+        "severity-customer",
+        "sla-credit",
+        "crisis-holding",
+        "cyber-incident-brief",
+        "litigation-reserve"
+      ]
+    },
+    {
+      "title": "The company system",
+      "description": "Govern",
+      "skills": [
+        "operating-review",
+        "raid-register",
+        "ai-ops-policy",
+        "change-adoption",
+        "data-residency",
+        "decision-debt",
+        "insurance-renewal"
+      ]
+    },
+    {
+      "title": "Integrate",
+      "description": "Integrate",
       "skills": [
         "acquired-org-onboard",
         "brand-architecture-deal",
@@ -310,18 +325,75 @@
         "stack-decision",
         "synergy-tracker",
         "title-grade-map",
-        "tsa-schedule"
+        "tsa-schedule",
+        "integration-100"
       ]
     },
     {
-      "title": "Five horizons",
-      "description": "Year to day, for a company or a person.",
+      "title": "Public voice",
+      "description": "Voice and the file",
+      "skills": [
+        "bio-pack",
+        "editorial-calendar",
+        "positioning-house",
+        "social-carousel",
+        "thought-leadership-thesis",
+        "voice-blueprint",
+        "analyst-brief"
+      ]
+    },
+    {
+      "title": "The file",
+      "description": "Voice and the file",
+      "skills": [
+        "document-kit",
+        "finance-workbook",
+        "consulting-deck",
+        "research-paper",
+        "prd-spec",
+        "pyramid-principle"
+      ]
+    },
+    {
+      "title": "Year to day",
+      "description": "The week and the catalog",
       "skills": [
         "goal-cards",
         "named-fears",
         "one-habit",
         "never-miss-twice",
         "worst-day-floor"
+      ]
+    },
+    {
+      "title": "The week",
+      "description": "The week and the catalog",
+      "skills": [
+        "signal-vs-noise",
+        "calendar-audit",
+        "weekly-cadence",
+        "wip-limit",
+        "commitment-register",
+        "decision-journal"
+      ]
+    },
+    {
+      "title": "Method",
+      "description": "The week and the catalog",
+      "skills": [
+        "source-to-competence",
+        "competence-to-skill",
+        "team-method-transfer"
+      ]
+    },
+    {
+      "title": "Catalog",
+      "description": "The week and the catalog",
+      "skills": [
+        "find-skill",
+        "create-skill",
+        "create-project",
+        "repo-setup"
       ]
     }
   ]
