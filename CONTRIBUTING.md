@@ -30,7 +30,7 @@ Thanks for considering it. This repo has a narrow bar, and stating it up front s
 
    This is not optional bookkeeping. The plugin's default `skills/` scan looks one level down, finds category folders, and stops — the explicit array is the only thing that loads a nested skill. Skip it and your skill installs cleanly and is invisible to every plugin user, with no error. CI fails on this and tells you the exact line to add.
 
-2. **Write the `description` first, and give it real time.** It is the routing rule and does most of the technical work. Three parts: what it does (with the real symptoms named) · when to use it (in the words a user would type) · when NOT to use it. See `AGENTS.md` for the full contract.
+2. **Write the `description` first, and give it real time.** It is the routing rule and does most of the technical work. Three parts: what it does (with the real symptoms named) · when to use it (in the words a user would type) · when NOT to use it. See `maintainer/repo-rules.md` for the full contract.
 
 3. **Write the body.** Under ~500 lines. Depth goes in `references/`, which loads only when the body directs the agent there. Explain the reasoning behind instructions rather than issuing commands — rules that carry their why survive situations you didn't imagine.
 
@@ -44,14 +44,14 @@ Thanks for considering it. This repo has a narrow bar, and stating it up front s
 
    If the skill is user-invoked, it also needs `policy.allow_implicit_invocation: false` here *and* `disable-model-invocation: true` in the frontmatter — both, or the skill behaves differently per harness. See [`.agents/invocation.md`](.agents/invocation.md).
 
-5. **Add it to the process `README.md`** at `skills/<process>/README.md`, and add a row to `skills/week/find-skill/references/work-moments.md`. The folder cell is the process directory. `scripts/check_work_moments.py` fails the build when the row and the disk disagree.
+5. **Add it to the process `README.md`** at `skills/<process>/README.md`, and add a row to `skills/week/find-skill/references/work-moments.md`. The folder cell is the process directory. `maintainer/check_work_moments.txt` fails the build when the row and the disk disagree.
 
    Add the skill slug to the matching group in [`skills.sh.json`](skills.sh.json) at the repo root. That file only changes how the catalog appears on [skills.sh](https://www.skills.sh/docs/customize) — not how the CLI installs. Skip it and the skill lands in "Other skills".
 
 6. **Validate:**
 
    ```bash
-   python3 scripts/validate_skills.py --repo-root .
+   python3 maintainer/validate_skills.txt --repo-root .
    ```
 
    ```bash
@@ -61,10 +61,10 @@ Thanks for considering it. This repo has a narrow bar, and stating it up front s
 7. **Link it locally and use it**, so the edit loop is instant:
 
    ```bash
-   ./scripts/link-skills.sh
+   python3 maintainer/link_skills.txt
    ```
 
-8. **Add its section to `local-testing-scripts.md`** — the E2E prompt library. It's gitignored, so create it if you don't have it; `AGENTS.md` carries the template and the requirements. Write the prompts *before* running them, so you're testing the skill rather than rationalising whatever it happened to do.
+8. **Add its section to `local-testing-scripts.md`** — the E2E prompt library. It's gitignored, so create it if you don't have it; `maintainer/repo-rules.md` carries the template and the requirements. Write the prompts *before* running them, so you're testing the skill rather than rationalising whatever it happened to do.
 
 9. **Test it for real.** Not optional, and it's the step that separates useful skills from plausible ones:
 
@@ -82,7 +82,7 @@ This repo turns delivery experience into public material. The characteristic fai
 Set up the local term layer once:
 
 ```bash
-cp scripts/compliance-terms.example.txt compliance-terms.txt
+cp maintainer/compliance-terms.example.txt compliance-terms.txt
 ```
 
 Fill it with the names you personally must not publish: client and employer brands, project codenames, interface ID prefixes, internal domains, colleague names. The file is gitignored, because a committed list of forbidden words is itself the disclosure.
@@ -90,7 +90,7 @@ Fill it with the names you personally must not publish: client and employer bran
 Then, before every push:
 
 ```bash
-python3 scripts/compliance_check.py --repo-root . --history
+python3 maintainer/compliance_check.txt --repo-root . --history
 ```
 
 CI runs the pattern layer (credentials, internal hosts, private IPs, local paths). It cannot run the term layer — that one is yours.

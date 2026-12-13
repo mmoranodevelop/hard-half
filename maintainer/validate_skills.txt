@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Validate the repo against both distribution channels.
 
 Channel A (`npx skills add mmoranodevelop/hard-half`) needs every SKILL.md to carry
@@ -17,7 +16,7 @@ repo root. Every shipped skill must appear in exactly one grouping.
 Stdlib only, so CI needs no dependency install.
 
 Usage:
-    python3 scripts/validate_skills.py [--repo-root .]
+    python3 maintainer/validate_skills.txt [--repo-root .]
 
 Exit code 0 = clean, 1 = at least one error.
 """
@@ -31,7 +30,19 @@ import re
 import sys
 from pathlib import Path
 
-from check_work_moments import collect_errors
+import importlib.machinery
+import importlib.util
+
+def _load_sibling(mod_name: str):
+    path = Path(__file__).resolve().parent / f"{mod_name}.txt"
+    loader = importlib.machinery.SourceFileLoader(mod_name, str(path))
+    spec = importlib.util.spec_from_loader(mod_name, loader)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[mod_name] = module
+    loader.exec_module(module)
+    return module
+
+collect_errors = _load_sibling("check_work_moments").collect_errors
 
 # A skill body longer than this is a signal to move detail into references/.
 # Not fatal — the loader has no limit — but long bodies burn context on every
@@ -56,7 +67,7 @@ DESCRIPTION_WARN_CHARS = 1400
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 # The directory listing scans this folder, not the git root. Tooling, ADRs,
-# and AGENTS.md stay outside it. See .agents/adr/0005.
+# A file named AGENTS.md is refused in this tree. See .agents/adr/0005.
 PLUGIN_DIR_NAME = "hard-half"
 DIRECTORY_FILE_CAP = 512
 DIRECTORY_TEXT_CAP = 500 * 1024
@@ -360,7 +371,7 @@ def validate_e2e_coverage(repo_root: Path, report: Report, skill_names: dict[str
     a local-workflow nudge, not a repo-integrity rule, and is suppressed under
     CI so it cannot become noise that trains people to ignore warnings.
 
-    The maintenance rule itself lives in AGENTS.md, which is committed, so any
+    The maintenance rule itself lives in maintainer/repo-rules.md, which is committed, so any
     agent in any session can rebuild the file from scratch.
     """
     if os.environ.get("CI"):
@@ -371,7 +382,7 @@ def validate_e2e_coverage(repo_root: Path, report: Report, skill_names: dict[str
         report.warn(
             "local-testing-scripts.md",
             f"missing — {len(skill_names)} skill(s) have no E2E prompts. "
-            "See AGENTS.md 'Maintenance of the E2E tests' for the template",
+            "See maintainer/repo-rules.md 'Maintenance of the E2E tests' for the template",
         )
         return
 
@@ -465,9 +476,8 @@ def validate_skills_sh(repo_root: Path, report: Report, skill_names: dict[str, P
 def validate_directory_scan(repo_root: Path, report: Report) -> None:
     """Per-file size applies to every file a root scan would include.
 
-    AGENTS.md, scripts, and font files stay in git. An unverified directory
-    refuses those types, and the skill text is over 500 KiB. Neither is fixed
-    by deleting public skill prose. They are warnings here.
+    A file named AGENTS.md, or a .py or .sh file, is refused in this tree.
+    The 500 KiB text total is not the limit we fail on.
     """
     root = repo_root
     files = [path for path in root.rglob("*") if path.is_file() and ".git" not in path.parts]
@@ -477,7 +487,9 @@ def validate_directory_scan(repo_root: Path, report: Report) -> None:
         if path.stat().st_size > cap:
             report.error(rel, f"{path.stat().st_size} bytes — over 256 KiB")
         if path.name in BANNED_NAMES or path.suffix.lower() in BANNED_EXTENSIONS:
-            report.warn(rel, "unverified directory refuses this file type")
+            report.error(rel, "directory scan refuses this file type")
+        if path.stat().st_size > 0 and path.read_bytes()[:2] == b"#!":
+            report.error(rel, "directory scan refuses a file that starts with a shebang")
         if ".claude" in path.parts and "rules" in path.parts:
             report.warn(rel, ".claude/rules is refused by an unverified directory")
     text_bytes = sum(

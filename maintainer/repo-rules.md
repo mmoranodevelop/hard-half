@@ -1,4 +1,4 @@
-# AGENTS.md
+# Repo rules
 
 Rules that apply to any agent working in this repository. These are conventions the CI enforces or the distribution channels require — not style preferences.
 
@@ -39,11 +39,11 @@ skills.sh.json          # skills.sh repo page groupings — display only, not in
   plugins/marketplace.json # channel C catalog; path is ./
   adr/                  # why the repo is shaped this way — read before "fixing" it
 .out-of-scope/
-scripts/                # repo tooling — not a skill
+maintainer/             # validators and the dev link tool — not a skill
 .github/workflows/
 ```
 
-`AGENTS.md` loads every session, so it stays short and links out. Depth lives in `.agents/` — the same progressive-disclosure trick the skills use, applied to the repo's own meta-work.
+These rules live in this file. A file named `AGENTS.md` is refused in the plugin root, so this name is `repo-rules.md`. Depth lives in `.agents/` — the same progressive-disclosure trick the skills use, applied to the repo's own meta-work.
 
 Read the relevant ADR in [`.agents/adr/`](./.agents/adr/) before changing the plugin layout, the category structure, or the gitignore.
 
@@ -149,7 +149,7 @@ Test prompts in **both languages**. The descriptions are English; the user promp
 Link every skill into the local harness directories so the working copy *is* your installed skill set — edits go live with no reinstall:
 
 ```bash
-./scripts/link-skills.sh
+python3 maintainer/link_skills.txt
 ```
 
 Re-run after adding, renaming, or removing a skill. This is what makes it practical to use a skill on real work while writing it, which is the one test that separates useful skills from plausible ones.
@@ -157,11 +157,11 @@ Re-run after adding, renaming, or removing a skill. This is what makes it practi
 ## Before committing
 
 ```bash
-python3 scripts/validate_skills.py --repo-root .
+python3 maintainer/validate_skills.txt --repo-root .
 ```
 
 ```bash
-python3 scripts/compliance_check.py --repo-root .
+python3 maintainer/compliance_check.txt --repo-root .
 ```
 
 ```bash
@@ -179,7 +179,7 @@ Both run in CI. The second one matters more than it looks: this repo turns deliv
 - **Renaming the plugin.** `hard-half` is an immutable public slug. Users installed with it; changing it breaks their installation with *plugin-not-found*. Change `displayName` instead.
 - **Renaming the marketplace.** Same reasoning for `hard-half`.
 - **Renaming a skill.** Same again — the invocation path changes.
-- **Adding `CLAUDE.md` at the plugin root.** The repository root is the plugin. Claude Code does not load that file as plugin context, and `claude plugin validate --strict` fails when the file is there. Keep contributor instructions in this file. Claude Code reads `AGENTS.md` when no `CLAUDE.md` is present. Instructions for plugin users ship as skills.
+- **Adding `CLAUDE.md` or `AGENTS.md` at the plugin root.** The repository root is the plugin, and the directory refuses both names. Keep contributor instructions in this file. Instructions for plugin users ship as skills.
 - **A second `.claude-plugin/`.** One manifest, at the repository root. A nested copy makes the directory treat the repository as a marketplace and the submit search hangs. Marketplace `source` stays `./`.
 - **Adding a skill without listing it in `plugin.json`'s `skills` array.** It ships to nobody on channel B, silently. CI catches this.
 - **Adding a skill without listing its slug in `skills.sh.json`.** The CLI still installs it; the skills.sh repo page dumps it into "Other skills". CI catches this.

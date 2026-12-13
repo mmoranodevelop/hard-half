@@ -1,6 +1,6 @@
 # One plugin directory, under the directory listing caps
 
-> The nested `hard-half/` plugin was rejected. Skills are `skills/<process>/<name>/SKILL.md` at the repository root. There is one `.claude-plugin/`, also at the repository root, and marketplace `source` is `./`. A nested-only plugin made the directory call the folder a marketplace and the submit search hung. Do not flatten `skills/<name>/` and do not add a second `.claude-plugin`.
+> The nested `hard-half/` plugin was rejected. Skills are `skills/<process>/<name>/SKILL.md` at the repository root. There is one `.claude-plugin/`, also at the repository root, and marketplace `source` is `./`. A nested-only plugin made the directory call the folder a marketplace and the submit search hung. Do not flatten `skills/<name>/` and do not add a second `.claude-plugin`. A file named `AGENTS.md`, and any `.py` or `.sh` file, is refused in this tree. Contributor rules are `maintainer/repo-rules.md`. Validators are `maintainer/*.txt`.
 
 ## Context
 

@@ -23,13 +23,13 @@ jobs:
       # error message; a broken manifest breaks `/plugin install` for everyone.
       # All three fail silently in production, so they fail loudly here.
       - name: Validate skills and plugin manifests
-        run: python3 scripts/validate_skills.py --repo-root .
+        run: python3 maintainer/validate_skills.txt --repo-root .
 
       # Pattern-level leak check. The term list is gitignored (see
       # .agents/adr/0003), so CI runs the patterns only; the term layer is the
       # contributor's responsibility before pushing.
       - name: Check for leaked credentials and internal identifiers
-        run: python3 scripts/compliance_check.py --repo-root .
+        run: python3 maintainer/compliance_check.txt --repo-root .
 
       # Channel B shows users an update only when plugin.json's `version` string
       # changes. Ship a skill change without bumping it and existing installs

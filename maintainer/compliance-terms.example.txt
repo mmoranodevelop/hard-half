@@ -1,6 +1,6 @@
 # Copy this file to compliance-terms.txt in the repo root (it is gitignored).
 #
-#   cp scripts/compliance-terms.example.txt compliance-terms.txt
+#   cp maintainer/compliance-terms.example.txt compliance-terms.txt
 #
 # One term per line, case-insensitive substring match. Lines starting with #
 # are ignored. Keep the real list OUT of git: a committed list of names you
