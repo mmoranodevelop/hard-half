@@ -1,6 +1,0 @@
-{
-  "name": "hard-half",
-  "version": "1.3.3",
-  "description": "Skills for the hard half of professional work: the decisions, delivery, communication, and judgment that writing code never was.",
-  "skills": "./hard-half/skills/"
-}

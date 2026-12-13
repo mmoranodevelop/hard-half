@@ -10,10 +10,10 @@ A root `plugin.json` would also be an OpenAI portable manifest. When that file i
 
 Add `.cursor-plugin/plugin.json` at the repository root. Do not add a root `plugin.json`. Do not add `.cursor-plugin/marketplace.json`: this is one plugin, and a marketplace entry would make Cursor look for a second manifest inside `hard-half/`.
 
-`skills` lists the eight process folders. The Cursor reference scans each given directory one level down for a child that contains `SKILL.md`. A new skill under an existing process folder needs no new line. A new process folder does.
+`skills` is `./hard-half/skills`. Each skill directory is an immediate child of that folder and contains `SKILL.md`. A new skill needs no new line.
 
 `name` stays `hard-half`. `logo` points at `.claude-plugin/icon.png`, the square icon already in the tree.
 
 ## Do not
 
-Add a root `plugin.json` to "satisfy both marketplaces." That file would empty the Codex repo marketplace. Do not point `skills` at `./hard-half/skills/` or `./skills/`: the first scan stops on the process folders, and the second directory does not exist.
+Add a root `plugin.json`. That file would make OpenAI ignore `.codex-plugin/plugin.json`. Do not put process folders back under `skills/`: OpenAI rejects a nested skill (`skill_manifest_nested`).

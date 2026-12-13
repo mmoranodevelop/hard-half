@@ -43,10 +43,10 @@ for DEST in "${DESTS[@]}"; do
   # below would be written back into the repo's own tree. Bail out rather than
   # scribble on the working copy.
   if [ -L "$DEST" ]; then
-    resolved="$(cd "$(dirname "$DEST")" && cd "$(readlink "$DEST")" 2>/dev/null && pwd || echo "")"
-    case "$resolved" in
+    link_target="$(readlink "$DEST" || true)"
+    case "$link_target" in
       "$REPO"|"$REPO"/*)
-        echo "error: $DEST is a symlink into this repo ($resolved)." >&2
+        echo "error: $DEST is a symlink into this repo ($link_target)." >&2
         echo "Remove it (rm \"$DEST\") and re-run; it will be recreated as a real directory." >&2
         exit 1
         ;;

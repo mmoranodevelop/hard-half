@@ -8,7 +8,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-TABLE_REL = Path("hard-half/skills/week/find-skill/references/work-moments.md")
+TABLE_REL = Path("hard-half/skills/find-skill/references/work-moments.md")
 SKILLS_SH_REL = Path("skills.sh.json")
 HEADER = ("Moment", "Step", "Slug", "Folder")
 UNSHIPPED = {"deprecated", "wip", "draft"}
@@ -19,7 +19,7 @@ def skills_root(repo_root: Path) -> Path:
     # The moment table lives under this tree, so the directory can exist in a
     # fixture before any skill does. Only treat it as the catalog when a skill
     # is actually there.
-    if any(nested.glob("*/*/SKILL.md")):
+    if any(nested.glob("*/SKILL.md")) or any(nested.glob("*/*/SKILL.md")):
         return nested
     return repo_root / "skills"
 
@@ -29,7 +29,10 @@ def shipped_on_disk(repo_root: Path) -> dict[str, str]:
     skills = skills_root(repo_root)
     if not skills.is_dir():
         return found
-    for skill_md in sorted(skills.glob("*/*/SKILL.md")):
+    discovered = sorted(skills.glob("*/SKILL.md"))
+    if not discovered:
+        discovered = sorted(skills.glob("*/*/SKILL.md"))
+    for skill_md in discovered:
         category = skill_md.parent.parent.name
         if category in UNSHIPPED:
             continue
