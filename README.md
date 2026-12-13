@@ -153,3 +153,7 @@ The craft in `create-skill` (leading words, information hierarchy, no-op test) i
 See [CONTRIBUTING.md](CONTRIBUTING.md). Skills come from work actually done. CI enforces the frontmatter contract. The plugin slug `hard-half` is immutable.
 
 Repo conventions: [AGENTS.md](AGENTS.md). Shared vocabulary: [CONTEXT.md](CONTEXT.md).
+
+## Terms and privacy
+
+[Terms](TERMS.md) and [privacy](PRIVACY.md) apply to anyone who installs the plugin.
