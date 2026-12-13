@@ -8,9 +8,9 @@ Shared vocabulary for this repository. When a term appears in a `SKILL.md`, it m
 
 **Channel A** — the `skills` CLI (`npx skills add owner/repo`). The registry is GitHub itself, not npm: `owner/repo` maps directly onto the repository. Nothing is published to a package registry. Files are **copied** into the user's project, so the user owns and may edit them.
 
-**Channel B** — the Claude Code plugin marketplace. `.claude-plugin/marketplace.json` at the repo root catalogs the plugin and points `source` at `./hard-half`. `hard-half/.claude-plugin/plugin.json` declares the skills. Installs a **managed, read-only, always-current** bundle. Skills are namespaced: `/hard-half:first-principles`.
+**Channel B** — the Claude Code plugin marketplace. `.claude-plugin/marketplace.json` at the repo root catalogs the plugin and points `source` at `./`. `.claude-plugin/plugin.json` declares the skills. Installs a **managed, read-only, always-current** bundle. Skills are namespaced: `/hard-half:first-principles`.
 
-**Channel C** — the Codex / ChatGPT plugin marketplace. `.agents/plugins/marketplace.json` catalogs the plugin and points at `./hard-half`. `hard-half/.codex-plugin/plugin.json` is the Codex identity. Codex also accepts the Claude marketplace as a legacy catalog. Users add it with `codex plugin marketplace add mmoranodevelop/hard-half`.
+**Channel C** — the Codex / ChatGPT plugin marketplace. `.agents/plugins/marketplace.json` catalogs the plugin and points at `./`. `.codex-plugin/plugin.json` is the Codex identity. Codex also accepts the Claude marketplace as a legacy catalog. Users add it with `codex plugin marketplace add mmoranodevelop/hard-half`.
 
 **skills.sh page** — the public catalog listing at `skills.sh/owner/repo`. Groupings live in `skills.sh.json` at the repo root. Display only: it does not change how the CLI installs. skills.sh reads the file after an install with telemetry enabled, not when someone visits the page.
 

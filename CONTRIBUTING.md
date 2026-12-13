@@ -22,7 +22,7 @@ Thanks for considering it. This repo has a narrow bar, and stating it up front s
 
    For the craft itself — description as a routing rule, the information hierarchy, leading words, testing that it actually fires — use the [`create-skill`](skills/week/create-skill/SKILL.md) skill. It is the discipline this repo holds itself to.
 
-   **Then add its full path to the `skills` array in `hard-half/.claude-plugin/plugin.json`:**
+   **Then add its full path to the `skills` array in `.claude-plugin/plugin.json`:**
 
    ```json
    "skills": ["./skills/understand/first-principles", "./skills/<category>/your-skill-name"]
@@ -42,7 +42,7 @@ Thanks for considering it. This repo has a narrow bar, and stating it up front s
      short_description: "One line, sentence case, no trailing period"
    ```
 
-   If the skill is user-invoked, it also needs `policy.allow_implicit_invocation: false` here *and* `disable-model-invocation: true` in the frontmatter — both, or the skill behaves differently per harness. See [`.agents/invocation.md`](.agents/invocation.md).
+   If the skill is user-invoked, it also needs `policy.allow_implicit_invocation: false` here *and* `disable-model-invocation: true` in the frontmatter — both, or the skill behaves differently per harness. A skill that is user-invoked in one harness and model-invoked in the other behaves differently depending on where it is installed, and nothing surfaces the discrepancy.
 
 5. **Add it to the process `README.md`** at `skills/<process>/README.md`, and add a row to `skills/week/find-skill/references/work-moments.md`. The folder cell is the process directory. The row and the directory name have to match.
 
@@ -65,7 +65,7 @@ Thanks for considering it. This repo has a narrow bar, and stating it up front s
    - [ ] The body produces a useful output, not a description of an output
    - [ ] It works in a repository that isn't yours
 
-10. **Bump the version** in `hard-half/.claude-plugin/plugin.json`, and keep the same string in `.claude-plugin/marketplace.json` and `hard-half/.codex-plugin/plugin.json`. Channel B pins to that string, so users don't receive the change until it moves — an unbumped release is invisible to everyone who already installed. CI fails a pull request that touches `hard-half/` without moving it.
+10. **Bump the version** in `.claude-plugin/plugin.json`, and keep the same string in `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json`, and `.cursor-plugin/plugin.json`. Channel B pins to that string, so users don't receive the change until it moves — an unbumped release is invisible to everyone who already installed. CI fails a pull request that touches `skills/` or a manifest without moving it.
 
 ## Compliance — read before your first commit
 
