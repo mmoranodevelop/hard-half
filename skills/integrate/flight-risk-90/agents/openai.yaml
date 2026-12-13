@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: this skill is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Flight Risk 90"
   short_description: "Use for a 90-day post-close flight-risk watchlist with this-week conversation owners"

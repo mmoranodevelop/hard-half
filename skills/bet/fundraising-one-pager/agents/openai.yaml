@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: this skill is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Fundraising One-Pager"
   short_description: "Use when an MD must run a raise as a process: amount, use of funds, instrument, who,"

@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: this skill is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Launch Brief"
   short_description: "Use when a customer-facing go/no-go needs the promise, the support path, and the"

@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: this skill is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Discount Exception"
   short_description: "Use for a yes/no on a named discount versus list: fence, expiry, give-get, pocket impact"

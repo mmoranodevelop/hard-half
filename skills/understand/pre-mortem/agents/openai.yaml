@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: this skill is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Pre-mortem"
   short_description: "Use when a plan is about to launch and the room is too invested to dissent: imagine it"

@@ -4,7 +4,6 @@
 #
 # User-invoked in both harnesses — keep this in lockstep with
 # `disable-model-invocation: true` in SKILL.md.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Repo Setup"
   short_description: "Configure artifact paths and categories for this repo"

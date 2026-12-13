@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: this skill is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Ops Handover"
   short_description: "Use when a project must hand to BAU: run owners, runbooks, SLAs, open defects,"

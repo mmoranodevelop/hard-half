@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: this skill is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Proposal Narrative"
   short_description: "Use when the cover the Economic Buyer will actually read is the object: answer first"

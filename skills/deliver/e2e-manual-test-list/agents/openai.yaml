@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: this skill is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "E2E Manual Test List"
   short_description: "Use when designing a MANUAL end-to-end test inventory for an app, web app, or"

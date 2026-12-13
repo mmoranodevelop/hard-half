@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: first-principles is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "First Principles"
   short_description: "Rebuild a stuck problem up from its invariants"

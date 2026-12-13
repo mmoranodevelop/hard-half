@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: this skill is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Cascade Script"
   short_description: "Use for the manager kit after a decision: headline fact, one action, approved answers,"

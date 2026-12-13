@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: this skill is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Mutual Action Plan"
   short_description: "Use when writing a MAP with the customer: joint outcomes, their owners plus ours, dates"

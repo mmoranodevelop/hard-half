@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: this skill is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Investor Update"
   short_description: "Use for a monthly letter to investors: miss first, same metrics, cash/burn/ runway,"

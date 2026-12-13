@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: this skill is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Document Kit"
   short_description: "Use when setting colours, type, grid, lockup, and light/dark tokens for business files"

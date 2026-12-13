@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: cobra-equilibrium is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Cobra Equilibrium"
   short_description: "Write how the measured system will eat the metric, then survive or refuse"

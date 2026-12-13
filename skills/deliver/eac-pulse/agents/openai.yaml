@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: this skill is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "EAC Pulse"
   short_description: "Use when Estimate at Complete / Estimate to Complete must be compared to budget and"

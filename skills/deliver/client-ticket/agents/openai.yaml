@@ -4,7 +4,7 @@
 #
 # No `policy` block: client-ticket is model-invoked in both harnesses.
 # The write gate (preview before create) is in the body — same pattern as
-# create-project. See ../../../../.agents/invocation.md
+# create-project.
 interface:
   display_name: "Client Ticket"
   short_description: "File a client request into the live tracker schema — fields, list, checklists"

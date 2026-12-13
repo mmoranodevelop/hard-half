@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: this skill is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Working Capital"
   short_description: "Use when this month’s operating cycle is the object: DSO, DIO, DPO, CCC, and one cash ASK"

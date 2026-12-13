@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: this skill is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "PRD Spec"
   short_description: "Use when builders need a spec: one named problem, RFC 2119 MUST with test and owner,"

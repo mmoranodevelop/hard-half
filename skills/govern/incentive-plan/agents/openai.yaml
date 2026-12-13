@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: this skill is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Incentive Plan"
   short_description: "Use for one bonus or equity cycle: metrics, weights, gates, unintended gaming, approve ASK"

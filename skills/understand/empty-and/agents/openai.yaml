@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: empty-and is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Empty And"
   short_description: "Find the constraints whose intersection is empty, then drop, relax, or sequence"

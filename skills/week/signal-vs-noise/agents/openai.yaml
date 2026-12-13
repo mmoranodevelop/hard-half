@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: signal-vs-noise is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Signal vs. Noise"
   short_description: "Cut the day to the 3-5 things that move the mission"

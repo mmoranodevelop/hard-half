@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: value-problem-solver is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Value Problem Solver"
   short_description: "Run a candidate through seven value filters, then verdict or design"

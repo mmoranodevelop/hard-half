@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: this skill is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Succession Slate"
   short_description: "Use for critical-role succession: ready-now / ready-1-2y / emergency cover"

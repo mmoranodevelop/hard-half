@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: this skill is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Pricing One-Pager"
   short_description: "Use when deciding price architecture for an offer: value-based structure, metric,"

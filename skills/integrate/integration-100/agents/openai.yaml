@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: this skill is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Integration 100"
   short_description: "Use for the first 100 days after a close or a major vendor go-live: outcomes, owners,"

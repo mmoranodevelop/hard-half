@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: missing-axis is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Missing Axis"
   short_description: "Find the measurable coordinate the current search space does not have"

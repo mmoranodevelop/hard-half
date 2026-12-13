@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: this skill is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Experiment Brief"
   short_description: "Use when briefing one experiment: hypothesis, primary metric, sample, kill and scale"

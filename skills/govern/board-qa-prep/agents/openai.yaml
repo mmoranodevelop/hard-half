@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: this skill is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Board Q&A Prep"
   short_description: "Use when prepping hostile or real board questions plus 30-second answers before a"

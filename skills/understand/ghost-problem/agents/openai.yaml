@@ -3,7 +3,6 @@
 # the skill shows up as a bare slug with no description.
 #
 # No `policy` block: ghost-problem is model-invoked in both harnesses.
-# See ../../../../.agents/invocation.md
 interface:
   display_name: "Ghost Problem"
   short_description: "Prove the stated problem is load-bearing, or name the one whose death kills it"
