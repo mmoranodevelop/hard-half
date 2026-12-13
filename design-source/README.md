@@ -1,5 +1,3 @@
 # Design source
 
-Font files for the carousel kit. They are not part of the plugin. The directory listing refuses `.ttf` inside `hard-half/`, and a plugin cannot point at files above itself.
-
-`social-carousel` names Instrument Sans and Instrument Serif. It does not read these files.
+Instrument Sans and Instrument Serif are the carousel families. The font files are not in this repository. An unverified directory refuses `.ttf` anywhere in the scanned plugin, and the plugin root is the repository. `social-carousel` names the families and does not read font files.

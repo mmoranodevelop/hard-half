@@ -12,7 +12,7 @@ Splitting the catalog into several plugins gets each one under the text cap. Tha
 
 One plugin, in `hard-half/`. The marketplace entry at the repository root points at `./hard-half`. Skills live at `hard-half/skills/<process>/<name>/SKILL.md`. Process folders are the work moments `find-skill` already uses: `understand`, `bet`, `customer`, `deliver`, `govern`, `integrate`, `voice`, `week`. The skill directory name stays the slug.
 
-The public directory also reads `.claude-plugin/plugin.json` at the repository root to resolve a version. That file stays, with the same `name` (`hard-half`) and the same `version` as the manifest inside `hard-half/`. Its skill paths are `./hard-half/skills/...`, which start with `./` and do not point above the repository. The skills are not moved back to the root. `source` stays `./hard-half`. There is still one plugin.
+The directory refused a submission that had `marketplace.json` at the root and `source` `./hard-half`, because that is a marketplace pointing at a nested plugin, and the plugin `name` has to stay the name published at v1.0.0. That name is `hard-half`. There is one `.claude-plugin/plugin.json`, at the repository root, and the marketplace `source` is `./`. Skill paths are `./hard-half/skills/...`. They start with `./` and do not point above the repository. The skill directories stay where they are. There is no second plugin manifest inside `hard-half/`.
 
 `AGENTS.md`, `scripts/`, the ADRs, and `design-source/fonts/` stay outside `hard-half/`. Font files are not part of the installed plugin. The carousel names the families and does not ship the binaries.
 
@@ -29,4 +29,4 @@ The 500 KiB text cap is not met. The `SKILL.md` bodies alone are past it. Reachi
 
 ## Do not
 
-Revive a multi-plugin split. Copy the tree into `plugins/hard-half/` while leaving another copy at the root. Point `source` back at `./`.
+Revive a multi-plugin split. Point `source` at `./hard-half` again. That is the marketplace layout the directory refused.

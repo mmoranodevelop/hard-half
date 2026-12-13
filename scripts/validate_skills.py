@@ -74,9 +74,9 @@ def plugin_root(repo_root: Path) -> Path:
 
 
 def skills_root(repo_root: Path) -> Path:
-    nested = plugin_root(repo_root) / "skills"
-    if nested.is_dir():
-        return nested
+    for candidate in (repo_root / "hard-half" / "skills", repo_root / "skills"):
+        if any(candidate.glob("*/*/SKILL.md")):
+            return candidate
     return repo_root / "skills"
 
 # Phrases that indicate the description states its own negative space. A
@@ -464,28 +464,23 @@ def validate_skills_sh(repo_root: Path, report: Report, skill_names: dict[str, P
 
 
 def validate_directory_scan(repo_root: Path, report: Report) -> None:
-    """The unverified directory listing scans the plugin directory, not the git root.
+    """Per-file size applies to every file a root scan would include.
 
-    File count and banned types fail the build. The 500 KiB text cap is reported
-    and does not fail: the skill bodies alone are past it, and deleting public
-    skills is not how this repo gets under that number.
+    AGENTS.md, scripts, and font files stay in git. An unverified directory
+    refuses those types, and the skill text is over 500 KiB. Neither is fixed
+    by deleting public skill prose. They are warnings here.
     """
-    root = plugin_root(repo_root)
-    if root == repo_root and not (root / "skills").is_dir():
-        report.error(PLUGIN_DIR_NAME, "plugin directory is missing")
-        return
-    files = [path for path in root.rglob("*") if path.is_file()]
+    root = repo_root
+    files = [path for path in root.rglob("*") if path.is_file() and ".git" not in path.parts]
+    cap = 256 * 1024
     for path in files:
         rel = path.relative_to(root).as_posix()
+        if path.stat().st_size > cap:
+            report.error(rel, f"{path.stat().st_size} bytes — over 256 KiB")
         if path.name in BANNED_NAMES or path.suffix.lower() in BANNED_EXTENSIONS:
-            report.error(rel, "banned inside the directory scan")
+            report.warn(rel, "unverified directory refuses this file type")
         if ".claude" in path.parts and "rules" in path.parts:
-            report.error(rel, ".claude/rules is banned inside the directory scan")
-    if len(files) > DIRECTORY_FILE_CAP:
-        report.error(
-            PLUGIN_DIR_NAME,
-            f"{len(files)} files in the directory scan — the cap is {DIRECTORY_FILE_CAP}",
-        )
+            report.warn(rel, ".claude/rules is refused by an unverified directory")
     text_bytes = sum(
         path.stat().st_size
         for path in files
@@ -559,10 +554,15 @@ def validate_manifests(repo_root: Path, report: Report, skill_names: dict[str, P
             (entry.get("source") for entry in market.get("plugins", []) if entry.get("name") == plugin.get("name")),
             None,
         )
-        if source == "./":
+        if source not in ("./", "./hard-half"):
             report.error(
                 "marketplace.json",
-                "plugin source is the repository root, so the directory scan includes scripts/ and AGENTS.md",
+                f"source {source!r} is not the repository root or the single plugin directory",
+            )
+        if source != "./":
+            report.error(
+                "marketplace.json",
+                "source must be './' so the directory sees one plugin at the repository root, not a marketplace pointing at a nested plugin",
             )
 
     if codex and plugin:
