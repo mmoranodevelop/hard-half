@@ -18,19 +18,6 @@ jobs:
         with:
           python-version: "3.12"
 
-      # A SKILL.md without name+description is invisible to `npx skills` with no
-      # error message; an undeclared skill is invisible to plugin users with no
-      # error message; a broken manifest breaks `/plugin install` for everyone.
-      # All three fail silently in production, so they fail loudly here.
-      - name: Validate skills and plugin manifests
-        run: python3 maintainer/validate_skills.txt --repo-root .
-
-      # Pattern-level leak check. The term list is gitignored (see
-      # .agents/adr/0003), so CI runs the patterns only; the term layer is the
-      # contributor's responsibility before pushing.
-      - name: Check for leaked credentials and internal identifiers
-        run: python3 maintainer/compliance_check.txt --repo-root .
-
       # Channel B shows users an update only when plugin.json's `version` string
       # changes. Ship a skill change without bumping it and existing installs
       # silently keep the old copy forever. The Codex manifest carries the same

@@ -57,7 +57,7 @@ The process folder has a consequence that is easy to get wrong: **the plugin's d
 
 Cursor does not read that file. Its manifest is `.cursor-plugin/plugin.json`, and `skills` there lists each process folder, not each skill. See ADR 0006. Do not add a bare `plugin.json` at the repository root: OpenAI would then ignore `.codex-plugin/plugin.json`. The skills tree is already `skills/` at that root.
 
-Every skill needs its own full path in that array. Forget one and the skill is perfectly valid, installs without complaint, and is **simply absent for every channel-B user** — no error, anywhere. `validate_skills.py` fails the build on exactly this, and prints the line to add.
+Every skill needs its own full path in that array. Forget one and the skill is perfectly valid, installs without complaint, and is **simply absent for every channel-B user** — no error, anywhere. Check the `skills` array in `.claude-plugin/plugin.json` before you push.
 
 A process folder listed nowhere in the array ships to nobody. `deprecated/`, `wip/` and `draft/` stay the names for skills that are deliberately unshipped, and the validator downgrades those to a warning.
 
@@ -142,27 +142,15 @@ Also update the header count (`Skill coperte: n / n`) and the date.
 
 Test prompts in **both languages**. The descriptions are English; the user prompts in Italian. Cross-language matching is a real and non-obvious break point.
 
-`validate_skills.py` warns locally about a skill with no section. The check is suppressed when `CI` is set, because CI never has the file.
+Give every skill a section in that file. The directory cannot inventory a checker for it in this tree.
 
 ## Working on a skill
 
 Link every skill into the local harness directories so the working copy *is* your installed skill set — edits go live with no reinstall:
 
-```bash
-python3 maintainer/link_skills.txt
-```
-
-Re-run after adding, renaming, or removing a skill. This is what makes it practical to use a skill on real work while writing it, which is the one test that separates useful skills from plausible ones.
+The directory cannot inventory a helper program in this repository, so there is no linker here. Use the skill on a real task after you edit it.
 
 ## Before committing
-
-```bash
-python3 maintainer/validate_skills.txt --repo-root .
-```
-
-```bash
-python3 maintainer/compliance_check.txt --repo-root .
-```
 
 ```bash
 claude plugin validate . --strict

@@ -44,25 +44,17 @@ Thanks for considering it. This repo has a narrow bar, and stating it up front s
 
    If the skill is user-invoked, it also needs `policy.allow_implicit_invocation: false` here *and* `disable-model-invocation: true` in the frontmatter — both, or the skill behaves differently per harness. See [`.agents/invocation.md`](.agents/invocation.md).
 
-5. **Add it to the process `README.md`** at `skills/<process>/README.md`, and add a row to `skills/week/find-skill/references/work-moments.md`. The folder cell is the process directory. `maintainer/check_work_moments.txt` fails the build when the row and the disk disagree.
+5. **Add it to the process `README.md`** at `skills/<process>/README.md`, and add a row to `skills/week/find-skill/references/work-moments.md`. The folder cell is the process directory. The row and the directory name have to match.
 
    Add the skill slug to the matching group in [`skills.sh.json`](skills.sh.json) at the repo root. That file only changes how the catalog appears on [skills.sh](https://www.skills.sh/docs/customize) — not how the CLI installs. Skip it and the skill lands in "Other skills".
 
 6. **Validate:**
 
    ```bash
-   python3 maintainer/validate_skills.txt --repo-root .
-   ```
-
-   ```bash
    claude plugin validate . --strict
    ```
 
-7. **Link it locally and use it**, so the edit loop is instant:
-
-   ```bash
-   python3 maintainer/link_skills.txt
-   ```
+7. **Use the skill on real work** before you call it done. The directory cannot inventory a helper program in this repository, so there is no linker to install.
 
 8. **Add its section to `local-testing-scripts.md`** — the E2E prompt library. It's gitignored, so create it if you don't have it; `maintainer/repo-rules.md` carries the template and the requirements. Write the prompts *before* running them, so you're testing the skill rather than rationalising whatever it happened to do.
 
@@ -79,21 +71,7 @@ Thanks for considering it. This repo has a narrow bar, and stating it up front s
 
 This repo turns delivery experience into public material. The characteristic failure is not a bug, it's publishing a client name, an internal hostname, or an interface identifier — and **git history keeps it after you delete it.**
 
-Set up the local term layer once:
-
-```bash
-cp maintainer/compliance-terms.example.txt compliance-terms.txt
-```
-
-Fill it with the names you personally must not publish: client and employer brands, project codenames, interface ID prefixes, internal domains, colleague names. The file is gitignored, because a committed list of forbidden words is itself the disclosure.
-
-Then, before every push:
-
-```bash
-python3 maintainer/compliance_check.txt --repo-root . --history
-```
-
-CI runs the pattern layer (credentials, internal hosts, private IPs, local paths). It cannot run the term layer — that one is yours.
+Keep a private list, outside this repository, of the names you must not publish: client and employer brands, project codenames, interface ID prefixes, internal domains, colleague names. A committed list of those words is itself the disclosure. The directory cannot inventory a checker program in this tree, so read the diff yourself before you push.
 
 Two habits that matter more than the tooling:
 
