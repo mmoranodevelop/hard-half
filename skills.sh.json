@@ -312,6 +312,17 @@
         "title-grade-map",
         "tsa-schedule"
       ]
+    },
+    {
+      "title": "Five horizons",
+      "description": "Year to day, for a company or a person.",
+      "skills": [
+        "goal-cards",
+        "named-fears",
+        "one-habit",
+        "never-miss-twice",
+        "worst-day-floor"
+      ]
     }
   ]
 }
