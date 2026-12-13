@@ -65,7 +65,7 @@ For each option, score it on the current axes only. If the options only trade al
 
 If two options already differ on something the room does not treat as an axis, you may have found it. Name that something as a candidate and skip to step 3.
 
-Read `references/axis-hunt.md` **now** if the camps are ideological, if the field has been stuck for years across *every* known approach, or if you are about to propose "culture" or "quality" as an axis. It holds what counts as a coordinate (a unit, a comparison) and the mute-reasons (unmeasured, not in the ontology, unspeakable, newly possible).
+Read the bundled reference in this skill **now** if the camps are ideological, if the field has been stuck for years across *every* known approach, or if you are about to propose "culture" or "quality" as an axis. It holds what counts as a coordinate (a unit, a comparison) and the mute-reasons (unmeasured, not in the ontology, unspeakable, newly possible).
 
 > **Done when:** every listed option is placed on the current axes, and collinearity is shown or broken.
 
@@ -95,7 +95,7 @@ ASK, exactly one: `run confirmation` / `kill candidate` / `relocate search` / `m
 
 Use the bundled template one-pager.md in this skill for the page.
 
-Read `references/worked-examples.md` if they asked you to think outside the box, or if both camps look correct.
+Read the bundled reference in this skill if they asked you to think outside the box, or if both camps look correct.
 
 > **Done when:** one candidate or a manifold-stands verdict, a confirmation that can kill it, one ASK — and no brainstorm in place of a unit.
 
@@ -112,8 +112,8 @@ Read `references/worked-examples.md` if they asked you to think outside the box,
 
 | File | Read it when |
 |---|---|
-| `references/axis-hunt.md` | Ideological camps, a field stuck across every known approach, or you are about to propose "culture" / "quality" |
-| `references/worked-examples.md` | They asked you to think outside the box, or both camps look correct |
+| the bundled reference in this skill | Ideological camps, a field stuck across every known approach, or you are about to propose "culture" / "quality" |
+| the bundled reference in this skill | They asked you to think outside the box, or both camps look correct |
 | the bundled template one-pager.md in this skill | You are writing the deliverable |
 
 ## Bundled templates
@@ -160,3 +160,102 @@ Do not rebuild on the old invariants without this axis.
 
 Not a ghost (problem stands). Not a theme cloud. Not five axes.
 ```
+
+## Bundled references
+
+These notes ship in this skill so the directory package stays within its file cap.
+
+### axis-hunt.md
+
+# Axis hunt
+
+An axis is a **coordinate**: a unit or a comparison, and a split. Themes are not axes.
+
+## What counts
+
+| Passes | Fails |
+|---|---|
+| Time-until-the-customer-can-leave-you (days), vs switching-cost-as-feature-count | "Stickiness" |
+| Who holds the write-lock (named role), vs how clean the data looks | "Data quality" |
+| Energy per useful output (joules), vs cost at today's tariff | "Efficiency" as a vibe |
+| Whether the failure is visible to the person who can fix it (yes/no), vs how severe it is | "Observability" as a product category |
+| Reversibility window (hours until the move cannot be undone) | "Agility" |
+
+The split test: take two options the room treats as the same (or as opposites on a current axis) and say how they would rank differently on the candidate. If they would not, you have renamed a current axis.
+
+## Mute-reasons (pick one)
+
+Why the field is silent. Each suggests a different confirmation.
+
+| Mute-reason | What confirmation looks like |
+|---|---|
+| **Unmeasured** | The instrument does not exist or is not in the dashboard. Confirmation: score two collinear options on a cheap manual version of the unit |
+| **Not in the ontology** | The field's papers, RFCs, or strategy decks have no cell for it. Confirmation: find one outsider domain that already measures it and import the unit, then score |
+| **Unspeakable** | Someone would lose if it were on the axes (a budget, a myth, a hero narrative). Confirmation: the ranking reverses when the coordinate is forced onto a closed-door page |
+| **Newly possible** | An instrument, a right, a material, or a compute regime did not exist when the current axes froze. Confirmation: the new instrument actually moves, in a probe, independently of the old axes |
+
+If you cannot pick a mute-reason, the candidate is probably a current axis with a new nickname.
+
+## Ideological camps
+
+When the room is camp A vs camp B, they have usually collapsed several coordinates onto one fight (control vs speed, safety vs capability, central vs local). The missing axis is often **orthogonal** to that fight: a coordinate both camps are silent on because it does not help them win the current argument.
+
+Do not offer a synthesis ("a bit of both"). That stays on the line. Find a split that makes two A-like options look different.
+
+## "Culture" and "quality"
+
+Refuse these as axes until they have a unit. Culture-as-axis becomes "who can say no without a meeting" or "time until a dissent is cheap." Quality-as-axis becomes a named failure the customer sees, with a rate. Until then they are sediment.
+
+## Relation to first-principles
+
+After confirmation, the invariants may change because a new measurable entered the ledger. Run `first-principles` *then*, on the enlarged space. Running it first reproduces the collinear options with better stationery. That is the failure this skill exists to catch.
+
+### worked-examples.md
+
+# Worked examples
+
+Illustrative. Unknowns stay unknown.
+
+## 1. Hunt — two stacks that are the same option
+
+**Incoming:** "We're stuck choosing between the two architectures. They feel like the same argument we've had for three years."
+
+**Current axes:** latency, unit cost, operational familiarity.
+
+**Collinear:** stack A wins cost, loses latency; B the reverse; both assume a server-side write path.
+
+**Candidate axis:** *who can complete the critical action while disconnected* (minutes of useful offline). Unit: minutes. Split: A and B both ≈ 0; a third design that looks worse on latency/cost would score hours.
+
+**Mute-reason:** unmeasured — no dashboard cell; the field froze when clients were thin.
+
+**Confirmation:** two customer weeks scored on "failed actions while radio-down," not on latency. If that rate is noise, kill the candidate.
+
+**ASK:** `run confirmation`. Do not start another A-vs-B rebuild.
+
+## 2. Confirm — both camps look right
+
+**Incoming:** "Safety camp and speed camp both have theorems. We're looking in the wrong place."
+
+Do not adjudicate the theorems (`first-principles` Class A on each, separately, if needed).
+
+**Current axis:** the safety–speed line.
+
+**Candidate:** *who sees the failure in time to reverse it* (reversibility window in hours). Both camps can be locally right and silent on whether a miss is reversible.
+
+**Confirmation:** take one incident class; score time-to-irreversible vs the camp's preferred metric. If they move together, the candidate is a nickname for the current line — `kill candidate`.
+
+**ASK:** `run confirmation`.
+
+## 3. Manifold stands
+
+**Incoming:** "Think outside the box. Give us a new dimension."
+
+Options already differ on cost, latency, and a named consistency model; the user cannot say what "feels the same" means. After one ask, no collinearity. **Manifold stands.** Hand to `first-principles` if they still call it impossible. Do not invent an axis to look creative.
+
+**ASK:** `manifold stands`.
+
+## 4. Refuse slogans
+
+**Incoming:** "The missing piece is culture."
+
+No unit, no split. **Refuse** as an axis. Either they give a comparison (e.g. "time until a dissent is cheap") and you hunt, or issues list. "Culture" as output is the anti-pattern.

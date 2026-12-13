@@ -65,7 +65,7 @@ If you cannot name a player, this is not a red queen. It may be a floor (`first-
 
 What they **see**, **how fast** they can change, **what they try** given that payoff. An update rule is a function: your move → their next move. One sentence is enough if it is specific ("when we add check C, they shift to the next unverified channel within ~N days"). "They adapt" is not a rule.
 
-Read `references/update-rule.md` **now** if the player is a regulator, a market (many players), a model-using attacker, or you are about to write "they will copy us." It holds how to write rules for slow vs fast players, and when "the market" is allowed.
+Read the bundled reference in this skill **now** if the player is a regulator, a market (many players), a model-using attacker, or you are about to write "they will copy us." It holds how to write rules for slow vs fast players, and when "the market" is allowed.
 
 > **Done when:** see / speed / next-move are all on the page.
 
@@ -94,7 +94,7 @@ ASK, exactly one: `ship knowing half-life` / `seek equilibrium` / `set budget an
 
 Use the bundled template one-pager.md in this skill for the page.
 
-Read `references/worked-examples.md` if they asked for a lasting moat, or if the last countermeasure already died.
+Read the bundled reference in this skill if they asked for a lasting moat, or if the last countermeasure already died.
 
 > **Done when:** equilibrium or budget-with-stop is on the page, half-life is not infinite unless you broke the update rule, one ASK.
 
@@ -111,8 +111,8 @@ Read `references/worked-examples.md` if they asked for a lasting moat, or if the
 
 | File | Read it when |
 |---|---|
-| `references/update-rule.md` | Regulator, market-as-many, model-using attacker, or you are about to write "they will copy us" |
-| `references/worked-examples.md` | They asked for a lasting moat, or the last countermeasure already died |
+| the bundled reference in this skill | Regulator, market-as-many, model-using attacker, or you are about to write "they will copy us" |
+| the bundled reference in this skill | They asked for a lasting moat, or the last countermeasure already died |
 | the bundled template one-pager.md in this skill | You are writing the deliverable |
 
 ## Bundled templates
@@ -155,3 +155,87 @@ Refuse to race: [ ]
 
 Not a KPI-eat (that's cobra). Not a static teardown. Not this hour's incident.
 ```
+
+## Bundled references
+
+These notes ship in this skill so the directory package stays within its file cap.
+
+### update-rule.md
+
+# Update rules
+
+An update rule is **see → speed → next move**. If any of the three is missing, you have a mood, not a rule.
+
+## Fast vs slow players
+
+| Player | Typical see | Typical speed | Failure if you treat them as the other |
+|---|---|---|---|
+| Fraudster / attacker / scrapers | Your shipped control, often immediately | Hours to weeks | You ship a "durable" check |
+| Competitor with a release train | Your pricing page, your launch, your customers talking | A quarter to a year | You expect overnight copy, or you expect never |
+| Regulator | Harm that is already visible, or a lobby packet | Months to years, then discrete jumps | You model them as a product manager |
+| Immune system / biological adversary | Selection pressure | Generations of the pathogen, not of your calendar | You announce a permanent treatment |
+| Model-using attacker | Your public surface plus whatever leaked | As fast as they can fine-tune or prompt | You assume last year's attack graph |
+
+Speed is part of the half-life arithmetic. A slow player does not make your move eternal; it makes this cycle long. Write the cycle length.
+
+## When "the market" is allowed
+
+Only if you disaggregate. "The market will respond" is scenario-planning language. For a red queen you need a **kind of actor** (incumbent with a matching product, new entrants on the cheap layer, customers who delay switching, arbitrageurs). Pick the one whose update kills your move first. The others can be holes.
+
+If no actor is faster than your own iteration, say so — the red queen may be *you* racing a ghost. Hand to `ghost-problem` if the other player cannot be named.
+
+## "They will copy us"
+
+Copying is one update, and only if:
+
+- they can see the thing (not a process inside the building)
+- they can do it at a cost that beats not copying
+- their payoff actually rewards the copy (many incumbents are paid to not cannibalize)
+
+Write those three as yes/no/unknown. A "copy" rule that fails the payoff check is fan fiction. The honest next move might be ignore, block, buy, or regulate — pick one and say why.
+
+## Regulators
+
+Their payoff is rarely "beat you." It is closer to "visible harm stays below a threshold" or "the last inquiry is closed." Their update is often a discrete rule change after a visible event. Your move's half-life may be "until the first public incident," not "until they notice the feature." Write the triggering event, not a vibe about hostility.
+
+## Model-using attackers
+
+Assume they can search your public surface cheaper than you can patch it. The update rule is: each control you add becomes training data for the next bypass. Half-life is then a function of how often they can iterate versus how often you can. An equilibrium here is usually "detected and too costly," not "impossible to attack." If you claim impossibility, that is `verified-hard-problem` or `first-principles` Class A — different skills.
+
+### worked-examples.md
+
+# Worked examples
+
+Illustrative. Unknowns stay unknown.
+
+## 1. Forecast — fraud check with a short half-life
+
+**Incoming:** "We'll add device fingerprinting. That should stop the promo-abuse."
+
+**Player:** people harvesting the promo, paid per successful claim. Payoff: claims, not "beat our product."
+
+**Update rule:** they see the new check on the first failed batch; they switch to the next unverified channel (rented devices, farmed accounts) within days. **Assumed** speed: < 2 weeks. Hole: exact channel.
+
+**Half-life:** the fingerprint buys until that switch — weeks, not a moat.
+
+**Equilibrium:** none affordable at current promo value vs farm cost. **Budget:** spend per cycle on the next check, stop when cost-to-farm < remaining promo margin, or kill the promo.
+
+**ASK:** `set budget and stop` — do not ship fingerprinting as a lasting fix.
+
+## 2. Autopsy — last quarter's paywall copy
+
+**Incoming:** "They copied our plan names and the extra feature died as a differentiator in six weeks."
+
+**Player:** named incumbent. Payoff: keep their accounts from switching, not invent the category.
+
+**Realized half-life:** six weeks. Forecast you should have written: they can copy naming and a checkbox feature in one release train; they cannot copy the switching cost you did not build.
+
+**Next stance:** stop racing checkbox features. Equilibrium to seek: a switching cost or a standard you both sit on. Or `do not move` on features they can copy inside one train.
+
+**ASK:** `seek equilibrium` or `do not move` on the next checkbox.
+
+## 3. Refuse — moat as a wish
+
+**Incoming:** "Design a moat that lasts."
+
+No player, no payoff, no move. **Refuse.** Issues list: who updates, their payoff, the move whose half-life you want to know. A moat without a player is a slogan. If they name a rival and want a static so-what, that is `competitive-teardown`.

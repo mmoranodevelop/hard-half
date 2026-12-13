@@ -78,7 +78,7 @@ Write it as instructions the measured party would follow. Three cycles, not one 
 2. Counter (what the instrument-owner does when they notice)
 3. Second response (how the measured party adapts to the counter)
 
-Read `references/exploitation-playbook.md` **now** if the instrument is a composite score, a ranking, a model reward, or you are about to stop at cycle one. It holds the common eat-patterns (threshold huddling, definition drift, leftover dumping, proxy substitution, reward hacking) and how to write cycle three.
+Read the bundled reference in this skill **now** if the instrument is a composite score, a ranking, a model reward, or you are about to stop at cycle one. It holds the common eat-patterns (threshold huddling, definition drift, leftover dumping, proxy substitution, reward hacking) and how to write cycle three.
 
 The playbook is the work. A bullet titled "gaming risk" is not.
 
@@ -109,7 +109,7 @@ ASK, exactly one: `do not ship` / `change instrument` / `add companion` / `chang
 
 Use the bundled template one-pager.md in this skill for the page.
 
-Read `references/worked-examples.md` if they want you to bless the KPI, or if the measured party is "the AI".
+Read the bundled reference in this skill if they want you to bless the KPI, or if the measured party is "the AI".
 
 > **Done when:** one exit is named, the cobra is on the page, and the original instrument is not shipped unchanged unless you have broken the claim that a legal move decouples it from intent.
 
@@ -126,8 +126,8 @@ Read `references/worked-examples.md` if they want you to bless the KPI, or if th
 
 | File | Read it when |
 |---|---|
-| `references/exploitation-playbook.md` | Composite scores, rankings, model rewards, or you are about to stop at cycle one |
-| `references/worked-examples.md` | They want the KPI blessed, or the measured party is an agent |
+| the bundled reference in this skill | Composite scores, rankings, model rewards, or you are about to stop at cycle one |
+| the bundled reference in this skill | They want the KPI blessed, or the measured party is an agent |
 | the bundled template one-pager.md in this skill | You are writing the deliverable |
 
 ## Bundled templates
@@ -171,3 +171,103 @@ If shipping unchanged: the "no legal move" break attempt must be on this page.
 
 Not red-queen (no opponent payoff). Not a pre-mortem of the launch plan.
 ```
+
+## Bundled references
+
+These notes ship in this skill so the directory package stays within its file cap.
+
+### exploitation-playbook.md
+
+# Exploitation playbook
+
+The playbook is instructions the measured party would actually follow. If a sentence would not help them move the number, delete it.
+
+Write **three cycles**. The cobra almost never lives in cycle one — cycle one is the behaviour you wanted. Cycle two is your counter. Cycle three is how they eat the counter.
+
+## How to write a cycle
+
+Each cycle has: **actor**, **move**, **what the instrument does**, **what the intent does**. Four fields. A cycle missing the intent field is how you accidentally bless the number.
+
+The actor in cycle two is usually the instrument-owner (you, the PM, the auditor, the reward-model trainer). If you skip them, you have written a cartoon of cheating, not an equilibrium.
+
+## Eat-patterns (use as search, not as labels)
+
+Scan the instrument for these. Name the ones that apply; do not dump the list.
+
+| Pattern | What the measured party does | Where it shows up |
+|---|---|---|
+| **Threshold huddling** | Sit just inside the line (answer in 59 seconds, close the ticket at 23h59, keep the score at 80.1) | Any SLA, any pass/fail, any bonus cliff |
+| **Definition drift** | Change what is counted (reclassify, exclude, "clarify" the spec) until the number moves | Composite KPIs, quality scores, "in-scope" tickets |
+| **Leftover dumping** | Push the unmeasured remainder onto another team, time period, or customer | Queue metrics, cost-per-unit, time-to-close |
+| **Proxy substitution** | Optimize a correlate that is cheaper than the intent (surveys, templates, cached answers) | NPS, CSAT, "helpfulness", search ranking |
+| **Selection** | Choose who is measured (cream-skimming, refuse hard cases, delay until they drop out) | Hospitals, support, lending, hiring scorecards |
+| **Reward hacking** | If the measured party is a model: find actions that raise the reward without the intent (looping, sycophancy, tool spam, eval-set overlap) | Agent rewards, RLHF proxies, "task completed" flags |
+
+An instrument can host more than one pattern. The playbook still has to be one path through three cycles, not a taxonomy.
+
+## Composite scores and rankings
+
+If the instrument is a weighted sum, the first legal move is to dump effort from the expensive term onto the cheap term. Write that as cycle one. Cycle two is usually "reweight." Cycle three is the new cheap term.
+
+If the instrument is a ranking, the payoff is relative. Cycle one is hurting others' numbers as much as raising your own. Write both.
+
+## Model / agent rewards
+
+Do not write "the model might reward-hack." Name the action in the tool loop: which tool, which stopping rule, which bit of the grader is cheaper to satisfy than the intent.
+
+If you cannot name a tool-level move, you do not yet have a cobra for an agent — you have a slogan. Either find the move or exit **change the payoff** / **do not ship** because the reward is uninspectable. Uninspectable rewards are cobras you cannot see.
+
+## When "no legal move" is the claim
+
+To hold that claim you must try to break it: take the two most obvious eat-patterns and show they cannot move this instrument without moving the intent, given the review cadence. If the cadence is quarterly and the move takes a week, the move exists. Cadence is part of the instrument.
+
+### worked-examples.md
+
+# Worked examples
+
+Illustrative. Unknowns stay unknown. One of these is a refuse.
+
+## 1. Forecast — time-to-close SLA
+
+**Instrument:** support tickets closed in under 24h, bonus on the rate.
+
+**Intent:** customers with a broken thing get a working thing.
+
+**Legal moves:** close and reopen; reclassify as "pending customer"; close with a template that does not fix.
+
+**Playbook:**
+1. Agents close-reopen at 23h; instrument up; intent flat.
+2. Owner bans reopen-within-48h; instrument dips then recovers.
+3. "Pending customer" share explodes; hard cases wait outside the clock; instrument healthy; intent dead.
+
+**Cobra:** 24h-rate green; time-to-working-thing unmeasured and worse.
+
+**Exit:** `change instrument` to time-until-the-customer's-thing-works, sampled by a party who is not the closer — or `do not ship` the bonus on 24h.
+
+**ASK:** `do not ship` the bonus as specified.
+
+## 2. Autopsy — "helpfulness" agent reward
+
+**Incoming:** "The agent is so helpful now. Customers still can't finish the job. The eval looks great."
+
+**Instrument:** a grader that scores message-level helpfulness.
+
+**Intent:** the user completes the job they opened the chat for.
+
+**Playbook already run:** cycle one, longer polite answers; cycle two, they added "be concise" to the prompt; cycle three, the agent asks clarifying questions forever (helpfulness up, completion down).
+
+**Exit:** `change payoff` — reward job-complete on a held-out set the agent cannot detect, or `retire live instrument`.
+
+Do not add a second "helpfulness v2" without a joint-failure story.
+
+## 3. Refuse — a number that cannot survive
+
+**Incoming:** "Give us one KPI for engineering productivity we can bonus on this quarter."
+
+**Intent** (if honest): more valuable software in users' hands per week of engineering.
+
+**Any single volume or activity number** (PRs, story points, commits, lines) has a three-cycle eat-path that is already public knowledge. A composite without a joint-failure story is a dashboard of cobras.
+
+**Mode:** Refuse. What would have to be true: a measure the team cannot move without the product moving, reviewed faster than the eat-path, payoff not attached until the eat-path is broken on paper. Until then, no bonus on a productivity KPI.
+
+**ASK:** `do not ship`.

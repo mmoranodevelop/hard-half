@@ -72,7 +72,7 @@ A ghost is not a vibe. It fails at least one of these.
 | **Parent** | Name a Y such that solving Y makes this evaporate | A cheaper or truer Y exists |
 | **Origin** | Who asserted this, when, and what would they say now? | No source, or the source would withdraw it |
 
-Read `references/ghost-classes.md` **now** if more than one signal is lit, or if the ticket is older than two cycles with no Monday change. It holds the five classes (proxy, dissolved, political, symptom, inherited) and the test that kills each.
+Read the bundled reference in this skill **now** if more than one signal is lit, or if the ticket is older than two cycles with no Monday change. It holds the five classes (proxy, dissolved, political, symptom, inherited) and the test that kills each.
 
 Write which tests fired and which class is the best fit. Multiple classes may stack; pick the one whose death would do the most work.
 
@@ -100,7 +100,7 @@ ASK, exactly one: `confirm parent` / `kill ghost` / `keep stated` / `one intervi
 
 Use the bundled template one-pager.md in this skill for the page.
 
-Read `references/worked-examples.md` if the honest output wants to be a clever new framing, or if they asked you to "rethink the problem" with no ticket.
+Read the bundled reference in this skill if the honest output wants to be a clever new framing, or if they asked you to "rethink the problem" with no ticket.
 
 > **Done when:** the page has stated problem, three tests, class, verdict, unseat/confirm test, one ASK — and no solution was built against a ghost.
 
@@ -117,8 +117,8 @@ Read `references/worked-examples.md` if the honest output wants to be a clever n
 
 | File | Read it when |
 |---|---|
-| `references/ghost-classes.md` | More than one displacement test fired, or the ticket is older than two cycles with no Monday change |
-| `references/worked-examples.md` | The run wants a clever reframe, or they asked to rethink the problem with no ticket |
+| the bundled reference in this skill | More than one displacement test fired, or the ticket is older than two cycles with no Monday change |
+| the bundled reference in this skill | The run wants a clever reframe, or they asked to rethink the problem with no ticket |
 | the bundled template one-pager.md in this skill | You are writing the deliverable |
 
 ## Bundled templates
@@ -165,3 +165,138 @@ on: stated | parent
 
 Do not design a solution against a ghost. Load-bearing may proceed to another skill.
 ```
+
+## Bundled references
+
+These notes ship in this skill so the directory package stays within its file cap.
+
+### ghost-classes.md
+
+# Ghost classes
+
+Five ways a stated problem fails to be load-bearing. Pick the class whose death does the most work. Stacking is allowed; reporting four classes with no parent is not.
+
+Each class has a **kill test**: the observation that would make this class the wrong diagnosis. If you cannot write the kill test, you do not have a class yet.
+
+## 1. Proxy
+
+They named the stand-in they can chart (NPS, ticket volume, cycle time, a RAG status) instead of the hurt.
+
+**Monday test usually fires.** The dashboard owner is the only Monday.
+
+**Kill test:** a named person, outside the reporting chain, whose actual hour of work changes when the proxy moves — and they would notice without being told the number.
+
+Typical failure of the default agent: optimize the proxy.
+
+## 2. Dissolved
+
+The conditions that made the problem real ended. The ritual (standup, committee, OKR, vendor) continues because stopping would require someone to say the war is over.
+
+**Origin test usually fires.** The asserter has left, the regulation changed, the customer churned, the outage was three years ago.
+
+**Kill test:** one current week in which a named person still pays the original cost, not the cost of maintaining the ritual.
+
+Typical failure: a "revamp" of the ritual.
+
+## 3. Political
+
+The ticket exists to keep a coalition together, to occupy a rival, or to prove a function is busy. Solving it would cost the people who opened it.
+
+**Monday test fires in reverse:** someone's Monday gets *worse* if you solve it (they lose a reason to meet, a budget line, a scapegoat).
+
+**Kill test:** the owner will still sponsor the work after you write the Monday-gets-worse sentence on the page. If they flinch, you have the class.
+
+Do not moralize. Name the coalition and the cost of solving. The ASK is often `stop the ritual` or `keep stated` with eyes open — that is a political choice, not a reasoning failure.
+
+Typical failure: a "better alignment workshop" that feeds the coalition.
+
+## 4. Symptom
+
+A parent problem's death would kill this one. The ticket is a downstream flare.
+
+**Parent test fires.** Y is nameable; X is what Y looks like on this team's board.
+
+**Kill test:** solve (or cheaply simulate solving) Y in a slice and watch whether X's tickets still open. If they do, this is not a symptom of that Y.
+
+The parent must be *more local* than a slogan ("culture", "communication", "tech debt"). A parent you cannot put a confirmation test on is not a parent.
+
+If the parent is stuck on a floor, hand to `first-principles`. If it is a customer job, hand to `jobs-to-be-done` *on the parent*.
+
+Typical failure: treating every symptom as its own epic.
+
+## 5. Inherited slogan
+
+Nobody in the room can say who asserted the problem or what "solved" means. It arrived with a strategy deck, a predecessor, or an industry cliché.
+
+**Origin test fires hard.** "We've always had a data quality problem" with no owner, no Monday, no date.
+
+**Kill test:** a dated assertion with a name, and a yes/no for solved that a stranger could score.
+
+Until the slogan is locked into a stated problem, you cannot displace it — there is nothing to displace. Force a sentence or dissolve.
+
+Typical failure: a new workstream titled with the slogan.
+
+## Choosing among them
+
+If Monday is empty and origin is empty → inherited or dissolved; check current cost.
+If a Y is obvious → symptom; do not also call it proxy unless the Y is itself a metric.
+If solving would punish the sponsor → political; say so.
+If the only Monday is a chart → proxy.
+
+Unknown is allowed. "Could be political or dissolved — ASK: one interview with the original asserter" is a complete step-3.
+
+### worked-examples.md
+
+# Worked examples
+
+Illustrative. Facts you do not have stay **unknown**. The point is the shape of an honest run, including a no.
+
+## 1. Load-bearing — do not displace
+
+**Incoming:** "We've been fighting checkout latency for two quarters. Engineering wants to rethink whether latency is even the problem."
+
+**Stated (mechanism-free):** complete a paid order in under T seconds on the P95 path the customer actually uses.
+
+**Monday:** the on-call merchant success person, 14:00–16:00, still refunds carts that die at pay. **Unknown:** exact volume this week.
+
+**Parent:** "maybe it's trust, not latency" — no Y that would evaporate the refunds without the seconds changing.
+
+**Origin:** named PM, dated incident write-up still current.
+
+**Verdict:** **Load-bearing.** Unseat-test: one week of P95 under T with refund volume unchanged → then hunt a ghost. Until that observation exists, do not reframe.
+
+**ASK:** `keep stated`. Hand to `first-principles` if they now say the seconds cannot move.
+
+## 2. Symptom — parent named
+
+**Incoming:** "The backlog of 'data quality' tickets never shrinks. We keep hiring analysts."
+
+**Stated:** "data quality" — still a slogan. Restate: records in store S disagree with source-of-truth R at a rate that breaks report G.
+
+**Monday:** unclear; the analysts' Monday is *maintaining* the tickets.
+
+**Parent:** two writers, no owner of R, no fence on write. Solving the write-ownership would close the disagreement tickets.
+
+**Class:** symptom (of an unowned write), with inherited-slogan flavour on the epic name.
+
+**Verdict:** **Displaced.** Confirmation: assign write-ownership on one entity type for two weeks; count new disagreement tickets on that type.
+
+**ASK:** `confirm parent`. Do not open another data-quality workstream.
+
+## 3. Dissolved — stop the ritual
+
+**Incoming:** "We need a better vendor-risk committee. The current one is theatre."
+
+**Origin:** committee created after a 2019 incident with a vendor no longer in the stack. Current vendors have a different control owner.
+
+**Monday:** nobody outside the committee. The original cost is gone.
+
+**Verdict:** **Dissolved.** Stop-work: do not redesign the committee. If a current control gap exists, that is a *new* stated problem with a current owner — intake it separately, do not inherit the 2019 name.
+
+**ASK:** `stop the ritual`.
+
+## 4. Refuse the brainstorm
+
+**Incoming:** "Let's rethink the problem. Give me five framings."
+
+No ticket, no owner, no shipped fix. **Refuse.** Issues list: stated problem, owner, what already shipped. Five framings without a Monday test are the failure this skill exists to prevent.
