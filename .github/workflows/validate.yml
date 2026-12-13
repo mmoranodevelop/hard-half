@@ -44,6 +44,17 @@ jobs:
             echo "No skill or manifest changes — version bump not required."
             exit 0
           fi
+          # Restoring the root manifest at the same version does not ship a new
+          # plugin. The directory reads that file to resolve the version it
+          # already has. A bump is still required when hard-half/ itself changes.
+          if git diff --quiet "$base" HEAD -- hard-half/; then
+            root_ver=$(python3 -c "import json; print(json.load(open('.claude-plugin/plugin.json')).get('version',''))" 2>/dev/null || true)
+            nest_ver=$(python3 -c "import json; print(json.load(open('hard-half/.claude-plugin/plugin.json')).get('version',''))")
+            if [ -n "$root_ver" ] && [ "$root_ver" = "$nest_ver" ]; then
+              echo "Plugin payload unchanged. Root manifest version $root_ver matches."
+              exit 0
+            fi
+          fi
           if git cat-file -e "$base:hard-half/.claude-plugin/plugin.json" 2>/dev/null; then
             old=$(git show "$base:hard-half/.claude-plugin/plugin.json" \
                   | python3 -c "import json,sys; print(json.load(sys.stdin).get('version',''))")

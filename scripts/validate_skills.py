@@ -572,6 +572,33 @@ def validate_manifests(repo_root: Path, report: Report, skill_names: dict[str, P
                 f"codex plugin version {codex.get('version')!r} != claude plugin version {plugin.get('version')!r}",
             )
 
+    # The public directory reads `.claude-plugin/plugin.json` at the repository
+    # root to resolve a version. The marketplace source stays `./hard-half`,
+    # so this file is the version the root scan can see. Skill paths are
+    # relative to the repo root and point down into that directory.
+    root_plugin_path = repo_root / ".claude-plugin" / "plugin.json"
+    root_plugin = load_json(root_plugin_path, report)
+    if root_plugin is not None:
+        if root_plugin.get("name") != "hard-half":
+            report.error(
+                ".claude-plugin/plugin.json",
+                f"name must stay hard-half, got {root_plugin.get('name')!r}",
+            )
+        if plugin and root_plugin.get("version") != plugin.get("version"):
+            report.error(
+                ".claude-plugin/plugin.json",
+                f"version {root_plugin.get('version')!r} != plugin version {plugin.get('version')!r}",
+            )
+        for entry in root_plugin.get("skills") or []:
+            if not isinstance(entry, str) or not entry.startswith("./"):
+                report.error(".claude-plugin/plugin.json", f"skills path {entry!r} must start with './'")
+                continue
+            if not (repo_root / entry[2:] / "SKILL.md").is_file():
+                report.error(
+                    ".claude-plugin/plugin.json",
+                    f"skills path '{entry}' does not contain SKILL.md",
+                )
+
     if not skill_names:
         report.error("skills/", "no skills found — both channels would install an empty plugin")
 
