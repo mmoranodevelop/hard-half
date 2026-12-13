@@ -8,6 +8,8 @@
 ### Skills for the half of the job that isn't writing code
 
 [![skills.sh](https://skills.sh/b/mmoranodevelop/hard-half)](https://skills.sh/mmoranodevelop/hard-half)
+[![X](https://img.shields.io/badge/X-%40MoranollM-111111?logo=x&logoColor=white)](https://x.com/MoranollM)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-mmorano-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mmorano)
 
 Ask a coding agent a hard question and it retrieves the consensus answer. That is what it is good at — consensus is what its training data is dense in.
 
