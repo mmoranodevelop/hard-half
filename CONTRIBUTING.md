@@ -30,7 +30,7 @@ Thanks for considering it. This repo has a narrow bar, and stating it up front s
 
    This is not optional bookkeeping. The plugin's default `skills/` scan looks one level down, finds category folders, and stops — the explicit array is the only thing that loads a nested skill. Skip it and your skill installs cleanly and is invisible to every plugin user, with no error. CI fails on this and tells you the exact line to add.
 
-2. **Write the `description` first, and give it real time.** It is the routing rule and does most of the technical work. Three parts: what it does (with the real symptoms named) · when to use it (in the words a user would type) · when NOT to use it. See `maintainer/repo-rules.md` for the full contract.
+2. **Write the `description` first, and give it real time.** It is the routing rule and does most of the technical work. Three parts: what it does (with the real symptoms named) · when to use it (in the words a user would type) · when NOT to use it.
 
 3. **Write the body.** Under ~500 lines. Depth goes in `references/`, which loads only when the body directs the agent there. Explain the reasoning behind instructions rather than issuing commands — rules that carry their why survive situations you didn't imagine.
 
@@ -56,7 +56,7 @@ Thanks for considering it. This repo has a narrow bar, and stating it up front s
 
 7. **Use the skill on real work** before you call it done. The directory cannot inventory a helper program in this repository, so there is no linker to install.
 
-8. **Add its section to `local-testing-scripts.md`** — the E2E prompt library. It's gitignored, so create it if you don't have it; `maintainer/repo-rules.md` carries the template and the requirements. Write the prompts *before* running them, so you're testing the skill rather than rationalising whatever it happened to do.
+8. **Add its section to `local-testing-scripts.md`** — the E2E prompt library. It's gitignored, so create it if you don't have it. For each skill: prompts that must fire, near-misses that must stay silent, output checks, and the characteristic failure, in Italian and English. Write the prompts *before* running them, so you're testing the skill rather than rationalising whatever it happened to do.
 
 9. **Test it for real.** Not optional, and it's the step that separates useful skills from plausible ones:
 
