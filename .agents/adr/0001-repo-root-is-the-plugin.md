@@ -1,6 +1,6 @@
 # The repository root is the plugin
 
-> Superseded in part by [ADR 0005](0005-one-plugin-directory.md). The rule that a plugin cannot point above itself still holds. The plugin root is now `hard-half/`, and the skills tree lives inside it, because a directory listing of the repository root scans `scripts/` and this repo's `AGENTS.md`.
+> The plugin root is the repository root. Skills are `skills/<process>/<name>/SKILL.md`. A plugin path still cannot point above the plugin root.
 
 The repo ships through two channels off one `skills/` tree. Channel B (the Claude Code plugin) needs a plugin directory, and there are two ways to arrange that.
 
@@ -40,7 +40,7 @@ One tree, one source of truth, reachable by both channels. This is a documented 
 - `plugin.json` and `marketplace.json` sit in the same directory. That is fine — they are different files with different schemas.
 - Components are declared in **`plugin.json` only**. With `strict: true` (the default), a component declared in both the manifest and the marketplace entry is a conflict and the plugin refuses to load.
 - The marketplace entry stays metadata-only: name, source, description, category, tags.
-- Repo tooling (`scripts/`) sits inside the plugin root. It is not a recognised plugin component, so it is ignored at load time and costs nothing.
+- Contributor tooling lives in `maintainer/` as text the directory accepts. It is not a plugin component.
 
 ## Do not
 

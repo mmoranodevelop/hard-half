@@ -16,7 +16,7 @@ Shared vocabulary for this repository. When a term appears in a `SKILL.md`, it m
 
 **Immutable slug** — a public identifier users install with. Three of them: the marketplace name and the plugin name (both `hard-half`), and each skill's `name`. Changing one breaks existing installations with *plugin-not-found* or a dead invocation path. `displayName` is the mutable label — change that instead.
 
-**Process folder** — the folder grouping skills on disk: `hard-half/skills/<process>/<name>/`. It is the work moment (`understand`, `bet`, `customer`, `deliver`, `govern`, `integrate`, `voice`, `week`). Organisational only; it carries no meaning in the invocation. The invocation is the slug.
+**Process folder** — the folder grouping skills on disk: `skills/<process>/<name>/`. It is the work moment (`understand`, `bet`, `customer`, `deliver`, `govern`, `integrate`, `voice`, `week`). Organisational only; it carries no meaning in the invocation. The invocation is the slug.
 
 **Skill declaration** — the full path of a skill in `plugin.json`'s `skills` array. Because categories nest skills one level below where the plugin's default scan looks, the declaration is what actually loads them. An undeclared skill is valid, installs, and is invisible on channel B — silently. CI treats a missing declaration as a build failure.
 

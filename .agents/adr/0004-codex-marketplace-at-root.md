@@ -1,6 +1,6 @@
 # Codex marketplace lives at repo root, same as the Claude plugin
 
-> Superseded in part by [ADR 0005](0005-one-plugin-directory.md). The catalog stays at `.agents/plugins/marketplace.json`. The plugin identity moved to `hard-half/.codex-plugin/plugin.json`, and `source.path` is `./hard-half`, so Codex reads the same tree the directory listing scans.
+> The catalog stays at `.agents/plugins/marketplace.json` with `source.path` `./`. The plugin identity is `.codex-plugin/plugin.json` and `skills` is `./skills/`.
 
 ## Context
 
