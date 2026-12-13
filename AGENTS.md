@@ -7,25 +7,23 @@ Rules that apply to any agent working in this repository. These are conventions 
 A public catalog of agent skills, distributed through three independent channels that read the same tree under `hard-half/skills/`:
 
 - **Channel A** — the `skills` CLI (`npx skills add mmoranodevelop/hard-half`), which copies files into a user's project. It follows the marketplace `source` and the `skills/` directory inside that plugin.
-- **Channel B** — a Claude Code plugin marketplace (`.claude-plugin/marketplace.json`), which installs a managed read-only bundle. The plugin itself is `hard-half/`.
-- **Channel C** — a Codex / ChatGPT plugin marketplace (`.agents/plugins/marketplace.json` + `hard-half/.codex-plugin/plugin.json`). Codex also accepts the Claude marketplace as a legacy catalog.
+- **Channel B** — a Claude Code plugin marketplace (`.claude-plugin/marketplace.json`). The plugin is the repository root (`source` `./`). `.claude-plugin/plugin.json` names it `hard-half`, the published slug.
+- **Channel C** — a Codex / ChatGPT plugin marketplace (`.agents/plugins/marketplace.json` + `.codex-plugin/plugin.json`). Codex also accepts the Claude marketplace as a legacy catalog.
 
 All three read that one tree. Anything that breaks one channel silently breaks a third of the distribution, so the structural rules below are not negotiable.
 
-The directory listing scans `hard-half/` only. `AGENTS.md`, `scripts/`, and the ADRs stay at the repo root, outside that scan. One plugin. The slug stays `hard-half`.
+The directory must see one plugin at the repository root, not a marketplace whose `source` points at a nested plugin. The published `name` is `hard-half`. One plugin. Do not rename it.
 
 ## Structure
 
 ```
 .claude-plugin/
-  marketplace.json      # channel B catalog — repo root; source is ./hard-half
-  icon.png              # not part of this layout change
-hard-half/              # the plugin. The directory scan is this folder.
-  .claude-plugin/
-    plugin.json         # manifest. skills paths are ./skills/<process>/<name>
-  .codex-plugin/
-    plugin.json         # channel C identity; skills: ./skills/
-  README.md
+  marketplace.json      # channel B catalog — repo root; source is ./
+  plugin.json           # the plugin. name is hard-half, the published slug
+  icon.png
+.codex-plugin/
+  plugin.json           # channel C identity; skills: ./hard-half/skills/
+hard-half/
   skills/
     <process>/          # understand, bet, customer, deliver, govern, integrate, voice, week
       README.md
@@ -34,11 +32,10 @@ hard-half/              # the plugin. The directory scan is this folder.
         agents/
           openai.yaml
         references/     # optional, loaded on demand
-design-source/fonts/    # font files. Banned inside the directory scan.
 skills.sh.json          # skills.sh repo page groupings — display only, not install
 .agents/
   invocation.md
-  plugins/marketplace.json # channel C catalog; path is ./hard-half
+  plugins/marketplace.json # channel C catalog; path is ./
   adr/                  # why the repo is shaped this way — read before "fixing" it
 .out-of-scope/
 scripts/                # repo tooling — not inside the plugin
