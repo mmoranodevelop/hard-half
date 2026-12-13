@@ -9,7 +9,7 @@ Pass artifact (new, live): [ ]
 | 3 | [ ] | [ ] | [ ] | [ ] | yes |
 | 7 | [ ] | [ ] | [ ] | [ ] | fade |
 | 10 | [ ] | [ ] | [ ] | [ ] | fade |
-| 14 | pass bar | new artifact | watch only | [ ] | no |
+| 14 | the pass bar | new artifact | watch only | [ ] | no |
 
 Feedback line (required): named error + next stretch.
 Not a score. Not "good job".

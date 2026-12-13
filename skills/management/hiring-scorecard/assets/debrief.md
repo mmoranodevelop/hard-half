@@ -3,7 +3,7 @@ D: [name]
 Scores in before talk? yes / no (if no, stop)
 
 | Must | Independent scores | Evidence (quotes) | Gate |
-| [ ] | [ ] | [ ] | pass / hole / extra probe |
+| [ ] | [ ] | [ ] | gate: pass / hole / extra probe |
 
 Nice (only if musts passed): [ ]
 D decision: advance / offer / reject / extra probe by [date]

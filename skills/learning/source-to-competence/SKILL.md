@@ -176,7 +176,7 @@ Shared library skill stays generic. Instances hold the source-specific objects.
 
 Stage A fail (any two): ordered by chapters; slogan claims; missing or joke `is_not`; examples share one surface; no world cue; `when_to_use` is "always"; quote-heavy substitute for the source; encoder cannot produce the claim from the cue; visual model is a restated paragraph.
 
-Stage B fail: drills are "reread the card"; scenarios copy the example; feedback is a score without an error name; pass = "finished the PDF" or "feels confident"; no delayed test; random topic soup as interleaving; successes dropped from retrieval; teach-back is the only activity; no stop rule.
+Stage B fail: drills are "reread the card"; scenarios copy the example; feedback is a score without an error name; success means "finished the PDF" or "feels confident"; no delayed test; random topic soup as interleaving; successes dropped from retrieval; teach-back is the only activity; no stop rule.
 
 ## Anti-patterns
 

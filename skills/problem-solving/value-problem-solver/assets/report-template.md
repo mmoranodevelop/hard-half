@@ -38,7 +38,7 @@ Owner of the next test: [ ]
 
 | # | Filter | Status | Evidence or hole | Typical failure if failing |
 |---|---|---|---|---|
-| 1 | Real problem | pass / fail / unknown | | solution looking for a problem |
+| 1 | Real problem | result: pass / fail / unknown | | solution looking for a problem |
 | 2 | Efficacy | | | works in the demo |
 | 3 | Validation | | | enthusiasm as evidence |
 | 4 | Communication | | | promise needs a manual |
@@ -69,7 +69,7 @@ Horizon: [years, not the quarter]
 
 | # | Veto | Status | Note |
 |---|---|---|---|
-| 1 | No hidden harm | pass / fail / n-a | |
+| 1 | No hidden harm | result: pass / fail / n-a | |
 | 2 | Real consent | | |
 | 3 | Reversibility | | |
 | 4 | Aligned incentives | | |

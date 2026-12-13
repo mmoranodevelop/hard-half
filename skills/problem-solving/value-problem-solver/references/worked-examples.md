@@ -21,8 +21,8 @@ Illustrative. Numbers that are not sourced are **assumed** or **unknown**. The p
 | 1 Real problem | unknown | Forgetting is real; whether it *hurts enough to change* is unverified |
 | 2 Efficacy | unknown | Streaks raise opens in demos; practice quality unmeasured |
 | 3 Validation | fail | Team excitement and a competitor screenshot, no behavior test |
-| 4 Communication | pass (assumed) | "Don't break your streak" is instantly understood |
-| 5 Access | pass | Already in the app |
+| 4 Communication | result: pass (assumed) | "Don't break your streak" is instantly understood |
+| 5 Access | result: pass | Already in the app |
 | 6 Sustainability | fail-risk | The model earns on daily opens. If streaks drive opens without learning, capture detaches from creation |
 | 7 Integrity | **fail** | Incentive is aligned with compulsion, not with "I wanted to use it less." Headline test fails. Users who miss a day are punished. Reversibility of the guilt load is poor |
 
