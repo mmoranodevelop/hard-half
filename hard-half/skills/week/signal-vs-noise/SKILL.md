@@ -135,7 +135,7 @@ Premature scaling is expensive twice: it spends the time, and it removes the dir
 
 The question to ask: *what would you learn from ten users done by hand that you cannot learn from the automated version?* Usually the answer is "everything that matters", and it arrives weeks sooner.
 
-Automate when the manual version is provably working and the volume genuinely hurts. Detail: `references/scale-and-experiments.md`.
+Automate when the manual version is provably working and the volume genuinely hurts. Detail: the bundled reference in this skill.
 
 ### The feedback check
 
@@ -145,7 +145,7 @@ When work is shipping steadily but nothing is being learned:
 
 Also worth asking, when the output is for an audience: **does this serve a stranger?** Not the author, not their peers. Something that would have to earn the attention of someone with no reason to care. That test is uncomfortable and it is the one that improves the work.
 
-Detail: `references/feedback-loops.md`.
+Detail: the bundled reference in this skill.
 
 ## When this ritual fails
 
@@ -160,10 +160,10 @@ Detail: `references/feedback-loops.md`.
 
 | File | Read it when |
 |---|---|
-| `references/the-cut.md` | Step 3 — tie-breakers, handling resistance, and what to do when everything looks essential |
-| `references/noise-disposal.md` | Step 4 — how to delegate so it stays gone, and what to do with mandatory Noise |
-| `references/scale-and-experiments.md` | The scale check — the manual-first argument, experiment rate, turning failure into knowledge |
-| `references/feedback-loops.md` | The feedback check — building the loop, reading the data, the stranger test |
+| the bundled reference in this skill | Step 3 — tie-breakers, handling resistance, and what to do when everything looks essential |
+| the bundled reference in this skill | Step 4 — how to delegate so it stays gone, and what to do with mandatory Noise |
+| the bundled reference in this skill | The scale check — the manual-first argument, experiment rate, turning failure into knowledge |
+| the bundled reference in this skill | The feedback check — building the loop, reading the data, the stranger test |
 | the bundled template signal-board.md in this skill | Step 3 — the two-column board to fill in |
 | the bundled template cycle-review.md in this skill | Step 6 — the end-of-horizon review |
 
@@ -294,3 +294,350 @@ If this line is empty, the cut did not happen — you reshuffled.]
 - [ ] Every Delegate names a person
 - [ ] Nothing deferred for the third time is still deferred — it was deleted or unblocked
 - [ ] The first working block is not email
+
+## Bundled references
+
+These notes ship in this skill so the directory package stays within its file cap.
+
+### feedback-loops.md
+
+# The feedback loop
+
+The feedback check. Raise it when work is shipping steadily but nothing is being learned — the specific feeling of working hard for months with nothing compounding.
+
+---
+
+## The loop
+
+**Produce → publish → attend to the data → repeat.**
+
+Most people run three of the four. They produce, they publish, they repeat — and skip the attending. That version feels identical from the inside and produces nothing, which is why it survives so long: effort is high, output is visible, and the absence of learning is invisible until someone asks what changed.
+
+The third step is where knowledge is made. Without it, cycle ten is cycle one repeated ten times.
+
+---
+
+## Attending to the data
+
+**Decide what you are watching before you publish.** Chosen afterwards, the metric that gets attention is the one that happened to look good — and that is a mechanism for feeling successful rather than becoming successful.
+
+**Watch what people did, not what they said.** Compliments are unreliable and freely given; returning, paying, using, and recommending are not. The gap between "people said they loved it" and "nobody came back" is where most projects quietly die.
+
+**One number per cycle.** More than that and everything can be explained as progress on something, which is indistinguishable from no signal.
+
+**Look for the surprise.** Data confirming what you already believed changed nothing. Data that contradicts you is the only kind that pays, and the instinct to explain it away is worth resisting deliberately, because that instinct is strong and it feels like rigour.
+
+---
+
+## Cycle length
+
+The loop must be short enough that the connection between action and result stays visible.
+
+A quarterly loop teaches almost nothing: too much changed in between to attribute anything, and by the time results arrive the reasoning behind the decision has been forgotten. A daily loop on something that takes a month to show effect is noise mistaken for signal.
+
+The rule: **the cycle should be as short as the shortest signal you can actually read.** If a change takes two weeks to show up, a two-week cycle is right and a two-day cycle is self-deception.
+
+---
+
+## Does this serve a stranger?
+
+The hardest and most useful test for anything produced for an audience.
+
+> Would this earn the attention of someone who has no reason to care about you?
+
+Not your peers, who will be kind. Not your existing audience, who already decided. A stranger, with no obligation, competing offers everywhere, and no patience.
+
+Work made for oneself is not wasted — it is just not the same activity, and the confusion between the two is what produces years of output with no audience. The tell is content whose value is legible only to someone already inside the context: the process post that assumes you follow the project, the feature that solves the author's workflow, the update written to feel productive.
+
+Three sharpenings:
+
+- **Name the specific person**, not "developers" or "founders". A real one, with a real problem, whose situation you can describe in a sentence. Value is concrete or it is not value.
+- **What do they get out of the first ten seconds?** If the answer requires context they do not have, it is being written for someone else.
+- **Would they pay — with money, attention, or a recommendation?** All three are real prices. Something nobody would pay any of them is not delivering value, whatever it feels like from the inside.
+
+---
+
+## Connecting back to the cut
+
+The loop is what keeps Signal honest over time. Without it, "what moves the mission" stays a guess, and the same guess gets re-made every morning with increasing confidence and no new information.
+
+With it, each cycle's review feeds the next cut: the thing that worked earns more Signal, the thing that did nothing gets deferred or deleted rather than repeated out of momentum.
+
+This is why step 6 comes before the next step 1. **A cut made without reading the last cycle's results is a cut made on yesterday's beliefs** — and the whole point of the ritual is that the beliefs are supposed to be updating.
+
+### noise-disposal.md
+
+# Disposing of Noise
+
+Step 4. Moving an item to the Noise column changes nothing. **The disposition is the work** — an undecided item keeps consuming attention from wherever it sits, and a Noise column of forty undecided items is more draining than no list at all, because now the pile is visible.
+
+Every item gets exactly one of four dispositions. No item leaves the session without one.
+
+---
+
+## Delegate
+
+**Requirement: name a person.** "Delegate this" without a name is a deferral pretending to be a decision, and it will still be on the list next week.
+
+A handover that actually stays gone carries four things:
+
+1. **The outcome**, not the steps. Describing the method invites the method being followed instead of the goal being met.
+2. **The deadline**, and what depends on it.
+3. **What "done" looks like** — the same completion-criterion discipline used on Signal items. Vague handovers come back.
+4. **What they can decide alone.** The most-skipped item, and the reason delegated work bounces back as questions. If every judgement call returns to you, you delegated the typing and kept the work.
+
+**Delegation is not free** — it costs a briefing now. That cost is real and it is still almost always worth paying, because it is paid once. The failure mode is delegating something so entangled that explaining it costs more than doing it; when that is true, the honest move is to do it or delete it, not to hand over a mess and call it delegation.
+
+---
+
+## Defer
+
+**Requirement: a date, or a named cycle.** "Later" is not a disposition — it is the item staying exactly where it was.
+
+Two honest forms:
+
+- **A date.** It comes back on the 14th and is re-triaged then.
+- **A trigger.** "When the pilot finishes." Legitimate, provided the trigger is observable and someone will notice it.
+
+**Watch the repeat count.** An item deferred three cycles running is telling you something, and it is almost never "the timing has been unlucky". It is one of:
+
+- It is not actually important → **Delete**
+- It is blocked by something unnamed → the blocker is the real item
+- It is being avoided → usually because it is unpleasant or ambiguous, and naming which one is what unblocks it
+
+Ask directly at the third deferral. People find this uncomfortable and it saves months of the item reappearing.
+
+---
+
+## Batch
+
+**Mandatory Noise.** Payroll, a compliance deadline, a customer escalation, the invoice that must go out. It does not move the mission and it must still happen.
+
+This is the category that makes the whole system survive contact with a real job. A framework that says "ignore everything that is not Signal" is unusable by anyone with obligations, and it gets abandoned in week one — which is why it matters more than it looks.
+
+Three rules:
+
+- **A stated timebox with an end.** "Email 16:00–16:30", not "when I get a moment". Unbounded Noise expands.
+- **Never the first hours.** Attention is at its best early and does not come back. Opening messages first hands the best block of the day to other people's priorities.
+- **Batched together.** Ten small tasks in one block cost far less than ten interruptions, because the expensive part is the switch, not the task.
+
+**The honest audit:** if the batch is taking four hours a day, the problem is not scheduling. Something in there needs to be delegated, automated, or refused — and that is a conversation worth having explicitly rather than absorbing quietly, week after week.
+
+---
+
+## Delete
+
+The one people avoid, and the one that produces the most relief.
+
+**Say it plainly.** "This is not going to happen" — not "I'll get to it eventually". The vague version keeps the item alive, and a live item costs attention on every future pass, forever.
+
+Candidates:
+
+- Deferred three or more times
+- Belongs to a mission no longer being served
+- Would have been done already if it mattered
+- Arrived from someone else's enthusiasm and was never really wanted
+
+**The permission that helps:** deleting is not failing. It is deciding — and the item was already not being done. Deletion changes nothing about the outcome and removes the ongoing cost of pretending otherwise.
+
+**Where good ideas go.** An excellent idea that is not this mission deserves better than deletion. Park it somewhere outside the working list — a notes file, an ideas backlog, `.out-of-scope/` in the relevant project. The point is that it leaves *this* system. An ideas list you never read is fine; an ideas list inside your daily board is drag.
+
+---
+
+## The completion test
+
+Run down the Noise column. Every line has one of:
+
+- a **name** (Delegate)
+- a **date or trigger** (Defer)
+- a **timebox** (Batch)
+- nothing, because it is gone (Delete)
+
+Any line with none of these did not get triaged, and it will be back tomorrow costing the same attention.
+
+### scale-and-experiments.md
+
+# Do things that don't scale
+
+The scale check. Raise it the moment someone proposes automating, building infrastructure for, or "properly engineering" something nobody has used yet.
+
+---
+
+## The argument
+
+At the start of anything, the manual version is not a compromise you tolerate until the real one is ready. **It is the fastest route to the only thing that matters early: real feedback from real users.**
+
+Onboard the first users by hand. Send the emails yourself. Run the process in a spreadsheet. Do the thing personally, badly, for ten people.
+
+Premature scaling costs twice. It spends the time — and it **removes the direct contact that would have told you what to build**. The automated version puts a layer between you and the user precisely when you most need to see their face while they are confused.
+
+The scaled version of the wrong thing is worse than no version, because now it is expensive to change and there is sunk cost arguing for keeping it.
+
+---
+
+## The question to ask
+
+> What would you learn from ten users done by hand that you cannot learn from the automated version?
+
+The answer is usually "everything that matters", and it arrives weeks earlier.
+
+Manual contact surfaces things instrumentation never will: where they hesitate, what they call things, the question they ask before starting, the workaround they already have, the reason they would not pay. None of that appears in a funnel chart, and all of it changes what should be built.
+
+---
+
+## The counter-argument, taken seriously
+
+"This doesn't scale" is sometimes a real objection rather than premature optimisation. It is worth separating the cases honestly, because a skill that dismisses every scaling concern will be ignored by anyone who has been burned.
+
+**Automate when:**
+
+- The manual version is **provably working** — people want the outcome and come back for it
+- The volume genuinely hurts, now, not in a projection
+- The manual step is the **bottleneck on learning** rather than the source of it
+- It is a **regulatory or safety** requirement, where the manual version is not acceptable at any volume
+
+**Keep it manual when:**
+
+- You have not yet talked to ten users
+- You are not sure what the product is
+- The automation would take longer than the manual version for the next month
+- The manual step is where you learn what to build
+
+**The tell that it is premature:** the person can describe the system they want to build in more detail than they can describe the user they are building it for.
+
+---
+
+## Experiment rate
+
+The world changes fast enough that the rate of experimentation has to match it. A plan executed perfectly over twelve months, against assumptions that were true when it was written, loses to twelve experiments run in the same period.
+
+Practically:
+
+- **Prefer many small tests to one large bet**, when the information gained is comparable. Not always — some things cannot be tested small — but the default should be many.
+- **Size an experiment by the cost of being wrong**, not the cost of running it. A cheap experiment whose failure is unrecoverable is not cheap.
+- **Run experiments that can actually fail.** A test whose outcome cannot surprise you is a demonstration, and it produces no knowledge.
+
+---
+
+## Turning failure into knowledge
+
+Failure produces feedback, feedback becomes knowledge, knowledge compounds. But only one thing makes that chain hold:
+
+> **Write down what you expected, before you run it.**
+
+Without a recorded expectation, a failure is just a loss. You cannot tell whether the idea was wrong, the execution was wrong, or it needed longer — and those have completely different lessons. Afterwards, memory reconstructs an expectation that conveniently matches the outcome, which feels like learning and is not.
+
+The minimum viable record, two lines before starting:
+
+```
+Expect: [what happens if the idea is right — with a number where possible]
+Kills it: [the result that would tell me the idea is wrong]
+```
+
+Then afterwards, one line on which it was and what changes because of it.
+
+That is the entire discipline, it costs a minute, and it is the difference between ten experiments that compound and ten that produce ten separate opinions.
+
+**The failure that teaches nothing** is the one where the expectation was never stated, so every outcome gets absorbed as "we learned a lot" and nothing specific changes. If you cannot name what is different in the next cycle, the failure was just cost.
+
+### the-cut.md
+
+# Making the cut
+
+Step 3. The hard part, and the only part that produces the value.
+
+Everything before this is administration. Adding items to a list is easy and feels productive; **removing them is the skill**, and it is the one people cannot do alone — which is exactly why it is worth doing with someone else in the room.
+
+---
+
+## The three tests, applied
+
+### Finishable inside the horizon
+
+The most mechanically useful rule in the whole ritual, because it is objective.
+
+"Redesign the onboarding" cannot finish in 18 hours. It is a project, and projects on a Signal list guarantee the day ends with nothing complete.
+
+The move is not to drop it — it is to take the **next finishable slice**:
+
+| Not finishable | The slice |
+|---|---|
+| Redesign the onboarding | Write the three screens' copy and get it reviewed |
+| Launch the newsletter | Publish issue one |
+| Fix the performance problems | Profile the checkout path and identify the top cost |
+| Hire an engineer | Write the job description and send it to three people |
+
+Notice what the slices have in common: someone else could tell whether they happened.
+
+### Traceable to the mission
+
+Ask directly: *how does this move the mission?*
+
+Watch the pause. An instant answer means it is Signal. A pause followed by a constructed justification means it is Noise that feels productive — and the constructed justification is itself the tell, because real Signal does not need to be argued for.
+
+The most common false Signal: work that is genuinely valuable but serves a *different* mission. It is not waste, it is misfiled. Defer it to the cycle where that mission is the one being served.
+
+### An outcome, not an activity
+
+"Work on X" can absorb an entire day and end with nothing shipped, and it will still feel like the item was addressed. "Ship X" either happened or it did not.
+
+The rewrite is quick: put the finished state in the line. *Draft* the proposal, *send* the three emails, *deploy* the fix, *decide* the pricing. Verbs that end.
+
+---
+
+## When more than five survive
+
+They will. Everything on a good list looks essential, because it all got there by being important to someone.
+
+**The tie-breaker:** *if only one of these got done, which one would make the day worth it?*
+
+Then ask it again about what remains. Ranking is easier than cutting — people who cannot delete an item can almost always order two of them, and the ordering does the deleting for you.
+
+**The regret test**, when ranking stalls: *which of these will you be annoyed about in a week if it did not happen?* Regret is a better predictor of importance than urgency, and it is available instantly.
+
+**The subtraction test**, when everything still looks equal: *what happens if this simply does not get done today?* Most items have a genuinely small answer, and hearing yourself say it out loud is what makes the cut possible.
+
+---
+
+## Handling the resistance
+
+It is worth taking seriously. The objections are usually correct on their own terms — the response is not to argue that the item is unimportant, but that importance is not the binding constraint.
+
+**"But this is important too."**
+True, and not the point. The constraint is 18 hours, not merit. Every item past five reduces the odds that *any* of them finish. Ask which of the current five it should replace — that reframes it from *deletion* to *exchange*, which people can do.
+
+**"This will only take five minutes."**
+Then it is Noise, and it goes in the batch. The cost of a small task is not its duration; it is the context switch on either side of it, and five of them can consume a morning that nobody can account for afterwards.
+
+**"My boss / client asked for it."**
+Real constraint, and it does not automatically make it Signal. If it must happen today it is **mandatory Noise** — batched, timeboxed, and never in the first hours. If it is genuinely mission-critical, it displaces something and the user should say which.
+
+**"It's a brilliant idea, I don't want to lose it."**
+It will not be lost. It goes to Noise with a **Defer** and a date. That is the mechanism that makes saying no survivable — the fear is losing the idea, not doing it today, and a parked idea with a date answers the actual fear.
+
+**"I can't cut anything."**
+Then the mission is wrong or absent. Go back to step 2. A list that cannot be cut is a list with nothing to measure against, and no amount of pushing at step 3 will fix a problem that lives at step 2.
+
+---
+
+## The courage part
+
+Real focus means saying no to ideas you believe are excellent.
+
+Saying no to bad ideas is not focus — that is just judgement, and it costs nothing. Focus is declining something you are genuinely excited about because it is not this mission, today. That is the part that feels bad, and the feeling is the signal that it is working.
+
+**If nothing was painful to cut, the cut did not happen.** The user reshuffled. It is worth saying so plainly rather than accepting a comfortable list — a comfortable list is the failure mode, not the success state.
+
+---
+
+## Sizing the Signal list
+
+Three to five, and the range carries information.
+
+**Three** when the items are large or the day is fragmented by meetings. Three finished beats five attempted, every time.
+
+**Five** when the items are small and independent.
+
+**Never six.** Not because five is magic, but because the cap is what forces the ranking, and a cap that flexes under pressure stops functioning immediately. A cap that can be argued up to six can be argued up to nine.
+
+**One** is legitimate and occasionally correct. A single item that consumes the whole horizon and genuinely moves the mission is a good day. Do not pad it to three to make the list look respectable.

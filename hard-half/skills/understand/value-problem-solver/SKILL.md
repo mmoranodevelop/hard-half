@@ -98,7 +98,7 @@ For each filter: the question, pass / fail / unknown, the evidence (or the hole)
 | 6 | Sustainability | Can it keep existing in three years, and at 100×? |
 | 7 | Integrity | Who pays costs that are not on our books? Do we earn when they are better off? |
 
-Read `references/seven-filters.md` **now** if a filter is the deciding one, if the user is pushing back on a fail, or if you are about to mark a multiplicative filter "pass" on belief alone. It holds the indicators, the honest-cause-vs-symptom test, the millennial-problem suspicion, and the written checklist.
+Read the bundled reference in this skill **now** if a filter is the deciding one, if the user is pushing back on a fail, or if you are about to mark a multiplicative filter "pass" on belief alone. It holds the indicators, the honest-cause-vs-symptom test, the millennial-problem suspicion, and the written checklist.
 
 A millennial unsolved problem is *more* suspicious, not less: either people will not change, or cost has always beaten benefit, or prior attempts failed for a reason you do not yet know. Validation is how you find out which, before you burn years.
 
@@ -136,7 +136,7 @@ Apply these **before** optimizing anything else. A violation is a stop, not a de
 6. Time test — in ten years, improvement or tolerated-until-the-cost-showed?
 7. Truth in the metric — a proxy that no longer tracks the wellbeing it stood for is not a target
 
-Read `references/guardrails-and-antipatterns.md` **now** if filter 7 is in play, if the business model might earn on user harm, or if the candidate matches an anti-pattern (lock-in, subsidized growth, engagement-as-wellbeing, Goodhart). It holds the recognition table.
+Read the bundled reference in this skill **now** if filter 7 is in play, if the business model might earn on user harm, or if the candidate matches an anti-pattern (lock-in, subsidized growth, engagement-as-wellbeing, Goodhart). It holds the recognition table.
 
 > **Done when:** every guardrail is pass / fail / not-applicable, and any fail has stopped the run or forced a redesign that removes the violation — not a note in the appendix.
 
@@ -165,7 +165,7 @@ Name the **weakest filter**, the **cheapest experiment** that would kill the loa
 
 Do not write the PRD. If they want it next, say so and stop, or invoke `prd-spec` only after they accept the verdict.
 
-Read `references/worked-examples.md` if the honest answer wants to be "yes" out of politeness, or if you have never seen a run that refuses. One of the examples is a no.
+Read the bundled reference in this skill if the honest answer wants to be "yes" out of politeness, or if you have never seen a run that refuses. One of the examples is a no.
 
 > **Done when:** the page has a named verdict, a weakest filter, a kill experiment or an explicit refusal to invent one, claim labels on every assertion, and no PRD.
 
@@ -183,9 +183,9 @@ Read `references/worked-examples.md` if the honest answer wants to be "yes" out 
 
 | File | Read it when |
 |---|---|
-| `references/seven-filters.md` | A filter is deciding the verdict, the user disputes a fail, or you are about to pass a multiplicative filter on belief |
-| `references/guardrails-and-antipatterns.md` | Filter 7 is live, the model may earn on harm, or the candidate looks like an anti-pattern |
-| `references/worked-examples.md` | You need a full Audit-no, an Audit-hypothesis, or a Design walk — including a refusal |
+| the bundled reference in this skill | A filter is deciding the verdict, the user disputes a fail, or you are about to pass a multiplicative filter on belief |
+| the bundled reference in this skill | Filter 7 is live, the model may earn on harm, or the candidate looks like an anti-pattern |
+| the bundled reference in this skill | You need a full Audit-no, an Audit-hypothesis, or a Design walk — including a refusal |
 | the bundled template report-template.md in this skill | You are writing the deliverable |
 
 ## Bundled templates
@@ -290,3 +290,271 @@ Do not attach a PRD. If they want one, that is a later `prd-spec`.
 | Hole | Why it is load-bearing | Where it could be obtained |
 |---|---|---|
 | | | |
+
+## Bundled references
+
+These notes ship in this skill so the directory package stays within its file cap.
+
+### guardrails-and-antipatterns.md
+
+# Guardrails and anti-patterns
+
+Guardrails fire **before** optimization. A violation is a veto. Do not "weigh" it against a strong filter 2.
+
+## The seven vetoes
+
+1. **No hidden harm.** If your value depends on someone not knowing what you are doing to them, it is not value.
+2. **Real consent.** Whoever bears a cost knows and accepted it freely. Unreadable terms are not consent.
+3. **Reversibility.** Prefer what you can undo. Irreversible harm demands a certainty you almost never have. When uncertain, take the action that leaves more options open.
+4. **Aligned incentives.** You earn when the user is better off — not when they are worse, not when they cannot leave.
+5. **Headline test.** If the way you create or capture value ran on the front page, described accurately, would that be a problem? Then it is a problem now.
+6. **Time test.** In ten years, is this remembered as an improvement or as something tolerated until the cost became visible?
+7. **Truth in the metric.** Do not optimize a proxy without a scheduled check that it still tracks the real wellbeing. Goodhart is how filter 7 dies quietly.
+
+If a veto fails, the honest outputs are: stop; or redesign so the violation is gone. A footnote is not a redesign.
+
+## Things that look like value and are not
+
+| Looks like value | Actually is | How to see it |
+|---|---|---|
+| More features | Complexity that cuts adoption | People use ~10% of them |
+| Fast subsidized growth | Value borrowed from the future | The model does not stand without the subsidy |
+| High engagement | Attention capture, not wellbeing | Users say they want to use it less |
+| Low price via offloaded cost | Cost transferred to someone else | The payer is not the beneficiary |
+| Solving a problem I have | Projection, not research | Nobody else recognizes it unprompted |
+| Brilliant technical novelty | Solution looking for a problem | The work started from the technology, not the job |
+| Strong lock-in | Capture without creation | People stay because leaving hurts, not because staying is better |
+| Optimizing the metric | Goodhart: the proxy ate the goal | The metric rises; wellbeing does not |
+
+When a row matches, name it on the page. Do not translate it into a softer filter-2 success.
+
+### seven-filters.md
+
+# The seven filters
+
+Not phases. A candidate that fails one filter does not get rescued by the others. Filters 1, 2, and 5 are multiplicative with adoption: a zero on any of them makes net value zero.
+
+Score each **pass / fail / unknown**. Unknown is allowed. Invented pass is not.
+
+## 1 — Real problem (relevance)
+
+*Does it exist for real people, and hurt enough to justify a change?*
+
+Indicators of a real problem:
+
+- people already spend time, money, or effort on a workaround
+- it is frequent, intense, or both
+- they recognize it when you name it — you do not have to explain that they have it
+- it is *their* problem, not a problem you wish they had
+
+Typical failure: a solution looking for a problem. Elegant technology, nobody in enough pain to change a habit.
+
+Cause vs projection: "I have this problem" is a starting clue, not evidence. If nobody else recognizes it unprompted, you are projecting.
+
+Jobs-to-be-done interviews (switch stories, hire/fire) are the method for this filter when the job is unclear. They are not a substitute for filters 2–7. If the user only wants the job story, stop and use `jobs-to-be-done`.
+
+Checklist:
+
+- [ ] Who, exactly? A nameable segment, not "everyone"
+- [ ] How often, how much it hurts, what they do today to get around it
+- [ ] Have you spoken to enough of them that something unexpected showed up? What was it?
+
+## 2 — Efficacy
+
+*Does the solution change the state of the problem, measurably?*
+
+Define "resolved" and the measure **before** scoring the solution. Distinguish symptom from cause — both can have value, but only if declared.
+
+Value is **differential**: how much better than the best alternative they already have, including doing nothing.
+
+Typical failure: works in the demo, not in the person's actual week.
+
+Checklist:
+
+- [ ] What "resolved" means, and how it is measured
+- [ ] Best current alternative, and how much better, in numbers or a named hole
+- [ ] Cause or symptom — declared
+
+## 3 — Validation
+
+*Have 1 and 2 been checked with real people, or do you just believe them?*
+
+A problem that has gone unsolved for a thousand years is **more** suspicious, not less. Either (a) people will not change for it, or (b) cost has always beaten benefit, or (c) prior attempts failed for reasons you do not yet know. Validation is how you find out which before you burn years.
+
+Minimum cycle:
+
+1. Write the hypothesis so it can die: "We believe [who] has [problem] and would use [solution] because [reason]; we will know if [measure] within [time]."
+2. Build the smallest thing that can test it.
+3. Put it in front of real people in the real segment.
+4. Measure behavior, not opinions (what they do, not what they say).
+5. Persevere, correct, or abandon.
+
+Typical failure: team, friends, or investors treated as validation.
+
+Checklist:
+
+- [ ] Falsifiable hypothesis
+- [ ] Smallest experiment that can kill it
+- [ ] What was measured as real behavior
+
+## 4 — Communication
+
+*Do the right people know it exists, understand what it does for them, and trust it enough to try?*
+
+Three levels, all required:
+
+- **Awareness** — they know you exist
+- **Understanding** — in ten seconds, which problem, for whom. If the promise needs a manual, the promise is wrong
+- **Trust** — a reason to believe (proof, references, a low-risk try)
+
+Honest communication multiplies realized value. Deceptive communication is a debt: churn, reputation, regulation.
+
+Ask: is there something in the pitch that, if fully understood, would make the user walk away? If yes, you are inflating, not communicating.
+
+Checklist:
+
+- [ ] One sentence a person with the problem recognizes instantly
+- [ ] What proof you offer
+- [ ] The sentence that, if believed completely, would make them refuse
+
+## 5 — Access and adoption
+
+*Can the person who has the problem actually get and use the solution?*
+
+- **Economic** — total cost under perceived value, inside what they can pay
+- **Practical** — distribution, compatibility, language, required skill, time to learn
+- **Behavioral** — how much must they change? Habit change is a huge cost and the one most often left off the page
+
+Typical failure: perfect solution, switching cost (learn, migrate, convince others) larger than the benefit.
+
+Checklist:
+
+- [ ] Price plus total cost of use, under perceived value for *that* segment
+- [ ] Habit-change cost, counted
+
+## 6 — Sustainability
+
+*Can it keep existing and working?*
+
+- **Economic** — the way you capture value covers the cost of keeping it created. A free service that dies in a year destroyed the value of everyone who built on it
+- **Operational** — maintenance, dependencies, key people. Who is alive in five years?
+- **Scale** — at 100× users, does value degrade (congestion) or improve (network)?
+
+Typical failure: subsidized growth the model cannot hold when the subsidy ends.
+
+Checklist:
+
+- [ ] How this pays for itself in three years
+- [ ] What breaks at 100×
+
+## 7 — Integrity
+
+*Who pays the costs that are not on your books?*
+
+This is the filter that turns "value for me" into "value in the world."
+
+- Who is **not** at the table and still absorbs effects? (future users, third parties, environment, community, later generations)
+- Does the business model earn when the user is better off, or when they are worse, hooked, or locked?
+- If everyone used this, would the result be desirable? (universalisability)
+- If the benefit vanished tomorrow, what damage would remain? (asymmetry)
+
+Typical failure: optimizing a metric (engagement, revenue, speed) that has detached from the wellbeing it was supposed to stand for.
+
+Checklist:
+
+- [ ] Who is absent from the table, and what they absorb
+- [ ] You earn when they are better, or when they are worse
+- [ ] If everyone did this, would the world be better
+- [ ] What remains if the benefit disappears
+
+### worked-examples.md
+
+# Worked examples
+
+Illustrative. Numbers that are not sourced are **assumed** or **unknown**. The point is the shape of an honest run, including a no.
+
+## 1. Audit — refuse the kind verdict (engagement streak)
+
+**Candidate:** a streak + daily-nudge feature on a learning app. The team wants it because "retention is value."
+
+**Mode:** Audit (the feature is specified and about to ship).
+
+**Named:**
+- Who — weekly self-learners who already open the app 2–3 times a week **(assumed segment; not verified)**
+- State change — from "I forget to practice" to "I practice most days"
+- Today — calendar reminders, guilt, a paper habit tracker
+- Beat — doing nothing; a calendar reminder they already have
+
+**Filters (compressed):**
+
+| Filter | Status | Note |
+|---|---|---|
+| 1 Real problem | unknown | Forgetting is real; whether it *hurts enough to change* is unverified |
+| 2 Efficacy | unknown | Streaks raise opens in demos; practice quality unmeasured |
+| 3 Validation | fail | Team excitement and a competitor screenshot, no behavior test |
+| 4 Communication | result: pass (assumed) | "Don't break your streak" is instantly understood |
+| 5 Access | result: pass | Already in the app |
+| 6 Sustainability | fail-risk | The model earns on daily opens. If streaks drive opens without learning, capture detaches from creation |
+| 7 Integrity | **fail** | Incentive is aligned with compulsion, not with "I wanted to use it less." Headline test fails. Users who miss a day are punished. Reversibility of the guilt load is poor |
+
+**Formula:** Adoption of opens may rise while relevance-to-learning is unknown. Friction of anxiety sits in the denominator for a subset. Integrity veto fires — do not average.
+
+**Verdict: Extracts** (or will, if shipped as specified). Weakest filter: 7, then 3.
+
+**Kill experiment:** ship the streak to 10% with an explicit "I want to practice less often but better" cohort. Kill if weekly *practice quality* is flat and "I wish I opened it less" rises **(measure: assumed instrument; must be designed)**.
+
+**Do not:** report "high engagement = value."
+
+## 2. Audit — hypothesis, not creation (vendor "AI inbox")
+
+**Candidate:** a vendor proposal to put an LLM on every employee inbox to "save 5 hours a week."
+
+**Named:**
+- Who — knowledge workers who triage email as their job **(segment too wide — hole)**
+- State change — from "I drown in email" to "I only see what needs me"
+- Today — rules, assistants, ignoring it, a second human
+- Beat — a competent assistant or a ruleset; doing nothing
+
+**Filters:** 1 is a real pain **(verified anecdotally, n unknown)**. 2 is **assumed** (demo on a clean mailbox). 3 is fail (no behavior in *this* org). 4 is pass-ish (the promise is clear). 5 may fail (trust, mis-send risk, training). 6 unknown (token cost at 100×). 7: who reads mail the model got wrong? Consent of senders whose mail is ingested is often not on the page.
+
+**Verdict: Hypothesis.** The load-bearing assumption is "saves 5 hours of *real* work, not 5 hours of watching the model." Weakest filter: 3.
+
+**Kill experiment:** ten people, two weeks, measure messages they still handle and errors they catch. Kill if hours-saved is self-report only.
+
+This is not `first-principles`. Nothing here is a physics floor. It is also not `prd-spec` — no builder MUST list belongs on this page.
+
+## 3. Design — walk the filters before the PRD
+
+**Candidate:** "We should build a shared decision log for the leadership team."
+
+**Mode:** Design (nothing exists yet).
+
+**Named (after one ask):**
+- Who — a six-person leadership team that re-litigates decisions made last month
+- State change — from "we thought we decided" to "we can point at the decision, the owner, the date, and what would reopen it"
+- Today — Slack archaeology, conflicting decks, the loudest memory
+- Beat — a notes doc nobody opens; doing nothing and paying the re-litigation
+
+**Filters as intended (all assumed until tested):**
+
+| Filter | Intended | Hole to close first |
+|---|---|---|
+| 1 | Pass — they already spend meeting time re-arguing | Confirm with two weeks of counted reopens **(unknown count)** |
+| 2 | A one-page log changes the reopen rate | Define "reopen" before building |
+| 3 | Not done | Smallest test: a shared doc, one week, one team, no product |
+| 4 | Promise: "the decision, the owner, what reopens it" | Fine |
+| 5 | Habit change is the cost | If logging takes more than two minutes, adoption dies |
+| 6 | A doc is enough for three years; a product is not required | Do not build a system until the doc fails for a named reason |
+| 7 | Pass — no off-books victim | Watch for a log used as ammunition against absentees |
+
+**Guardrails:** reversible (it is a doc). Incentives aligned if the team wants fewer reopens, not if someone wants a paper trail to trap colleagues — name that.
+
+**Design output:** do **not** write a PRD. Run a paper log for ten working days. Kill the product idea if reopens do not drop. Promise: "We can point at what we decided, who owns it, and what would make us reopen it."
+
+**Not built yet:** workflow engine, integrations, permissions model.
+
+## 4. Stop — this is the neighbour
+
+**Incoming:** "Our cost per transaction cannot go under €14; legal says AML makes it impossible."
+
+Do not run the filters. That is a stuck-floor claim. Invoke `first-principles` (or say so and stop). A value pass here would produce a polite essay about "relevance" and miss the floor.

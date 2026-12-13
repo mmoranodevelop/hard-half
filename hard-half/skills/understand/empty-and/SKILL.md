@@ -59,7 +59,7 @@ Also collect: which are already "green" locally; whether they must hold at the s
 
 If a constraint cannot be written as a set after one ask, mark it **unlocked** and it cannot enter an AND. Unlocked slogans are how emptiness hides.
 
-Read `references/intersection-method.md` **now** if there are more than four constraints, if any is still a slogan, or if they already said "we can do all of it." It holds how to write sets, pairwise vs n-way, and what counts as an exhibited point.
+Read the bundled reference in this skill **now** if there are more than four constraints, if any is still a slogan, or if they already said "we can do all of it." It holds how to write sets, pairwise vs n-way, and what counts as an exhibited point.
 
 > **Done when:** every constraint in the AND is a set or is marked unlocked-and-excluded.
 
@@ -95,7 +95,7 @@ Exactly one: `drop X` / `relax Y by Z` / `sequence A then B` / `exhibit a point`
 
 Use the bundled template one-pager.md in this skill for the page.
 
-Read `references/worked-examples.md` if they want a both-and, or if every workstream is green.
+Read the bundled reference in this skill if they want a both-and, or if every workstream is green.
 
 > **Done when:** the page has sets, the empty tuple or an exhibited point, one exit per member of the tuple (or nonempty proof), one ASK — and no stapled greens.
 
@@ -112,8 +112,8 @@ Read `references/worked-examples.md` if they want a both-and, or if every workst
 
 | File | Read it when |
 |---|---|
-| `references/intersection-method.md` | More than four constraints, slogans still on the list, or they said they can do all of it |
-| `references/worked-examples.md` | They want a both-and, or every workstream is green |
+| the bundled reference in this skill | More than four constraints, slogans still on the list, or they said they can do all of it |
+| the bundled reference in this skill | They want a both-and, or every workstream is green |
 | the bundled template one-pager.md in this skill | You are writing the deliverable |
 
 ## Bundled templates
@@ -154,3 +154,101 @@ Sequence: [window 1 true/false] [window 2]  Forever empty: [ ]
 Keep fighting is allowed only with the empty tuple written on the ASK line.
 Not a Gantt. Not one floor. Not schedule couplings.
 ```
+
+## Bundled references
+
+These notes ship in this skill so the directory package stays within its file cap.
+
+### intersection-method.md
+
+# Intersection method
+
+A constraint enters the AND only as a **set of allowed values**. Slogans stay out until they are sets.
+
+## Writing a set
+
+A set has a **space** (what kind of thing is being chosen) and a **cut** (which of those things are allowed).
+
+| Slogan | Not a set | A set |
+|---|---|---|
+| Fast | — | P95 latency on workload W < 200ms |
+| Cheap | — | Fully-loaded monthly cost ≤ €X at volume V |
+| Compliant | — | Satisfies control C as audited by party P this year |
+| Custom | — | Per-tenant schema allowed to diverge |
+| Realtime | — | End-to-end delay < 50ms including the slowest dependency |
+
+If two constraints live in different spaces, you must say how they meet (they share a resource, a lock, a person, a legal entity, a time window). Unrelated sets do not AND until you name the shared world they inhabit. The shared world is often "one shipped system, one budget, one night of cutover."
+
+Unlocked = excluded from the AND. Write it on the page so nobody pretends it was checked.
+
+## Pairwise then n-way
+
+For n constraints, pairwise is n(n-1)/2 checks. Do them. Most emptiness is a pair.
+
+Then check for **three-way (and higher) emptiness**: every pair nonempty, the triple empty. Classic shape: three designs each pairwise compatible on a shared resource whose capacity holds two but not three.
+
+You do not need a formal proof assistant. You need a reason the intersection has no element: a conservation law, a mutex, a legal exclusivity, a budget identity, a single-threaded person, a spectrum that cannot be split, a consistency requirement that forbids the combination.
+
+If you cannot name the reason, you do not yet have emptiness — you have a suspicion. Either find the reason or exhibit a point.
+
+## What counts as an exhibited point
+
+One concrete world: named values for every constraint's space, each value inside that constraint's set, all at the same time (or in the sequenced windows you claim).
+
+A toy world counts. "System S with two tenants, P95 180ms on W, cost €X, control C held by P" is a point. "A balanced approach" is not.
+
+The point may be ugly. Ugliness is not emptiness.
+
+## Sequence vs coexistence
+
+If emptiness holds only when the constraints are simultaneous, sequence can reopen sets. Write the windows. In each window, name what is *false*. If after all windows some pair is still never co-true, say so — that pair is still empty in the project's life, just not in a single instant.
+
+Do not label a sequence "we get all of it."
+
+### worked-examples.md
+
+# Worked examples
+
+Illustrative. Unknowns stay unknown.
+
+## 1. Empty pair — consistency vs latency vs the same lock
+
+**Incoming:** "Search is green on latency, catalog is green on strong consistency. Cutover is next month."
+
+**Sets (shared world: one customer-facing read path):**
+- L: P95 read < 200ms including catalog
+- C: every read sees the latest committed write (no replica lag)
+
+**Pair:** on the current architecture both greens were measured on *different* paths. On the shared path, C forbids the stale replica that L used. Empty pair {L, C}.
+
+**Exit:** `relax C` on the search path (eventual, with a named staleness bound) **or** `relax L` (P95 bound that includes a consistent fetch) **or** `sequence` — consistent path for checkout, stale path for browse — and say browse never satisfies C.
+
+**ASK:** `relax C` on browse, owner, date. Do not ship "both greens."
+
+## 2. Three-way — capacity two, ambitions three
+
+**Incoming:** every squad is green: realtime personalization, full audit trail, and on-device processing. Board wants all three.
+
+**Shared resource:** the same user event cannot be (a) processed only on-device, (b) shipped to an auditable store, and (c) used for a server-side realtime ranker, without relaxing one set.
+
+**Pairs** can be nonempty (on-device + audit with delayed upload; server ranker + audit; on-device + local ranker). **Triple** empty under the current definitions.
+
+**Exit:** `drop` server-side realtime **or** `relax` audit to device-side logs with a different control owner **or** `sequence` phases that never overlap the triple.
+
+**ASK:** `drop` one of the three. `keep fighting` only with the empty triple on the same line.
+
+## 3. Prove-nonempty — exhibit a point
+
+**Incoming:** "Legal says encryption-at-rest AND support must decrypt for this ticket type. Impossible?"
+
+**Sets:** rest-encryption with key held by KMS; support decryption for ticket type T under break-glass G with named two-person rule.
+
+**Point:** ciphertext at rest; G opens KMS for T for 30 minutes; two named roles; session logged. Ugly, nonempty.
+
+**ASK:** none of the empty-tuple exits. The AND stands. If they wanted a floor on cost of G, that is `first-principles`, not this skill.
+
+## 4. Refuse slogans
+
+**Incoming:** "We want it fast AND cheap AND custom AND compliant."
+
+No sets after one ask. **Refuse.** Issues list: four spaces and four cuts. Do not produce a both-and essay.
