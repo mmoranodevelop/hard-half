@@ -40,7 +40,9 @@ scripts/                # repo tooling — not shipped as a skill
 .github/workflows/
 ```
 
-`AGENTS.md` and `CLAUDE.md` load every session, so they stay short and link out. Depth lives in `.agents/` — the same progressive-disclosure trick the skills use, applied to the repo's own meta-work.
+`AGENTS.md` loads every session, so it stays short and links out. Depth lives in `.agents/` — the same progressive-disclosure trick the skills use, applied to the repo's own meta-work.
+
+Read the relevant ADR in [`.agents/adr/`](./.agents/adr/) before changing the plugin layout, the category structure, or the gitignore.
 
 **Skills live at exactly `skills/<category>/<name>/SKILL.md`.**
 
@@ -168,7 +170,7 @@ Both run in CI. The second one matters more than it looks: this repo turns deliv
 - **Renaming the plugin.** `hard-half` is an immutable public slug. Users installed with it; changing it breaks their installation with *plugin-not-found*. Change `displayName` instead.
 - **Renaming the marketplace.** Same reasoning for `hard-half`.
 - **Renaming a skill.** Same again — the invocation path changes.
-- **Adding `CLAUDE.md` inside the plugin.** Not a recognized plugin component; it is silently ignored. Instructions ship as skills.
+- **Adding `CLAUDE.md` at the plugin root.** The repository root is the plugin. Claude Code does not load that file as plugin context, and `claude plugin validate --strict` fails when the file is there. Keep contributor instructions in this file. Claude Code reads `AGENTS.md` when no `CLAUDE.md` is present. Instructions for plugin users ship as skills.
 - **Adding a skill without listing it in `plugin.json`'s `skills` array.** It ships to nobody on channel B, silently. CI catches this.
 - **Adding a skill without listing its slug in `skills.sh.json`.** The CLI still installs it; the skills.sh repo page dumps it into "Other skills". CI catches this.
 - **Nesting deeper than `skills/<category>/<name>/`.** Two levels is the contract; the validator enforces it.
