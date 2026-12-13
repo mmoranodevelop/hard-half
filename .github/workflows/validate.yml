@@ -53,9 +53,9 @@ jobs:
           else
             old=""
           fi
-          new=$(python3 -c "import json; print(json.load(open('.claude-plugin/plugin.json')).get('version',''))")
+          new=$(python3 -c "import json; print(json.load(open('hard-half/.claude-plugin/plugin.json')).get('version',''))")
           if [ "$old" = "$new" ]; then
-            echo "::error file=.claude-plugin/plugin.json::skills/ changed but version is still '$new'. Plugin users will never receive this change — bump it."
+            echo "::error file=hard-half/.claude-plugin/plugin.json::skills/ changed but version is still '$new'. Plugin users will never receive this change — bump it."
             exit 1
           fi
           echo "Version bumped: $old -> $new"

@@ -53,7 +53,7 @@ Read the relevant ADR in [`.agents/adr/`](./.agents/adr/) before changing the pl
 The process folder has a consequence that is easy to get wrong: **the plugin's default `skills/` scan does not reach into it.** That scan looks for `<name>/SKILL.md` one level down and finds process folders instead. What makes nested skills load on channel B is the explicit `skills` array in `.claude-plugin/plugin.json`:
 
 ```json
-"skills": ["./hard-half/skills/understand/first-principles"]
+"skills": ["./hard-half/skills/first-principles"]
 ```
 
 Cursor does not read that file. Its manifest is `.cursor-plugin/plugin.json`, and `skills` there lists each process folder, not each skill. See ADR 0006. Do not add a root `plugin.json`: OpenAI would then ignore `.codex-plugin/plugin.json` and look for a `skills/` directory at the repository root, which this repo does not have.

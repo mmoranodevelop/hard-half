@@ -75,7 +75,7 @@ def plugin_root(repo_root: Path) -> Path:
 
 def skills_root(repo_root: Path) -> Path:
     for candidate in (repo_root / "hard-half" / "skills", repo_root / "skills"):
-        if any(candidate.glob("*/*/SKILL.md")):
+        if any(candidate.glob("*/SKILL.md")) or any(candidate.glob("*/*/SKILL.md")):
             return candidate
     return repo_root / "skills"
 
@@ -234,11 +234,11 @@ def validate_skill(skill_md: Path, repo_root: Path, report: Report, seen: dict[s
     except ValueError:
         report.warn(where, "SKILL.md lives outside hard-half/skills/ — the plugin will not see it")
     else:
-        if len(rel.parts) != 3:
+        if len(rel.parts) != 2:
             report.error(
                 where,
-                "must be exactly skills/<process>/<name>/SKILL.md inside the plugin — "
-                "the process folder keeps the set organised, and a third level does not load",
+                "must be exactly skills/<name>/SKILL.md inside the plugin — "
+                "OpenAI and Cursor only see an immediate child of skills/",
             )
 
     body_lines = len(text.splitlines()) - body_start
@@ -554,15 +554,10 @@ def validate_manifests(repo_root: Path, report: Report, skill_names: dict[str, P
             (entry.get("source") for entry in market.get("plugins", []) if entry.get("name") == plugin.get("name")),
             None,
         )
-        if source not in ("./", "./hard-half"):
+        if source != "./hard-half":
             report.error(
                 "marketplace.json",
-                f"source {source!r} is not the repository root or the single plugin directory",
-            )
-        if source != "./":
-            report.error(
-                "marketplace.json",
-                "source must be './' so the directory sees one plugin at the repository root, not a marketplace pointing at a nested plugin",
+                "source must be './hard-half', the one plugin folder the directory scans",
             )
 
     if codex and plugin:
@@ -572,32 +567,15 @@ def validate_manifests(repo_root: Path, report: Report, skill_names: dict[str, P
                 f"codex plugin version {codex.get('version')!r} != claude plugin version {plugin.get('version')!r}",
             )
 
-    # The public directory reads `.claude-plugin/plugin.json` at the repository
-    # root to resolve a version. The marketplace source stays `./hard-half`,
-    # so this file is the version the root scan can see. Skill paths are
-    # relative to the repo root and point down into that directory.
-    root_plugin_path = repo_root / ".claude-plugin" / "plugin.json"
-    root_plugin = load_json(root_plugin_path, report)
-    if root_plugin is not None:
-        if root_plugin.get("name") != "hard-half":
-            report.error(
-                ".claude-plugin/plugin.json",
-                f"name must stay hard-half, got {root_plugin.get('name')!r}",
-            )
-        if plugin and root_plugin.get("version") != plugin.get("version"):
-            report.error(
-                ".claude-plugin/plugin.json",
-                f"version {root_plugin.get('version')!r} != plugin version {plugin.get('version')!r}",
-            )
-        for entry in root_plugin.get("skills") or []:
-            if not isinstance(entry, str) or not entry.startswith("./"):
-                report.error(".claude-plugin/plugin.json", f"skills path {entry!r} must start with './'")
-                continue
-            if not (repo_root / entry[2:] / "SKILL.md").is_file():
-                report.error(
-                    ".claude-plugin/plugin.json",
-                    f"skills path '{entry}' does not contain SKILL.md",
-                )
+    # The directory scans the folder that contains plugin.json. That folder is
+    # hard-half/, not the git root, so AGENTS.md and scripts/ stay out of the scan.
+    if (repo_root / ".claude-plugin" / "plugin.json").exists():
+        report.error(
+            ".claude-plugin/plugin.json",
+            "a plugin manifest at the repository root makes the directory scan AGENTS.md and scripts/",
+        )
+    if plugin and plugin.get("name") != "hard-half":
+        report.error("plugin.json", f"name must stay hard-half, got {plugin.get('name')!r}")
 
     if not skill_names:
         report.error("skills/", "no skills found — both channels would install an empty plugin")
@@ -621,7 +599,7 @@ def main() -> int:
     validate_skills_sh(repo_root, report, seen)
     validate_e2e_coverage(repo_root, report, seen)
     for msg in collect_errors(repo_root):
-        report.error("hard-half/skills/week/find-skill/references/work-moments.md", msg)
+        report.error("hard-half/skills/find-skill/references/work-moments.md", msg)
 
     print(f"Validated {len(skill_files)} skill(s) in {repo_root}")
     for name in sorted(seen):

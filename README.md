@@ -71,7 +71,7 @@ Don't browse two hundred files. Tell the agent the situation:
 I need the skill for [the room / the artifact / the decision].
 ```
 
-[`find-skill`](hard-half/skills/week/find-skill/SKILL.md) names the one that owns that job — and the two neighbours it is not.
+[`find-skill`](hard-half/skills/find-skill/SKILL.md) names the one that owns that job — and the two neighbours it is not.
 
 These follow the [Agent Skills](https://agentskills.io) open standard. [A lot of clients load them](https://agentskills.io/clients): Claude Code, Claude chat and Cowork, ChatGPT and Codex, Cursor, GitHub Copilot, Gemini CLI, Amp, OpenCode, Goose, and others. Claude and Codex have a plugin store. Everywhere else is a directory: `~/.agents/skills/` (user) and `.agents/skills/` (project). The CLI writes there.
 
@@ -89,31 +89,31 @@ These follow the [Agent Skills](https://agentskills.io) open standard. [A lot of
 
 The stated problem was a ghost — a proxy metric, a war that already ended, a slogan nobody can source. Prove it is load-bearing, or name the problem whose death would make this one evaporate.
 
-→ [`ghost-problem`](hard-half/skills/understand/ghost-problem/SKILL.md)
+→ [`ghost-problem`](hard-half/skills/ghost-problem/SKILL.md)
 
 ### 2. Seven things are on. Nothing is moving.
 
 Cut to the 3–5 items that move the mission in the next 18 hours. Everything else gets a disposition: delegated, deferred, batched, or deleted.
 
-→ [`signal-vs-noise`](hard-half/skills/week/signal-vs-noise/SKILL.md)
+→ [`signal-vs-noise`](hard-half/skills/signal-vs-noise/SKILL.md)
 
 ### 3. The status update didn't decide anything.
 
 One page, one ASK, the exception — not a diary of activity. For a board or a CEO, the sibling is a decision memo, not a longer status.
 
-→ [`weekly-status`](hard-half/skills/deliver/weekly-status/SKILL.md) · [`executive-board-memo`](hard-half/skills/govern/executive-board-memo/SKILL.md)
+→ [`weekly-status`](hard-half/skills/weekly-status/SKILL.md) · [`executive-board-memo`](hard-half/skills/executive-board-memo/SKILL.md)
 
 ### 4. A client email became a messy ticket.
 
 Read the list's live fields. Bind type, size, and dates to real option IDs. Don't invent the schema.
 
-→ [`client-ticket`](hard-half/skills/deliver/client-ticket/SKILL.md)
+→ [`client-ticket`](hard-half/skills/client-ticket/SKILL.md)
 
 ### 5. I wrote a skill and the agent never uses it.
 
 The `description` is a routing rule, not a title. Write it first. Test the three nearest requests that must stay silent.
 
-→ [`create-skill`](hard-half/skills/week/create-skill/SKILL.md)
+→ [`create-skill`](hard-half/skills/create-skill/SKILL.md)
 
 ## The catalog
 
@@ -124,7 +124,7 @@ Skills divide on one axis: **who can invoke them.**
 
 A user-invoked skill may call model-invoked ones, never another user-invoked one.
 
-On disk: `hard-half/skills/<process>/<name>/`. The process is the work moment. The slug is the invocation, and it does not include the folder. [`find-skill`](hard-half/skills/week/find-skill/SKILL.md) reads the moments, and opens a process README when you name that folder.
+On disk: `hard-half/skills/<process>/<name>/`. The process is the work moment. The slug is the invocation, and it does not include the folder. [`find-skill`](hard-half/skills/find-skill/SKILL.md) reads the moments, and opens a process README when you name that folder.
 
 | Process | Skills | Open when |
 |---|---:|---|
